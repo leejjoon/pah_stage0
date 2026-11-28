@@ -311,6 +311,18 @@ def run_unit(E, plan, xyz, u, udir, deadline, stop_after):
     T = np.array([s["T"] for s in systems]); kT = jnp.asarray(units.kB * T, jnp.float32)
     c1 = float(np.exp(-S["friction_ase"] * E.dt)); c2 = float(np.sqrt(1 - c1 ** 2))
     p0 = jnp.asarray(np.array([a.positions for a in atoms]), jnp.float32)
+    # Per-chunk chemical integrity, checked after every chunk (1 ps) against the input geometry with the criteria
+    # of screen_check.py, which thermal vibration does not trip: an H whose nearest heavy atom changed (hop) or that
+    # is > 2.0 A from every heavy atom (lost); a heavy-atom bond stretched beyond 2.0 A or a new one below 1.6 A.
+    # flags["topo_change_chunk"][k]: first chunk in a changed state (-1 if none); flags["topo_change_chunks"][k]: how
+    # many chunk ends were in a changed state. Catches an H that hops and returns (unless within one chunk).
+    # (The first version used mlmd_integrity.py's bond graph, distance < 1.2 x covalent radii: a C-H bond is "lost"
+    # at 1.284 A, which hot C-H vibrations reach. In jobs 1280975 and 1281196 it flagged ~20 % of systems at 600 K
+    # and all at 900 K, nearly all transient. Its flag, "bond_change_chunk", is kept in older meta.json files.)
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from screen_check import topology_change
+    syms = [a.get_chemical_symbols() for a in atoms]
+    pos0 = [np.asarray(a.positions, np.float64) for a in atoms]
 
     os.makedirs(udir, exist_ok=True)
     meta_path, state_path = f"{udir}/meta.json", f"{udir}/state.npz"
@@ -322,6 +334,8 @@ def run_unit(E, plan, xyz, u, udir, deadline, stop_after):
         p, v, f = (jnp.asarray(ck[k]) for k in ("p", "v", "f"))
         chunk, nvt_T, qa_etot, qa_T = int(ck["chunk"]), list(ck["nvt_T"]), list(ck["qa_etot"]), list(ck["qa_T"])
         flags = json.load(open(meta_path))["flags"]
+        flags.setdefault("topo_change_chunk", [-1] * B)     # units started before the check: it starts here
+        flags.setdefault("topo_change_chunks", [0] * B)
         e_cap = json.load(open(meta_path))["edge_cap"]
         print(f"  resume {u['id']} at chunk {chunk}/{n_nvt + n_nve}", flush=True)
     else:
@@ -334,7 +348,8 @@ def run_unit(E, plan, xyz, u, udir, deadline, stop_after):
         f = E.forces(p, t)[1]
         chunk, nvt_T, qa_etot, qa_T = 0, [], [], []
         flags = {"nonfinite": [False] * B, "hot": [False] * B,
-                 "max_neighbours": np.asarray(E.max_neighbours(p0)).tolist(), "edge_overflow": False}
+                 "max_neighbours": np.asarray(E.max_neighbours(p0)).tolist(), "edge_overflow": False,
+                 "topo_change_chunk": [-1] * B, "topo_change_chunks": [0] * B}
         dq, dmu, df = selfcheck(E, p0, t, dt_, w, e_cap, atoms, systems)
         assert dq < SELFCHECK_Q, f"{u['id']}: in-loop EPNN charges differ from the per-frame path by {dq:.2e} e"
         assert df < SELFCHECK_F, f"{u['id']}: vmapped-descriptor forces differ from lax.map ones by {df:.2e} eV/A"
@@ -384,6 +399,11 @@ def run_unit(E, plan, xyz, u, udir, deadline, stop_after):
         flags["nonfinite"] = [x or bool(y) for x, y in zip(flags["nonfinite"], bad)]
         flags["hot"] = [x or bool(y) for x, y in zip(flags["hot"], np.abs(Tk) > 30000)]   # the authors' "dispersion" check
         flags["max_neighbours"] = np.maximum(flags["max_neighbours"], np.asarray(E.max_neighbours(state[0]))).tolist()
+        for k in range(B):
+            if np.isfinite(pk[k]).all() and topology_change(syms[k], pos0[k], np.asarray(pk[k], np.float64)):
+                flags["topo_change_chunks"][k] += 1
+                if flags["topo_change_chunk"][k] < 0:
+                    flags["topo_change_chunk"][k] = chunk
         chunk_s.append((chunk, round(time.time() - tc, 3)))
         chunk += 1; done_here += 1
         if time.time() - t_ckpt > CKPT_SECONDS:
@@ -394,7 +414,9 @@ def run_unit(E, plan, xyz, u, udir, deadline, stop_after):
     write_json(meta_path, m)
     open(f"{udir}/DONE", "w").write(time.strftime("%Y-%m-%d %H:%M:%S") + "\n")
     nbad = sum(flags["nonfinite"]) + sum(flags["hot"]) + sum(x > E.max_nb for x in flags["max_neighbours"])
-    print(f"  done {u['id']}: {B} systems x {n} atoms; flagged systems {nbad}; edge overflow {flags['edge_overflow']}", flush=True)
+    nbond = sum(c >= 0 for c in flags["topo_change_chunk"])
+    print(f"  done {u['id']}: {B} systems x {n} atoms; flagged systems {nbad}; topology changed {nbond}; "
+          f"edge overflow {flags['edge_overflow']}", flush=True)
     return True
 
 
@@ -403,7 +425,7 @@ def cmd_run(a):
     units_ = [u for u in plan["units"] if not a.units or u["id"] in a.units.split(",")]
     units_ = [u for i, u in enumerate(units_) if i % a.nshards == a.shard]
     deadline = time.time() + a.hours * 3600
-    E = Engine(a.root, os.path.abspath(f"{a.out}/jax_cache"))
+    E = Engine(a.root, os.path.abspath(a.cache_dir or f"{a.out}/jax_cache"))
     print(f"jax {E.jax.__version__} {E.jax.devices()}; shard {a.shard}/{a.nshards}: {len(units_)} units", flush=True)
     for u in units_:
         udir = f"{a.out}/units/{u['id']}"
@@ -448,6 +470,8 @@ def main():
     r = sub.add_parser("run"); r.add_argument("root"); r.add_argument("xyz"); r.add_argument("out")
     r.add_argument("--shard", type=int, default=0); r.add_argument("--nshards", type=int, default=1)
     r.add_argument("--hours", type=float, default=23.5)
+    r.add_argument("--cache-dir", default=None, help="JAX compilation cache (default OUT/jax_cache); its XLA autotune "
+                   "cache writes ~10^5 small files, so the Hangang sbatch puts it on /scratch")
     r.add_argument("--stop-after", type=int, default=None, help="stop after this many chunks (testing)")
     r.add_argument("--units", default=None, help="comma-separated unit ids: run only these (still split across shards); for calibration")
     s = sub.add_parser("status"); s.add_argument("out")

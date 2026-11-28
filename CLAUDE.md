@@ -9,9 +9,15 @@ This is the planning stage of the **T0 / T0b** work for the "Interpretable PAH D
 - `docs/plan/T0_T0b_execution_plan_GH200.md`: the authoritative work plan.
 - `docs/plan/T0_T0b_plan_review.md`: the first readiness review, dated 2026-11-06.
 - `docs/plan/GH200_feasibility_check_2026-11-07.md`: measured checks on the project GH200 node (venvs first, then the built containers). The plan's GH200 facts cite it.
-- `containers/`: the tested Apptainer recipes (`A_jax`, `B_torch`, `B_torchsim`, `C_cpu`, and since 2026-11-14 `D_gpu4pyscf`), the in-image package lists, the image hashes and `tests/` (`run_all.sh` re-runs the feasibility checks). Images are built to local NVMe, `/var/tmp/jjlee-pah/sif/`, not into the repo. Container A is also in the public KSC Harbor registry as a SIF (ORAS artifact, byte-identical, sha256 `7304b1be…`): `apptainer pull oras://myhub.ksc.re.kr/pah/a_jax:gh200-2026-11-07`, no login needed. myhub is deprecated (may go down; 2026-11-25): byte-identical copies of all five images are in the shared data store as `gh200:~/projects/pah-data/<a_jax|b_torch|b_torchsim|c_cpu>-gh200-2026-11-07.sif` and `d_gpu4pyscf-gh200-2026-11-14.sif` (see "Shared data store"). Pushing needs `HARBOR_USER`/`HARBOR_SECRET` from `.env`. For running the D1 MLMD work on the Slurm GH200 cluster (KISTI Hangang), see `docs/plan/cluster_migration.md`; run `docs/external/fetch_ksc_docs.sh` to mirror KISTI's Hangang, MyKSC and myhub guides as Markdown into `docs/external/` (gitignored).
+- `containers/`: the tested Apptainer recipes (`A_jax`, `B_torch`, `B_torchsim`, `C_cpu`, and since 2026-11-14 `D_gpu4pyscf`), the in-image package lists, the image hashes and `tests/` (`run_all.sh` re-runs the feasibility checks). Images are built to local NVMe, `/var/tmp/jjlee-pah/sif/`, not into the repo. Container A is also in the public KSC Harbor registry as a SIF (ORAS artifact, byte-identical, sha256 `7304b1be…`): `apptainer pull oras://myhub.ksc.re.kr/pah/a_jax:gh200-2026-11-07`, no login needed. myhub is deprecated (may go down; 2026-11-25): byte-identical copies of all five images are in the shared data store as `gh200:~/projects/pah-data/<a_jax|b_torch|b_torchsim|c_cpu>-gh200-2026-11-07.sif` and `d_gpu4pyscf-gh200-2026-11-14.sif` (see "Shared data store"). Pushing needs `HARBOR_USER`/`HARBOR_SECRET` from `.env`. For running the D1 MLMD work on the Slurm GH200 cluster (KISTI Hangang), see `docs/plan/cluster_migration.md`; **for the current state of the Hangang D1 runs (jobs, run directories, next steps), read `docs/plan/hangang_d1_status.md` first**; run `docs/external/fetch_ksc_docs.sh` to mirror KISTI's Hangang, MyKSC and myhub guides as Markdown into `docs/external/` (gitignored).
   - `containers/D_gpu4pyscf.def` (2026-11-14): GPU4PySCF 1.9.2 for the charged-MLFF DFT, built from source for aarch64/sm_90 on `nvidia/cuda:12.9.1-devel` (no aarch64 wheels exist; CuPy is rebuilt because its aarch64 wheel lacks cuTENSOR). Notes and tests in `containers/D_gpu4pyscf.md`; results in `docs/research/pyscf_gpu_jax.md` §5. Also in myhub (public, byte-identical, deprecated): `oras://myhub.ksc.re.kr/pah/d_gpu4pyscf:gh200-2026-11-14`; store copy `gh200:~/projects/pah-data/d_gpu4pyscf-gh200-2026-11-14.sif`. Its CUDA 12.9 runs on the host driver directly, so a host MPS daemon works (MPS gave no gain).
   - `containers/C_cpu_x86.def` rebuilds container C for x86-64 CPU-only machines, pinned to the GH200 versions through `containers/C_cpu_lock/`. It has been tested only on ARM so far. Build, test and run instructions are in `containers/C_cpu_x86.md`, and `tests/run_c.sh` holds the C checks.
+- `slice/` (2026-11-23): the T0b pipeline run end to end on neutrals only (`slice/run_neutral.sh`, on gh200 in container C): species pool, cascade emission with the D1 temperature rules, populations, PAHFIT, random forest, PySR, controls. Results and the list of problems: `reports/neutral_sr_v1/README.md`. Cations plug in as extra rows of the species table.
+  - Version 2 (2026-11-24, `slice/run_neutral_v2.sh`, results in `reports/neutral_sr_v2/README.md`): populations with edge structure, N and own fractions and continuum shape independent of size (`populations.py --design v2`), a NIRSpec 3.3 µm segment and local-continuum band integrals next to PAHFIT (`measure.py`), observable sets side by side (`regress_v2.py`), the analytic-endpoint control (`endpoint.py`). Size holds at 0.03 dex; 3.3 µm adds photon energy, not size.
+  - Version 3 (2026-11-25, `slice/run_nc_v3.sh`, results in `reports/nc_sr_v3/README.md`): neutrals plus 1,567 screened PAHdb cations (`slice/species_nc_v1.csv`, `nc_pool.py`), the cation fraction as a third target (`populations.py --design v3`), the clean rules (`d1/tdep_rules_v1_clean.csv`, `emission.py --rules`), Orion predictions, and Gate B4 step b (`emission.py --b4`: cation-only changes of the rules). The spectra part runs on gh200 (CPU), the regression part on x86-64.
+  - Version 4 (2026-11-25, `slice/run_nc_v4.sh`, results in `reports/nc_sr_v4/README.md`): the Orion gap diagnosis (`slice/orion_gap.py`), clean per-line widths (`d1/perline_widths_v2_clean.csv`, `emission.py --widths`), cation tables (`emission.py --rules-cation`, `--widths-cation`; `RULES_CATION=… run_nc_v4.sh spectra`), a monotone local continuum (`Lpch`, sets `H…`), nuisance options (`measure.py --plateau`, `--wings`) and Monte Carlo error bars (`regress_v2.py --mc`). PAHFIT and local integration disagree on the Orion templates because of the continuum under the 6–9 µm bands; plateau or wing emission in the training spectra does not close the gap. Use the monotone continuum, not the natural spline, on real spectra.
+  - Version 5 (2026-11-27, `slice/run_nc_v5.sh`, results in `reports/nc_sr_v5/README.md`): the production run. Charged species take the cation MLMD tables (`d1/tdep_rules_cation_v1.csv`, `d1/perline_widths_cation_v1.csv`); results change little against v4. `emission.py --alt` makes strength-slope variants (the 11.2 µm slope of 16 ps against 5.1 ps does not matter). `slice/orion_cont.py`: PAHFIT does not use a freer continuum on the Orion templates; the PAHFIT–local gap is the emission between the bands. `measure.py` writes `Lcrv_17` (curved continuum under 17 µm; sets `Hc`, `Hc33`).
+  - `d1/screen_spin.py` checks the multiplicity PAHdb lists for every species (PANHs and ions included) against its bonding; verdicts in `d1/pahdb_v4_screen_spin_v1.csv`. Use `verdict == ok` before taking any PAHdb line list.
 - `docs/plan/T0_T0b_committee_review.md`: a later three-round committee review (Fable 5.1 and GPT-6-Astra, with Opus 5.5 as a non-voting reviewer). It corrects several of the first review's fixes.
 
 **Both reviews have been fully applied to the plan.** Read them before changing any criterion, config snippet or species rule: they explain why the plan says what it says. Where the two reviews disagree, the committee review wins.
@@ -118,6 +124,7 @@ The repository layout the plan targets is `containers/`, `t0/`, `slice/` (driven
   - Run it unweighted: the labels are exact and PAHFIT gives no sigma. If weights are ever used, they go to `fit()`, not the constructor.
   - `pysr.install()` no longer exists. `procs` needs `parallelism="multiprocessing"`.
   - The exact single-ratio inverse is c1 + c2/(c3−r), which is complexity 7.
+  - Julia segfaults at random in PySR fits on gh200 (container C, 2026-11-23: 19 of 42 attempts, mostly on the photon-energy target) and leaves worker processes behind. Run every fit in its own process, retry, and kill the leftovers, as `slice/regress.py` does. Single-thread settings (`JULIA_NUM_THREADS=1`, `turbo=False`, `bumper=False`) did not stop the crashes (2026-11-24; they are in Julia's GC allocator). The same fits ran 48 of 48 without a crash on z2mini (x86-64, `uv run --with pysr==2.7.2`): run the regression stage there; it needs only the feature tables. With `uv run`, set `PYTHON_JULIAPKG_PROJECT` to a fixed directory (`slice/run_nc_v3.sh` does), or every call downloads Julia again (290 MB).
 - **Precision parity**
   - `mace_off` defaults to float64, and so does `MaceTorchSimModel`. JAX uses TF32 for float32 matmuls on the H100. Set everything explicitly.
   - `mace-jax-from-torch` has no dtype flag and rounds the float64 checkpoint to float32 unless run with `JAX_ENABLE_X64=1`. Convert under x64, keep that float64 bundle as the master, and cast float32 copies when loading them.
@@ -191,18 +198,31 @@ When citing a claim, give the paper and section or page, as the review does (e.g
 
 ## Shared notes
 
-Related sessions share information through `~/projects/pah-shared-notes`.
-At the start of a task, run `git -C ~/projects/pah-shared-notes pull --rebase`
-and read its `INDEX.md`, then run `./handoffs.sh` there: if a handoff is
-addressed to this machine, follow "Receiving" in its `README.md` before other
-work. When stopping work that another machine will continue, write a handoff
-("Sending"). When you learn something another session would need,
-append it to this branch's note (path: `~/projects/pah-shared-notes/branch-note.sh .`),
-keep the branch's row in the project `SUMMARY.md` current, and run
-`./sync.sh "message"` from that repo. Follow the rules in its `README.md`.
-On KISTI Hangang (account `t641a02`) the clone is at `~/work/pah-shared-notes`, not `~/projects/`; use that path
-in the commands above. There `hostname` is the login node you are on (e.g. `glogin04`), which can differ between
-sessions; name the machine that way in handoffs and note entries.
+Related sessions, on other machines and branches, share information through a notes repository. On Hangang it is
+`~/work/pah-shared-notes`; the README and other machines use `~/projects/pah-shared-notes`. Use whichever path exists
+on the machine you are on.
+
+**At the start of a task:**
+1. Run `git -C ~/projects/pah-shared-notes pull --rebase` (`~/work/pah-shared-notes` on Hangang).
+2. Read its `INDEX.md`.
+3. Run `./handoffs.sh` there. If a handoff is addressed to this machine (`*`), follow "Receiving" in its `README.md`
+   before other work.
+
+**While working and when stopping:**
+- **Handoffs:** when stopping work that another machine will continue, write a handoff ("Sending" in the README). The
+  handoff document goes in the notes repository's `handoffs/`, not in this repo.
+- **Findings:** when you learn something another session would need, append it to this branch's note. The path is
+  printed by `<notes repo>/branch-note.sh .`, run from the project directory.
+- **Summary:** keep the branch's row in the project `SUMMARY.md` current.
+- **Publishing:** run `./sync.sh "message"` from the notes repository.
+
+Follow the rules in its `README.md`: dated entries tagged with the hostname, never rewrite another entry, and no
+secrets or large data (record host and path instead).
+
+This repo has two clones on Hangang: `/appsdata/t641a02/pah_stage0`, where jobs run and commits are made, and
+`/home01/t641a02/work/pah_stage0`, the session's working directory. Both resolve to the same project and branch note.
+On Hangang `hostname` is the login node you are on (e.g. `glogin04`), which can differ between sessions; name the
+machine that way in handoffs and note entries.
 
 ## Shared data store
 
