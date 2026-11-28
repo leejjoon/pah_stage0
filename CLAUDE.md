@@ -44,14 +44,10 @@ A campaign is a set of runs on remote machines whose results live outside git (e
 holds a **manifest** of the data, and the data goes to a durable store. The project node's `/var/tmp` is local NVMe
 with no backup, so it is a working copy, not an archive.
 
-**Data store:** the private myhub project `pah-data`. Each dataset is a tarball pushed as an ORAS artifact,
-`myhub.ksc.re.kr/pah-data/<dataset>:<YYYY-MM-DD>`. Its file digest equals the tarball's sha256. Credentials are a
-`pah-data` robot account in `.env` as `HARBOR_DATA_USER` / `HARBOR_DATA_SECRET` (never print them). Pass them on
-stdin rather than through `oras login`, so no login is saved:
-`printf '%s' "$HARBOR_DATA_SECRET" | oras push -u "$HARBOR_DATA_USER" --password-stdin <ref> <file>:application/gzip`.
-After pushing, pull the dataset back and check its sha256, then confirm an anonymous pull is refused (use
-`--registry-config` with a file containing `{}`). Whether myhub keeps backups has not been checked, so keep one other
-copy until it is known. First dataset: `data/manifests/aimd_naph_done.yaml`.
+**Data store:** `gh200:~/projects/pah-data/` since 2026-11-25, with an off-server mirror in
+`z2mini:~/projects/pah-data-mirror/`; conventions in "Shared data store" below. myhub (`pah-data`) is deprecated and
+may go down: push nothing new there; its references in older manifests are history (`provenance`). First dataset:
+`data/manifests/aimd_naph_done.yaml`.
 
 When every run of a campaign is finished, work through this list in order, and record each item in the handoff
 document as it is done:
@@ -61,7 +57,7 @@ document as it is done:
 2. **Copy back.** Copy the results to the project node as a new directory and tarball; never overwrite earlier data.
    Write `SHA256SUMS` and check it against hashes computed on the remote machine and again after the copy. Leave out
    stale copies, lock files and forensic leftovers, and say what was left out.
-3. **Archive.** Push the tarball to the data store and commit a manifest, `data/manifests/<dataset>.yaml`:
+3. **Archive.** Copy the tarball into the data store (and its mirror) and commit a manifest, `data/manifests/<dataset>.yaml`:
    ```yaml
    dataset: aimd_naph_done              # tarball name without .tgz
    sha256: <tarball sha256>
@@ -70,7 +66,7 @@ document as it is done:
    code: <commit that produced it>      # and the tag, once made (step 6)
    produced: 2026-11-15..2026-11-21 on gmunu (Slurm), wasp12 (systemd); per-run history in each npz `engines`
    settings: B3LYP(VWN3)/6-31G* 6D, 2 ps NVT + 20 ps NVE, 0.5 fs   # what is needed to reproduce it
-   locations: [gh200:/var/tmp/jjlee-pah/d1/aimd_naph_done.tgz, <archive URI>]
+   locations: [gh200:~/projects/pah-data/aimd_naph_done-2026-11-21.tgz, z2mini:~/projects/pah-data-mirror/...]
    record: docs/plan/cloud_aimd_handoff.md
    ```
    Small final products (KB-sized analysis JSON or tables behind a decision) may be committed under `results/`.
