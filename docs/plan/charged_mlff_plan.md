@@ -954,6 +954,26 @@ flagged). Mixed-guess singlets for dications come with the dication phase.
   `f9f61515…bc65f`, manifest digest `sha256:99382642…aefab`), `mace_v7:2026-11-23` (v7, v7_seed8: model, compiled model,
   config, logs, results, training logs, eval/v7_on_v7; tgz sha256 `d5a73b90…48336`, digest `sha256:7b2680fe…0d48b`);
   pull-back verified. dataset_v8 and v8 follow when the chain ends.
+- 2026-11-23 (wasp33a, branch feat-dipole): **Charge-constrained dipole model (AtomicDielectricMACE) on dataset_v4
+  also fails G2 and is no better than AtomicDipolesMACE; untrained GFN2-xTB beats both.** Model μ = Σ qᵢ rᵢ + Σ pᵢ,
+  charges shifted to sum to q (mace-torch 0.3.17), same size/optimiser as the 2026-11-22 test, polarizability weight
+  0, trained on COM-centred geometries (`d1/mlff_dipole_prep.py`, `d1/mace_torch_dielectric.{yaml,sh}`, commit
+  eb958dd; x86 venv, RTX 5000 Ada, 300 epochs: q0 2.5 h, q1 4.3 h). Eval `d1/mlff_dipole_eval.py` (now COM-centres
+  every frame), wasp33a `~/pah/dipole/runs/diel_v4.{json}`, `diel_v4_eval.log`. Component MAE (D), new / old /
+  zero-model: q0 validation 0.198 / 0.159 / 0.331, final_test 0.156 / 0.161 / 0.298, transfer 0.191 / 0.158 / 0.313,
+  train 0.141 / 0.098; q1 validation 0.526 / 0.517 / 0.673, final_test 0.481 / 0.444 / 0.576, transfer 0.700 / 0.584
+  / 0.719, train 0.310 / 0.302. **q1 size trend unchanged** (held-out MAE <20 atoms 0.13, 20–39 0.34, 40–59 0.44,
+  60–79 0.61, ≥80 0.86 D; old 0.15/0.34/0.44/0.57/0.74). Both still underfit (train ≈ held-out; q0 best validation at
+  epoch 35). Checks: labels are clean — all 38 centrosymmetric cation minima have |μ| = 0.000 D (no electronic
+  symmetry breaking); the large cation dipoles at minima (median 0.57 D, max 3.7 D) belong to non-centrosymmetric
+  species, i.e. the delocalised-charge term itself. **GFN2-xTB's dipole (`xtb_dipole`, same convention) used as a
+  model, no training:** held-out MAE q0 0.136 D, q1 0.351 D (q1 by size 0.08/0.28/0.29/0.38/0.53; `min` 0.18), better
+  than both MACE models on both charges. Reading: per-atom charges from a 2 × 5 Å receptive field cannot place a hole
+  delocalised over a 10–20 Å molecule; something that sees the whole π system can. mace-torch 0.3.17's `patience`
+  never stops single-GPU runs (train.py sets only `exit_now`, None unless distributed), so all these runs did 300
+  epochs; the saved model is the best checkpoint. Options: (a) Δ-learning on xTB, MACE learning μ_DFT − μ_xTB (xTB
+  needed at every frame where intensities are computed); (b) long range, MACELES or EPNN (handoff step 2); (c) retune
+  the local models (lr, size) only to measure the underfit, as no local fix removes the size trend.
 - 2026-11-24 (project node): **v8 round, steps 1–4.** v7 hot MD (1500 K, 5 + 20 ps, 41 trained ring-sp3 pairs ×
   2 charges): intact q0 34/41, q1 19/41 (an AL probe, not a gate); 29 runs with a persistent change → 406 frames along
   the break paths (`g4_fail_frames.py --al-tag al5`, 14 per path); 73 stretched/broken neutrals labelled with
@@ -987,6 +1007,87 @@ flagged). Mixed-guess singlets for dications come with the dication phase.
   `44e49a89…ea746bb`, digest `sha256:a768f7a5…37c554`). Batched MLMD (`d1/mace_md_batch.py`, C42H18_105 q1, 600 K):
   cueq + 512 replicas 13,254 replica-steps/s (serial ASE ~95); without cueq, batches > 30,720 atoms are refused
   (1024 × 60 atoms corrupted replicas ≥ 318).
+- 2026-11-24 (wasp33a, feat-dipole): **Δ-xTB fails the coordinator's three gates (plan 2026-11-23 21:06); pivot to
+  PolarMACE.**
+  - **Gate (a), large-cation dipoles:** q1 held-out MAE for ≥80 atoms is 0.50 D with xTB + Δ-AtomicDipolesMACE and
+    0.53 D with xTB + Δ-AtomicDielectricMACE; xTB alone gives 0.53 D, the target is 0.10 D. All sizes pooled: q1 0.296
+    and 0.365 D, q0 0.084 and 0.136 D. The Δ-AtomicDielectricMACE q0 model learned essentially nothing: its MAE and
+    its G5 intensities equal xTB's.
+  - **Gate (b), G5 intensities** (`d1/dipole_g5.py`; v7 minimum and Hessian, modes paired with PAHdb by irrep, FD
+    dμ/dr):
+    - Primary metric: integrated band shares over the 3.3/6.2/7.7/8.6/11.2/12.7 µm windows, both sides at PAHdb's
+      frequency.
+    - Best combination is xTB + Δ-AtomicDipolesMACE: 32 % of species pass on q0 and 17 % on q1; strong modes within
+      20 %: 25 % / 18 %. Everything else is worse.
+    - Reference level: PAHdb v4.00 is B3LYP/6-31G* for 10,703 of its 10,749 species (only 14 are 4-31G). All 128
+      held-out references are 6-31G*, i.e. our label level, so a basis mismatch does not explain the misses.
+    - Two held-out q0 references are on gh200's non-Kekulé list and are left out: C72H22_9911 and C96H26_9397. Their
+      own high-spin spectra are triplets, not the singlet surface.
+    - Still unmeasured: the ceiling, i.e. how a perfect label-level model at the v7 geometry would score.
+  - **Gate (c), xTB along 50 ps NVE at 1200 K** (v7 force model; coronene⁺ and C100H26_7494⁺, 50,000 frames each,
+    warm-started SCF):
+    - SCF: 0 failures. Dipole jumps: 1 marginal outlier on coronene⁺, not at a near-degeneracy.
+    - Cost: 68 ms/frame (coronene⁺) and 1.48 s/frame (C100H26⁺) on one core. At 0.8–1.6M frames, that is
+      330–660 core-hours per species-temperature for a 126-atom cation: fails on cost.
+  - **Pivot: PolarMACE (MACE-POLAR, in mace-torch 0.3.17 with graph_longrange 0.4.4).**
+    - Model: a spin-resolved charge and dipole density, equilibrated to the total charge and multiplicity by learnable
+      Fukui functions and iterated with the long-range potential. One model covers q0 and q1.
+    - MACELES rejected: its latent charges are learned from energies only, with no dipole loss or total-charge
+      constraint.
+    - Foundation `polar-1-s` zero-shot rejected: ≥80-atom MAE q0 1.37, q1 1.40 D.
+    - Setup: `d1/mace_torch_polar.{yaml,sh}`, from scratch, loss `energy_forces_dipole` (E 1, F 10, μ 100).
+    - v4 smoke run (2 epochs): q1 held-out 0.46 / 0.41 / 0.51 D, already better than AtomicDielectricMACE after 300
+      epochs.
+    - Full run `polar_v7`: dataset_v7, 4 GPUs, max 200 epochs.
+  - **graph_longrange performance bug:** it builds the all-pairs electrostatic graph with a per-molecule Python loop,
+    5× per forward pass, which made batched dipole evaluation no cheaper than single frames (5.8 ms/frame for
+    coronene⁺ at B = 64 and B = 256).
+    - Fix: `d1/polar_fastgraph.py` (identical edge lists, monkeypatched) gives 2.9 ms/frame, of which about 1 ms is
+      graph building on the CPU, with the GPU shared with training.
+    - The training driver now uses it; `polar_v7` was started before the fix.
+  - **Production dipole mode** (`dipole_md_check.py mace-batch`): MD runs on the force model alone, and the dipole
+    is evaluated offline on saved frames in batches of 64–256, forward-only (`compute_force=False`).
+  - **Remaining risk:** mace-torch's dipole loss is per-atom, (Δμ/N)², which gives a 126-atom cation about 1/49 the
+    weight of an 18-atom one. If ≥80-atom q1 stays above 0.10 D, the single follow-up is `polar_v7_totmu`: total-dipole
+    loss, with energy and forces off or at regularising weights.
+  - **Results (2026-11-24, wasp33a).**
+    - `polar_v7` (200 epochs; validation E 14.9 meV/atom, F 48.1 meV/Å, μ 1.4 mD/atom) **fails gate (a)**.
+      Held-out MAE by atom count (D), <20 / 20–39 / 40–59 / 60–79 / ≥80:
+      q0 0.015 / 0.061 / 0.102 / 0.096 / **0.127**; q1 0.045 / 0.149 / 0.229 / 0.304 / **0.466**.
+      Pooled q1 final_test 0.243 D (train 0.062): a generalisation gap, not underfitting.
+    - **Batched gate (c) passes:** forward-only, 50k frames of 50 ps 1200 K: coronene⁺ 1.43 / 1.38 ms/frame and
+      C100H26_7494⁺ 4.69 / 4.75 ms/frame at B = 64 / 256, graph building 0.6–0.9 ms/frame, 0 dipole jumps
+      (d²μ max 0.34 and 0.85 D). About 300× cheaper than serial xTB.
+    - **Gate (b), G5 band-integrated, 6-31G\* references:** PolarMACE is the best candidate so far, but still short.
+      Species band-pass q0 0.52 (≥80 atoms 0.15), q1 0.44 (≥80 0.28); modes within 20 % 0.34 / 0.23.
+      Previous best (xTB + Δ-dip) was 0.32 / 0.17.
+    - **`polar_v7_totmu`** (total-dipole loss, E 0.01, F 0.1, μ 1): stopped by patience at epoch 122 and is
+      **worse**: ≥80-atom q0 0.128, q1 0.545 D; pooled q1 final_test 0.282 D. Weighting large molecules more does
+      not help; the large-cation error is not a loss-weighting artefact.
+    - Neither model is frozen or pushed to `pah-data`.
+  - **Zero-new-DFT diagnostics (2026-11-25, wasp33a; `d1/dipole_diag.py`, `d1/mlmd_polar.py`, `d1/mlmd_tslopes.py`).**
+    Full numbers in pah-shared-notes `feat-dipole.md` (2026-11-25).
+    - **Static error:** static |Δμ| tracks size, not G5 failure (Spearman within ≥60 atoms: q0 −0.22, q1 +0.27).
+      The worst static errors are the non-Kekulé-derived cations (1.0–2.6 D).
+    - **DFT-FD G5 ceiling** (B3LYP dipoles along v7 modes; 5 pairs ≤12 C):
+      - q0 6.2 µm |dev| is 0.13 for DFT against 0.72 for polar, so that miss is the dipole model's.
+      - q1 band-pass is 0.20 for both, so for small cations the ceiling is set by v7's Hessian.
+    - **Finite-T observables are insensitive to the static error:**
+      - A 1 D body-fixed offset changes slopes by ≤0.03 %/100 K.
+      - polar_v7 on the DFT-AIMD frames of naphthalene gives a dipole-only slope error ≤0.4 %/100 K.
+      - C92H24_6477⁺ (static 1.90 D) has smooth 300/600/900 K slopes, shifts and widths, like C74H22_6602⁺ (0.22 D).
+    - **Naphthalene v7 MLMD vs cloud-aimd:** neutral in-plane +5.4 ± 0.8 vs −0.65 ± 1.9 %/100 K. This is a force-model
+      effect.
+    - **v8 rerun (2026-11-25):** v8 + polar_v7 gives neutral in-plane +5.15 ± 0.84 (unchanged) and cation in-plane
+      −0.95 ± 0.30 (AIMD −2.08 ± 0.47). Cation slopes are inside B4's ±3 %/100 K but about 1 %/100 K shallow.
+      Neutral in-plane MLMD slopes need an AIMD cross-check.
+  - **Freeze (coordinator, 2026-11-25 20:10 KST):** `polar_v7` is the D1 finite-T dipole model.
+    - Gate (a) at ≥80 atoms is replaced by a finite-T criterion: paired dipole-only slope error ≤0.4 %/100 K, against
+      B4's ±3 %/100 K bar.
+    - Non-Kekulé-derived cations are out of scope.
+    - No 50–85 C dipole DFT batch.
+    - Archived as `gh200:~/projects/pah-data/polar_v7-2026-11-25.tgz` (sha256 `145bb7da…6715`; model, configs,
+      `polar_fastgraph.py`, eval, G5/diag/MLMD analysis JSON, scripts). myhub `pah-data` is deprecated.
 - 2026-11-25/26 (project node): **v8 pre-freeze checks; v8 frozen as the D1 force model.** (a) Regression G4,
   batched (`d1/mace_md_batch.py multi --cueq --parity 4`: mixed species and per-system T in one TorchSim batch, float32):
   held-out sp2 species C12H8_385, C16H12_335, C28H14_2226, C72H22_9911, C96H26_9397 × 300/900/1200 K × 8 replicas ×
