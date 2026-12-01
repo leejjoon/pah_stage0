@@ -1,6 +1,8 @@
 """Structure profile of PAH xyz files (standard library only; Python >= 3.6, so it runs on a login node):
 Nc, NH, N, O, sp3 C, CH2, bare edge C, pentagons (chordless 5-cycles), solo/duo/trio/quartet H counts (runs of bonded
-aromatic CH carbons; runs longer than 4 count as quartet). Usage: python3 d1/profile_xyz.py XYZ_DIR OUT.csv"""
+aromatic CH carbons; runs longer than 4 count as quartet), and the aliphatic carriers: sp3 CH3, CH2 and tertiary CH
+(4-coordinate C with 3, 2, 1 H), nH_aliph = 3 CH3 + 2 CH2 + tert, f_aliph_mol = nH_aliph / nH and
+eta_CH2_mol = (nH_CH2 + nH_tert) / nH_aliph (empty when nH_aliph = 0). Usage: python3 d1/profile_xyz.py XYZ_DIR OUT.csv"""
 import sys, os, math, csv, collections
 
 R = {'C': 0.76, 'H': 0.31, 'N': 0.71, 'O': 0.66}
@@ -95,12 +97,26 @@ def profile_atoms(at, name):
     bare = sum(1 for i, a in enumerate(at) if a[0] == 'C' and len(nb[i]) == 2)   # dehydrogenated edge C
     ch2 = sum(1 for i, a in enumerate(at) if a[0] == 'C' and nHonC(i) == 2)
     tot = sum(groups.values()) or 1
+    # aliphatic (sp3, 4-coordinate) C-H carriers, SPHEREX_STAGE1_PLAN Phase 0: methyl CH3, methylene CH2 and tertiary
+    # CH. A 3-coordinate C with two H (exocyclic =CH2, vinyl) is sp2 and counted apart (vinylCH2), not as aliphatic.
+    sp3c = [i for i, a in enumerate(at) if a[0] == 'C' and len(nb[i]) == 4]
+    ch3 = sum(1 for i in sp3c if nHonC(i) == 3)
+    ch2s = sum(1 for i in sp3c if nHonC(i) == 2)
+    tert = sum(1 for i in sp3c if nHonC(i) == 1)
+    vinyl = sum(1 for i, a in enumerate(at) if a[0] == 'C' and len(nb[i]) == 3 and nHonC(i) == 2)
+    nh_al = 3 * ch3 + 2 * ch2s + tert
+    nh_ar = sum(groups.values())
     return dict(file=name, uid=name.split('_')[-1].split('.')[0], frags=components(at, nb),
                 nC=nC, nH=nH, nN=el['N'], nO=el['O'], other=sum(v for k, v in el.items() if k not in R),
                 sp3C=sp3, CH2=ch2, bareC=bare, pent=five_rings(at, nb),
                 solo=groups[1], duo=groups[2], trio=groups[3], quartet=groups[4],
                 f_solo=round(groups[1] / tot, 3), f_duo=round(groups[2] / tot, 3),
-                f_trio=round(groups[3] / tot, 3), f_quart=round(groups[4] / tot, 3))
+                f_trio=round(groups[3] / tot, 3), f_quart=round(groups[4] / tot, 3),
+                CH3=ch3, CH2sp3=ch2s, tertCH=tert, vinylCH2=vinyl,
+                nH_CH3=3 * ch3, nH_CH2=2 * ch2s, nH_tert=tert, nH_arom=nh_ar, nH_aliph=nh_al,
+                nH_other=nH - nh_al - nh_ar,
+                f_aliph_mol=round(nh_al / nH, 4) if nH else 0.0,
+                eta_CH2_mol=round((2 * ch2s + tert) / nh_al, 4) if nh_al else '')
 
 
 if __name__ == '__main__':

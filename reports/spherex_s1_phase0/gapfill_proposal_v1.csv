@@ -1,0 +1,152 @@
+job,start_xyz,formula,nC,charge,mult,method,cls,variant,CH3,CH2,tert,f_aliph_mol,eta_CH2_mol,core_uid,sites,est_gpu_h
+C22H12_2347_H2_q0,d1/aliph_gapfill_v1/xyz/C22H12_2347_H2_q0.xyz,C22H14,22,0,1,RKS,superH,H2,0,2,0,0.2857,1.0,2347,"+H C0,C2 (duo pair)",0.39
+C22H12_2347_H2_q1,d1/aliph_gapfill_v1/xyz/C22H12_2347_H2_q1.xyz,C22H14,22,1,2,UKS,superH,H2,0,2,0,0.2857,1.0,2347,"+H C0,C2 (duo pair)",0.65
+C22H12_2347_H2t_q0,d1/aliph_gapfill_v1/xyz/C22H12_2347_H2t_q0.xyz,C22H14,22,0,1,RKS,superH,H2t,0,1,1,0.2143,1.0,2347,"+H C3(junction),C1",0.39
+C22H12_2347_H2t_q1,d1/aliph_gapfill_v1/xyz/C22H12_2347_H2t_q1.xyz,C22H14,22,1,2,UKS,superH,H2t,0,1,1,0.2143,1.0,2347,"+H C3(junction),C1",0.65
+C22H12_2347_M1_q0,d1/aliph_gapfill_v1/xyz/C22H12_2347_M1_q0.xyz,C23H14,23,0,1,RKS,methyl,M1,1,0,0,0.2143,0.0,2347,H23@C1(solo),0.39
+C22H12_2347_M1_q1,d1/aliph_gapfill_v1/xyz/C22H12_2347_M1_q1.xyz,C23H14,23,1,2,UKS,methyl,M1,1,0,0,0.2143,0.0,2347,H23@C1(solo),0.65
+C22H12_2347_M2_q0,d1/aliph_gapfill_v1/xyz/C22H12_2347_M2_q0.xyz,C24H16,24,0,1,RKS,methyl,M2,2,0,0,0.375,0.0,2347,H23@C1(solo);H29@C17(solo),0.39
+C22H12_2347_M2_q1,d1/aliph_gapfill_v1/xyz/C22H12_2347_M2_q1.xyz,C24H16,24,1,2,UKS,methyl,M2,2,0,0,0.375,0.0,2347,H23@C1(solo);H29@C17(solo),0.65
+C22H12_2347_M4_q0,d1/aliph_gapfill_v1/xyz/C22H12_2347_M4_q0.xyz,C26H20,26,0,1,RKS,methyl,M4,4,0,0,0.6,0.0,2347,H23@C1(solo);H29@C17(solo);H24@C2(duo);H32@C20(duo),0.39
+C22H12_2347_M4_q1,d1/aliph_gapfill_v1/xyz/C22H12_2347_M4_q1.xyz,C26H20,26,1,2,UKS,methyl,M4,4,0,0,0.6,0.0,2347,H23@C1(solo);H29@C17(solo);H24@C2(duo);H32@C20(duo),0.65
+C28H14_2231_H2_q0,d1/aliph_gapfill_v1/xyz/C28H14_2231_H2_q0.xyz,C28H16,28,0,1,RKS,superH,H2,0,2,0,0.25,1.0,2231,"+H C16,C17 (duo pair)",0.39
+C28H14_2231_H2_q1,d1/aliph_gapfill_v1/xyz/C28H14_2231_H2_q1.xyz,C28H16,28,1,2,UKS,superH,H2,0,2,0,0.25,1.0,2231,"+H C16,C17 (duo pair)",0.65
+C28H14_2231_H2t_q0,d1/aliph_gapfill_v1/xyz/C28H14_2231_H2t_q0.xyz,C28H16,28,0,1,RKS,superH,H2t,0,1,1,0.1875,1.0,2231,"+H C15(junction),C26",0.39
+C28H14_2231_H2t_q1,d1/aliph_gapfill_v1/xyz/C28H14_2231_H2t_q1.xyz,C28H16,28,1,2,UKS,superH,H2t,0,1,1,0.1875,1.0,2231,"+H C15(junction),C26",0.65
+C28H14_2231_M1_q0,d1/aliph_gapfill_v1/xyz/C28H14_2231_M1_q0.xyz,C29H16,29,0,1,RKS,methyl,M1,1,0,0,0.1875,0.0,2231,H3@C26(solo),0.39
+C28H14_2231_M1_q1,d1/aliph_gapfill_v1/xyz/C28H14_2231_M1_q1.xyz,C29H16,29,1,2,UKS,methyl,M1,1,0,0,0.1875,0.0,2231,H3@C26(solo),0.65
+C28H14_2231_M2_q0,d1/aliph_gapfill_v1/xyz/C28H14_2231_M2_q0.xyz,C30H18,30,0,1,RKS,methyl,M2,2,0,0,0.3333,0.0,2231,H3@C26(solo);H9@C34(duo),0.39
+C28H14_2231_M2_q1,d1/aliph_gapfill_v1/xyz/C28H14_2231_M2_q1.xyz,C30H18,30,1,2,UKS,methyl,M2,2,0,0,0.3333,0.0,2231,H3@C26(solo);H9@C34(duo),0.65
+C30H14_7277_H2_q0,d1/aliph_gapfill_v1/xyz/C30H14_7277_H2_q0.xyz,C30H16,30,0,1,RKS,superH,H2,0,2,0,0.25,1.0,7277,"+H C1,C3 (duo pair)",0.39
+C30H14_7277_H2_q1,d1/aliph_gapfill_v1/xyz/C30H14_7277_H2_q1.xyz,C30H16,30,1,2,UKS,superH,H2,0,2,0,0.25,1.0,7277,"+H C1,C3 (duo pair)",0.65
+C30H14_7277_H2t_q0,d1/aliph_gapfill_v1/xyz/C30H14_7277_H2t_q0.xyz,C30H16,30,0,1,RKS,superH,H2t,0,1,1,0.1875,1.0,7277,"+H C2(junction),C0",0.39
+C30H14_7277_H2t_q1,d1/aliph_gapfill_v1/xyz/C30H14_7277_H2t_q1.xyz,C30H16,30,1,2,UKS,superH,H2t,0,1,1,0.1875,1.0,7277,"+H C2(junction),C0",0.65
+C30H14_7277_M1_q0,d1/aliph_gapfill_v1/xyz/C30H14_7277_M1_q0.xyz,C31H16,31,0,1,RKS,methyl,M1,1,0,0,0.1875,0.0,7277,H30@C0(solo),0.39
+C30H14_7277_M1_q1,d1/aliph_gapfill_v1/xyz/C30H14_7277_M1_q1.xyz,C31H16,31,1,2,UKS,methyl,M1,1,0,0,0.1875,0.0,7277,H30@C0(solo),0.65
+C28H14_2231_M4_q0,d1/aliph_gapfill_v1/xyz/C28H14_2231_M4_q0.xyz,C32H22,32,0,1,RKS,methyl,M4,4,0,0,0.5455,0.0,2231,H3@C26(solo);H9@C34(duo);H1@C17(duo);H7@C31(duo),0.39
+C28H14_2231_M4_q1,d1/aliph_gapfill_v1/xyz/C28H14_2231_M4_q1.xyz,C32H22,32,1,2,UKS,methyl,M4,4,0,0,0.5455,0.0,2231,H3@C26(solo);H9@C34(duo);H1@C17(duo);H7@C31(duo),0.65
+C30H14_7277_M2_q0,d1/aliph_gapfill_v1/xyz/C30H14_7277_M2_q0.xyz,C32H18,32,0,1,RKS,methyl,M2,2,0,0,0.3333,0.0,7277,H30@C0(solo);H42@C28(duo),0.39
+C30H14_7277_M2_q1,d1/aliph_gapfill_v1/xyz/C30H14_7277_M2_q1.xyz,C32H18,32,1,2,UKS,methyl,M2,2,0,0,0.3333,0.0,7277,H30@C0(solo);H42@C28(duo),0.65
+C30H14_7277_M4_q0,d1/aliph_gapfill_v1/xyz/C30H14_7277_M4_q0.xyz,C34H22,34,0,1,RKS,methyl,M4,4,0,0,0.5455,0.0,7277,H30@C0(solo);H42@C28(duo);H38@C22(duo);H32@C3(duo),0.39
+C30H14_7277_M4_q1,d1/aliph_gapfill_v1/xyz/C30H14_7277_M4_q1.xyz,C34H22,34,1,2,UKS,methyl,M4,4,0,0,0.5455,0.0,7277,H30@C0(solo);H42@C28(duo);H38@C22(duo);H32@C3(duo),0.65
+C34H16_3161_H2_q0,d1/aliph_gapfill_v1/xyz/C34H16_3161_H2_q0.xyz,C34H18,34,0,1,RKS,superH,H2,0,2,0,0.2222,1.0,3161,"+H C15,C21 (duo pair)",0.39
+C34H16_3161_H2_q1,d1/aliph_gapfill_v1/xyz/C34H16_3161_H2_q1.xyz,C34H18,34,1,2,UKS,superH,H2,0,2,0,0.2222,1.0,3161,"+H C15,C21 (duo pair)",0.65
+C34H16_3161_H2t_q0,d1/aliph_gapfill_v1/xyz/C34H16_3161_H2t_q0.xyz,C34H18,34,0,1,RKS,superH,H2t,0,1,1,0.1667,1.0,3161,"+H C1(junction),C5",0.39
+C34H16_3161_H2t_q1,d1/aliph_gapfill_v1/xyz/C34H16_3161_H2t_q1.xyz,C34H18,34,1,2,UKS,superH,H2t,0,1,1,0.1667,1.0,3161,"+H C1(junction),C5",0.65
+C34H16_3161_M1_q0,d1/aliph_gapfill_v1/xyz/C34H16_3161_M1_q0.xyz,C35H18,35,0,1,RKS,methyl,M1,1,0,0,0.1667,0.0,3161,H3@C2(solo),0.39
+C34H16_3161_M1_q1,d1/aliph_gapfill_v1/xyz/C34H16_3161_M1_q1.xyz,C35H18,35,1,2,UKS,methyl,M1,1,0,0,0.1667,0.0,3161,H3@C2(solo),0.65
+C34H16_3161_M2_q0,d1/aliph_gapfill_v1/xyz/C34H16_3161_M2_q0.xyz,C36H20,36,0,1,RKS,methyl,M2,2,0,0,0.3,0.0,3161,H3@C2(solo);H46@C20(solo),0.54
+C34H16_3161_M2_q1,d1/aliph_gapfill_v1/xyz/C34H16_3161_M2_q1.xyz,C36H20,36,1,2,UKS,methyl,M2,2,0,0,0.3,0.0,3161,H3@C2(solo);H46@C20(solo),0.9
+C34H16_3161_M4_q0,d1/aliph_gapfill_v1/xyz/C34H16_3161_M4_q0.xyz,C38H24,38,0,1,RKS,methyl,M4,4,0,0,0.5,0.0,3161,H3@C2(solo);H46@C20(solo);H31@C30(solo);H44@C7(solo),0.54
+C34H16_3161_M4_q1,d1/aliph_gapfill_v1/xyz/C34H16_3161_M4_q1.xyz,C38H24,38,1,2,UKS,methyl,M4,4,0,0,0.5,0.0,3161,H3@C2(solo);H46@C20(solo);H31@C30(solo);H44@C7(solo),0.9
+C38H16_7130_H2_q0,d1/aliph_gapfill_v1/xyz/C38H16_7130_H2_q0.xyz,C38H18,38,0,1,RKS,superH,H2,0,2,0,0.2222,1.0,7130,"+H C0,C1 (duo pair)",0.54
+C38H16_7130_H2_q1,d1/aliph_gapfill_v1/xyz/C38H16_7130_H2_q1.xyz,C38H18,38,1,2,UKS,superH,H2,0,2,0,0.2222,1.0,7130,"+H C0,C1 (duo pair)",0.9
+C38H16_7130_H2t_q0,d1/aliph_gapfill_v1/xyz/C38H16_7130_H2t_q0.xyz,C38H18,38,0,1,RKS,superH,H2t,0,1,1,0.1667,1.0,7130,"+H C28(junction),C33",0.54
+C38H16_7130_H2t_q1,d1/aliph_gapfill_v1/xyz/C38H16_7130_H2t_q1.xyz,C38H18,38,1,2,UKS,superH,H2t,0,1,1,0.1667,1.0,7130,"+H C28(junction),C33",0.9
+C38H16_7130_M1_q0,d1/aliph_gapfill_v1/xyz/C38H16_7130_M1_q0.xyz,C39H18,39,0,1,RKS,methyl,M1,1,0,0,0.1667,0.0,7130,H49@C33(solo),0.54
+C38H16_7130_M1_q1,d1/aliph_gapfill_v1/xyz/C38H16_7130_M1_q1.xyz,C39H18,39,1,2,UKS,methyl,M1,1,0,0,0.1667,0.0,7130,H49@C33(solo),0.9
+C38H16_7130_M2_q0,d1/aliph_gapfill_v1/xyz/C38H16_7130_M2_q0.xyz,C40H20,40,0,1,RKS,methyl,M2,2,0,0,0.3,0.0,7130,H49@C33(solo);H41@C5(duo),0.54
+C38H16_7130_M2_q1,d1/aliph_gapfill_v1/xyz/C38H16_7130_M2_q1.xyz,C40H20,40,1,2,UKS,methyl,M2,2,0,0,0.3,0.0,7130,H49@C33(solo);H41@C5(duo),0.9
+C40H16_7069_H2_q0,d1/aliph_gapfill_v1/xyz/C40H16_7069_H2_q0.xyz,C40H18,40,0,1,RKS,superH,H2,0,2,0,0.2222,1.0,7069,"+H C2,C4 (duo pair)",0.54
+C40H16_7069_H2_q1,d1/aliph_gapfill_v1/xyz/C40H16_7069_H2_q1.xyz,C40H18,40,1,2,UKS,superH,H2,0,2,0,0.2222,1.0,7069,"+H C2,C4 (duo pair)",0.9
+C40H16_7069_H2t_q0,d1/aliph_gapfill_v1/xyz/C40H16_7069_H2t_q0.xyz,C40H18,40,0,1,RKS,superH,H2t,0,1,1,0.1667,1.0,7069,"+H C18(junction),C22",0.54
+C40H16_7069_H2t_q1,d1/aliph_gapfill_v1/xyz/C40H16_7069_H2t_q1.xyz,C40H18,40,1,2,UKS,superH,H2t,0,1,1,0.1667,1.0,7069,"+H C18(junction),C22",0.9
+C40H16_7069_M1_q0,d1/aliph_gapfill_v1/xyz/C40H16_7069_M1_q0.xyz,C41H18,41,0,1,RKS,methyl,M1,1,0,0,0.1667,0.0,7069,H30@C22(solo),0.54
+C40H16_7069_M1_q1,d1/aliph_gapfill_v1/xyz/C40H16_7069_M1_q1.xyz,C41H18,41,1,2,UKS,methyl,M1,1,0,0,0.1667,0.0,7069,H30@C22(solo),0.9
+C38H16_7130_M4_q0,d1/aliph_gapfill_v1/xyz/C38H16_7130_M4_q0.xyz,C42H24,42,0,1,RKS,methyl,M4,4,0,0,0.5,0.0,7130,H49@C33(solo);H41@C5(duo);H42@C11(duo);H53@C37(duo),0.54
+C38H16_7130_M4_q1,d1/aliph_gapfill_v1/xyz/C38H16_7130_M4_q1.xyz,C42H24,42,1,2,UKS,methyl,M4,4,0,0,0.5,0.0,7130,H49@C33(solo);H41@C5(duo);H42@C11(duo);H53@C37(duo),0.9
+C40H16_7069_M2_q0,d1/aliph_gapfill_v1/xyz/C40H16_7069_M2_q0.xyz,C42H20,42,0,1,RKS,methyl,M2,2,0,0,0.3,0.0,7069,H30@C22(solo);H33@C25(solo),0.54
+C40H16_7069_M2_q1,d1/aliph_gapfill_v1/xyz/C40H16_7069_M2_q1.xyz,C42H20,42,1,2,UKS,methyl,M2,2,0,0,0.3,0.0,7069,H30@C22(solo);H33@C25(solo),0.9
+C40H16_7069_M4_q0,d1/aliph_gapfill_v1/xyz/C40H16_7069_M4_q0.xyz,C44H24,44,0,1,RKS,methyl,M4,4,0,0,0.5,0.0,7069,H30@C22(solo);H33@C25(solo);H31@C23(solo);H32@C24(duo),0.54
+C40H16_7069_M4_q1,d1/aliph_gapfill_v1/xyz/C40H16_7069_M4_q1.xyz,C44H24,44,1,2,UKS,methyl,M4,4,0,0,0.5,0.0,7069,H30@C22(solo);H33@C25(solo);H31@C23(solo);H32@C24(duo),0.9
+C50H18_6804_H2_q0,d1/aliph_gapfill_v1/xyz/C50H18_6804_H2_q0.xyz,C50H20,50,0,1,RKS,superH,H2,0,2,0,0.2,1.0,6804,"+H C3,C9 (duo pair)",0.54
+C50H18_6804_H2_q1,d1/aliph_gapfill_v1/xyz/C50H18_6804_H2_q1.xyz,C50H20,50,1,2,UKS,superH,H2,0,2,0,0.2,1.0,6804,"+H C3,C9 (duo pair)",0.9
+C50H18_6804_H2t_q0,d1/aliph_gapfill_v1/xyz/C50H18_6804_H2t_q0.xyz,C50H20,50,0,1,RKS,superH,H2t,0,1,1,0.15,1.0,6804,"+H C13(junction),C22",0.54
+C50H18_6804_H2t_q1,d1/aliph_gapfill_v1/xyz/C50H18_6804_H2t_q1.xyz,C50H20,50,1,2,UKS,superH,H2t,0,1,1,0.15,1.0,6804,"+H C13(junction),C22",0.9
+C50H18_6804_M1_q0,d1/aliph_gapfill_v1/xyz/C50H18_6804_M1_q0.xyz,C51H20,51,0,1,RKS,methyl,M1,1,0,0,0.15,0.0,6804,H57@C22(solo),0.84
+C50H18_6804_M1_q1,d1/aliph_gapfill_v1/xyz/C50H18_6804_M1_q1.xyz,C51H20,51,1,2,UKS,methyl,M1,1,0,0,0.15,0.0,6804,H57@C22(solo),1.4
+C50H18_6804_M2_q0,d1/aliph_gapfill_v1/xyz/C50H18_6804_M2_q0.xyz,C52H22,52,0,1,RKS,methyl,M2,2,0,0,0.2727,0.0,6804,H57@C22(solo);H60@C33(solo),0.84
+C50H18_6804_M2_q1,d1/aliph_gapfill_v1/xyz/C50H18_6804_M2_q1.xyz,C52H22,52,1,2,UKS,methyl,M2,2,0,0,0.2727,0.0,6804,H57@C22(solo);H60@C33(solo),1.4
+C52H18_3173_H2_q0,d1/aliph_gapfill_v1/xyz/C52H18_3173_H2_q0.xyz,C52H20,52,0,1,RKS,superH,H2,0,2,0,0.2,1.0,3173,"+H C3,C10 (duo pair)",0.84
+C52H18_3173_H2_q1,d1/aliph_gapfill_v1/xyz/C52H18_3173_H2_q1.xyz,C52H20,52,1,2,UKS,superH,H2,0,2,0,0.2,1.0,3173,"+H C3,C10 (duo pair)",1.4
+C52H18_3173_H2t_q0,d1/aliph_gapfill_v1/xyz/C52H18_3173_H2t_q0.xyz,C52H20,52,0,1,RKS,superH,H2t,0,1,1,0.15,1.0,3173,"+H C1(junction),C0",0.84
+C52H18_3173_H2t_q1,d1/aliph_gapfill_v1/xyz/C52H18_3173_H2t_q1.xyz,C52H20,52,1,2,UKS,superH,H2t,0,1,1,0.15,1.0,3173,"+H C1(junction),C0",1.4
+C52H18_3173_M1_q0,d1/aliph_gapfill_v1/xyz/C52H18_3173_M1_q0.xyz,C53H20,53,0,1,RKS,methyl,M1,1,0,0,0.15,0.0,3173,H52@C0(solo),0.84
+C52H18_3173_M1_q1,d1/aliph_gapfill_v1/xyz/C52H18_3173_M1_q1.xyz,C53H20,53,1,2,UKS,methyl,M1,1,0,0,0.15,0.0,3173,H52@C0(solo),1.4
+C50H18_6804_M4_q0,d1/aliph_gapfill_v1/xyz/C50H18_6804_M4_q0.xyz,C54H26,54,0,1,RKS,methyl,M4,4,0,0,0.4615,0.0,6804,H57@C22(solo);H60@C33(solo);H63@C45(solo);H51@C4(duo),0.84
+C50H18_6804_M4_q1,d1/aliph_gapfill_v1/xyz/C50H18_6804_M4_q1.xyz,C54H26,54,1,2,UKS,methyl,M4,4,0,0,0.4615,0.0,6804,H57@C22(solo);H60@C33(solo);H63@C45(solo);H51@C4(duo),1.4
+C52H18_3173_M2_q0,d1/aliph_gapfill_v1/xyz/C52H18_3173_M2_q0.xyz,C54H22,54,0,1,RKS,methyl,M2,2,0,0,0.2727,0.0,3173,H52@C0(solo);H68@C50(solo),0.84
+C52H18_3173_M2_q1,d1/aliph_gapfill_v1/xyz/C52H18_3173_M2_q1.xyz,C54H22,54,1,2,UKS,methyl,M2,2,0,0,0.2727,0.0,3173,H52@C0(solo);H68@C50(solo),1.4
+C52H18_3173_M4_q0,d1/aliph_gapfill_v1/xyz/C52H18_3173_M4_q0.xyz,C56H26,56,0,1,RKS,methyl,M4,4,0,0,0.4615,0.0,3173,H52@C0(solo);H68@C50(solo);H60@C28(solo);H61@C32(solo),0.84
+C52H18_3173_M4_q1,d1/aliph_gapfill_v1/xyz/C52H18_3173_M4_q1.xyz,C56H26,56,1,2,UKS,methyl,M4,4,0,0,0.4615,0.0,3173,H52@C0(solo);H68@C50(solo);H60@C28(solo);H61@C32(solo),1.4
+C62H20_6673_H2_q0,d1/aliph_gapfill_v1/xyz/C62H20_6673_H2_q0.xyz,C62H22,62,0,1,RKS,superH,H2,0,2,0,0.1818,1.0,6673,"+H C1,C7 (duo pair)",0.84
+C62H20_6673_H2_q1,d1/aliph_gapfill_v1/xyz/C62H20_6673_H2_q1.xyz,C62H22,62,1,2,UKS,superH,H2,0,2,0,0.1818,1.0,6673,"+H C1,C7 (duo pair)",1.4
+C62H20_6673_H2t_q0,d1/aliph_gapfill_v1/xyz/C62H20_6673_H2t_q0.xyz,C62H22,62,0,1,RKS,superH,H2t,0,1,1,0.1364,1.0,6673,"+H C4(junction),C12",0.84
+C62H20_6673_H2t_q1,d1/aliph_gapfill_v1/xyz/C62H20_6673_H2t_q1.xyz,C62H22,62,1,2,UKS,superH,H2t,0,1,1,0.1364,1.0,6673,"+H C4(junction),C12",1.4
+C62H20_6673_M1_q0,d1/aliph_gapfill_v1/xyz/C62H20_6673_M1_q0.xyz,C63H22,63,0,1,RKS,methyl,M1,1,0,0,0.1364,0.0,6673,H64@C12(solo),0.84
+C62H20_6673_M1_q1,d1/aliph_gapfill_v1/xyz/C62H20_6673_M1_q1.xyz,C63H22,63,1,2,UKS,methyl,M1,1,0,0,0.1364,0.0,6673,H64@C12(solo),1.4
+C62H20_6673_M2_q0,d1/aliph_gapfill_v1/xyz/C62H20_6673_M2_q0.xyz,C64H24,64,0,1,RKS,methyl,M2,2,0,0,0.25,0.0,6673,H64@C12(solo);H80@C60(solo),0.84
+C62H20_6673_M2_q1,d1/aliph_gapfill_v1/xyz/C62H20_6673_M2_q1.xyz,C64H24,64,1,2,UKS,methyl,M2,2,0,0,0.25,0.0,6673,H64@C12(solo);H80@C60(solo),1.4
+C62H20_6673_M4_q0,d1/aliph_gapfill_v1/xyz/C62H20_6673_M4_q0.xyz,C66H28,66,0,1,RKS,methyl,M4,4,0,0,0.4286,0.0,6673,H64@C12(solo);H80@C60(solo);H70@C30(solo);H73@C43(solo),0.84
+C62H20_6673_M4_q1,d1/aliph_gapfill_v1/xyz/C62H20_6673_M4_q1.xyz,C66H28,66,1,2,UKS,methyl,M4,4,0,0,0.4286,0.0,6673,H64@C12(solo);H80@C60(solo);H70@C30(solo);H73@C43(solo),1.4
+C74H22_9884_H2_q0,d1/aliph_gapfill_v1/xyz/C74H22_9884_H2_q0.xyz,C74H24,74,0,1,RKS,superH,H2,0,2,0,0.1667,1.0,9884,"+H C16,C29 (duo pair)",0.84
+C74H22_9884_H2_q1,d1/aliph_gapfill_v1/xyz/C74H22_9884_H2_q1.xyz,C74H24,74,1,2,UKS,superH,H2,0,2,0,0.1667,1.0,9884,"+H C16,C29 (duo pair)",1.4
+C74H22_9884_H2t_q0,d1/aliph_gapfill_v1/xyz/C74H22_9884_H2t_q0.xyz,C74H24,74,0,1,RKS,superH,H2t,0,1,1,0.125,1.0,9884,"+H C4(junction),C15",0.84
+C74H22_9884_H2t_q1,d1/aliph_gapfill_v1/xyz/C74H22_9884_H2t_q1.xyz,C74H24,74,1,2,UKS,superH,H2t,0,1,1,0.125,1.0,9884,"+H C4(junction),C15",1.4
+C74H22_9884_M1_q0,d1/aliph_gapfill_v1/xyz/C74H22_9884_M1_q0.xyz,C75H24,75,0,1,RKS,methyl,M1,1,0,0,0.125,0.0,9884,H74@C14(solo),0.84
+C74H22_9884_M1_q1,d1/aliph_gapfill_v1/xyz/C74H22_9884_M1_q1.xyz,C75H24,75,1,2,UKS,methyl,M1,1,0,0,0.125,0.0,9884,H74@C14(solo),1.4
+C74H22_9884_M2_q0,d1/aliph_gapfill_v1/xyz/C74H22_9884_M2_q0.xyz,C76H26,76,0,1,RKS,methyl,M2,2,0,0,0.2308,0.0,9884,H74@C14(solo);H77@C17(solo),1.26
+C74H22_9884_M2_q1,d1/aliph_gapfill_v1/xyz/C74H22_9884_M2_q1.xyz,C76H26,76,1,2,UKS,methyl,M2,2,0,0,0.2308,0.0,9884,H74@C14(solo);H77@C17(solo),2.1
+C74H22_9884_M4_q0,d1/aliph_gapfill_v1/xyz/C74H22_9884_M4_q0.xyz,C78H30,78,0,1,RKS,methyl,M4,4,0,0,0.4,0.0,9884,H74@C14(solo);H77@C17(solo);H93@C71(solo);H85@C58(solo),1.26
+C74H22_9884_M4_q1,d1/aliph_gapfill_v1/xyz/C74H22_9884_M4_q1.xyz,C78H30,78,1,2,UKS,methyl,M4,4,0,0,0.4,0.0,9884,H74@C14(solo);H77@C17(solo);H93@C71(solo);H85@C58(solo),2.1
+C78H22_6581_H2_q0,d1/aliph_gapfill_v1/xyz/C78H22_6581_H2_q0.xyz,C78H24,78,0,1,RKS,superH,H2,0,2,0,0.1667,1.0,6581,"+H C29,C41 (duo pair)",1.26
+C78H22_6581_H2_q1,d1/aliph_gapfill_v1/xyz/C78H22_6581_H2_q1.xyz,C78H24,78,1,2,UKS,superH,H2,0,2,0,0.1667,1.0,6581,"+H C29,C41 (duo pair)",2.1
+C78H22_6581_H2t_q0,d1/aliph_gapfill_v1/xyz/C78H22_6581_H2t_q0.xyz,C78H24,78,0,1,RKS,superH,H2t,0,1,1,0.125,1.0,6581,"+H C15(junction),C5",1.26
+C78H22_6581_H2t_q1,d1/aliph_gapfill_v1/xyz/C78H22_6581_H2t_q1.xyz,C78H24,78,1,2,UKS,superH,H2t,0,1,1,0.125,1.0,6581,"+H C15(junction),C5",2.1
+C78H22_6581_M1_q0,d1/aliph_gapfill_v1/xyz/C78H22_6581_M1_q0.xyz,C79H24,79,0,1,RKS,methyl,M1,1,0,0,0.125,0.0,6581,H78@C5(solo),1.26
+C78H22_6581_M1_q1,d1/aliph_gapfill_v1/xyz/C78H22_6581_M1_q1.xyz,C79H24,79,1,2,UKS,methyl,M1,1,0,0,0.125,0.0,6581,H78@C5(solo),2.1
+C78H22_6581_M2_q0,d1/aliph_gapfill_v1/xyz/C78H22_6581_M2_q0.xyz,C80H26,80,0,1,RKS,methyl,M2,2,0,0,0.2308,0.0,6581,H78@C5(solo);H88@C62(solo),1.26
+C78H22_6581_M2_q1,d1/aliph_gapfill_v1/xyz/C78H22_6581_M2_q1.xyz,C80H26,80,1,2,UKS,methyl,M2,2,0,0,0.2308,0.0,6581,H78@C5(solo);H88@C62(solo),2.1
+C78H22_6581_M4_q0,d1/aliph_gapfill_v1/xyz/C78H22_6581_M4_q0.xyz,C82H30,82,0,1,RKS,methyl,M4,4,0,0,0.4,0.0,6581,H78@C5(solo);H88@C62(solo);H99@C77(solo);H98@C76(solo),1.26
+C78H22_6581_M4_q1,d1/aliph_gapfill_v1/xyz/C78H22_6581_M4_q1.xyz,C82H30,82,1,2,UKS,methyl,M4,4,0,0,0.4,0.0,6581,H78@C5(solo);H88@C62(solo);H99@C77(solo);H98@C76(solo),2.1
+C90H24_6503_H2_q0,d1/aliph_gapfill_v1/xyz/C90H24_6503_H2_q0.xyz,C90H26,90,0,1,RKS,superH,H2,0,2,0,0.1538,1.0,6503,"+H C56,C59 (duo pair)",1.26
+C90H24_6503_H2_q1,d1/aliph_gapfill_v1/xyz/C90H24_6503_H2_q1.xyz,C90H26,90,1,2,UKS,superH,H2,0,2,0,0.1538,1.0,6503,"+H C56,C59 (duo pair)",2.1
+C90H24_6503_H2t_q0,d1/aliph_gapfill_v1/xyz/C90H24_6503_H2t_q0.xyz,C90H26,90,0,1,RKS,superH,H2t,0,1,1,0.1154,1.0,6503,"+H C14(junction),C26",1.26
+C90H24_6503_H2t_q1,d1/aliph_gapfill_v1/xyz/C90H24_6503_H2t_q1.xyz,C90H26,90,1,2,UKS,superH,H2t,0,1,1,0.1154,1.0,6503,"+H C14(junction),C26",2.1
+C90H24_6503_M1_q0,d1/aliph_gapfill_v1/xyz/C90H24_6503_M1_q0.xyz,C91H26,91,0,1,RKS,methyl,M1,1,0,0,0.1154,0.0,6503,H100@C70(solo),1.26
+C90H24_6503_M1_q1,d1/aliph_gapfill_v1/xyz/C90H24_6503_M1_q1.xyz,C91H26,91,1,2,UKS,methyl,M1,1,0,0,0.1154,0.0,6503,H100@C70(solo),2.1
+C90H24_6503_M2_q0,d1/aliph_gapfill_v1/xyz/C90H24_6503_M2_q0.xyz,C92H28,92,0,1,RKS,methyl,M2,2,0,0,0.2143,0.0,6503,H100@C70(solo);H112@C88(solo),1.26
+C90H24_6503_M2_q1,d1/aliph_gapfill_v1/xyz/C90H24_6503_M2_q1.xyz,C92H28,92,1,2,UKS,methyl,M2,2,0,0,0.2143,0.0,6503,H100@C70(solo);H112@C88(solo),2.1
+C90H24_6503_M4_q0,d1/aliph_gapfill_v1/xyz/C90H24_6503_M4_q0.xyz,C94H32,94,0,1,RKS,methyl,M4,4,0,0,0.375,0.0,6503,H100@C70(solo);H112@C88(solo);H109@C83(solo);H105@C75(solo),1.26
+C90H24_6503_M4_q1,d1/aliph_gapfill_v1/xyz/C90H24_6503_M4_q1.xyz,C94H32,94,1,2,UKS,methyl,M4,4,0,0,0.375,0.0,6503,H100@C70(solo);H112@C88(solo);H109@C83(solo);H105@C75(solo),2.1
+C94H24_3211_H2_q0,d1/aliph_gapfill_v1/xyz/C94H24_3211_H2_q0.xyz,C94H26,94,0,1,RKS,superH,H2,0,2,0,0.1538,1.0,3211,"+H C32,C42 (duo pair)",1.26
+C94H24_3211_H2_q1,d1/aliph_gapfill_v1/xyz/C94H24_3211_H2_q1.xyz,C94H26,94,1,2,UKS,superH,H2,0,2,0,0.1538,1.0,3211,"+H C32,C42 (duo pair)",2.1
+C94H24_3211_H2t_q0,d1/aliph_gapfill_v1/xyz/C94H24_3211_H2t_q0.xyz,C94H26,94,0,1,RKS,superH,H2t,0,1,1,0.1154,1.0,3211,"+H C3(junction),C11",1.26
+C94H24_3211_H2t_q1,d1/aliph_gapfill_v1/xyz/C94H24_3211_H2t_q1.xyz,C94H26,94,1,2,UKS,superH,H2t,0,1,1,0.1154,1.0,3211,"+H C3(junction),C11",2.1
+C94H24_3211_M1_q0,d1/aliph_gapfill_v1/xyz/C94H24_3211_M1_q0.xyz,C95H26,95,0,1,RKS,methyl,M1,1,0,0,0.1154,0.0,3211,H94@C11(solo),1.26
+C94H24_3211_M1_q1,d1/aliph_gapfill_v1/xyz/C94H24_3211_M1_q1.xyz,C95H26,95,1,2,UKS,methyl,M1,1,0,0,0.1154,0.0,3211,H94@C11(solo),2.1
+C94H24_3211_M2_q0,d1/aliph_gapfill_v1/xyz/C94H24_3211_M2_q0.xyz,C96H28,96,0,1,RKS,methyl,M2,2,0,0,0.2143,0.0,3211,H94@C11(solo);H106@C82(solo),1.26
+C94H24_3211_M2_q1,d1/aliph_gapfill_v1/xyz/C94H24_3211_M2_q1.xyz,C96H28,96,1,2,UKS,methyl,M2,2,0,0,0.2143,0.0,3211,H94@C11(solo);H106@C82(solo),2.1
+C94H24_3211_M4_q0,d1/aliph_gapfill_v1/xyz/C94H24_3211_M4_q0.xyz,C98H32,98,0,1,RKS,methyl,M4,4,0,0,0.375,0.0,3211,H94@C11(solo);H106@C82(solo);H110@C86(solo);H101@C67(solo),1.26
+C94H24_3211_M4_q1,d1/aliph_gapfill_v1/xyz/C94H24_3211_M4_q1.xyz,C98H32,98,1,2,UKS,methyl,M4,4,0,0,0.375,0.0,3211,H94@C11(solo);H106@C82(solo);H110@C86(solo);H101@C67(solo),2.1
+C20H14_358_cat_q1,PAHdb v4.00 uid 358 (neutral geometry),C20H14,20,1,2,UKS,superH,cat,0,0,2,0.1429,1.0,358,cation of PAHdb singlet neutral,0.65
+C20H16_347_cat_q1,PAHdb v4.00 uid 347 (neutral geometry),C20H16,20,1,2,UKS,superH,cat,0,4,0,0.5,1.0,347,cation of PAHdb singlet neutral,0.65
+C27H14_72_cat_q1,PAHdb v4.00 uid 72 (neutral geometry),C27H14,27,1,2,UKS,superH,cat,0,1,0,0.1429,1.0,72,cation of PAHdb singlet neutral,0.65
+C27H14_71_cat_q1,PAHdb v4.00 uid 71 (neutral geometry),C27H14,27,1,2,UKS,superH,cat,0,1,0,0.1429,1.0,71,cation of PAHdb singlet neutral,0.65
+C27H14_70_cat_q1,PAHdb v4.00 uid 70 (neutral geometry),C27H14,27,1,2,UKS,superH,cat,0,1,0,0.1429,1.0,70,cation of PAHdb singlet neutral,0.65
+C27H14_67_cat_q1,PAHdb v4.00 uid 67 (neutral geometry),C27H14,27,1,2,UKS,superH,cat,0,1,0,0.1429,1.0,67,cation of PAHdb singlet neutral,0.65
+C47H18_86_cat_q1,PAHdb v4.00 uid 86 (neutral geometry),C47H18,47,1,2,UKS,superH,cat,0,1,0,0.1111,1.0,86,cation of PAHdb singlet neutral,0.9
+C47H18_85_cat_q1,PAHdb v4.00 uid 85 (neutral geometry),C47H18,47,1,2,UKS,superH,cat,0,1,0,0.1111,1.0,85,cation of PAHdb singlet neutral,0.9
+C47H18_82_cat_q1,PAHdb v4.00 uid 82 (neutral geometry),C47H18,47,1,2,UKS,superH,cat,0,1,0,0.1111,1.0,82,cation of PAHdb singlet neutral,0.9
+C47H18_81_cat_q1,PAHdb v4.00 uid 81 (neutral geometry),C47H18,47,1,2,UKS,superH,cat,0,1,0,0.1111,1.0,81,cation of PAHdb singlet neutral,0.9
+C47H18_80_cat_q1,PAHdb v4.00 uid 80 (neutral geometry),C47H18,47,1,2,UKS,superH,cat,0,1,0,0.1111,1.0,80,cation of PAHdb singlet neutral,0.9
+C59H20_98_cat_q1,PAHdb v4.00 uid 98 (neutral geometry),C59H20,59,1,2,UKS,superH,cat,0,1,0,0.1,1.0,98,cation of PAHdb singlet neutral,1.4
+C59H20_97_cat_q1,PAHdb v4.00 uid 97 (neutral geometry),C59H20,59,1,2,UKS,superH,cat,0,1,0,0.1,1.0,97,cation of PAHdb singlet neutral,1.4
+C59H20_96_cat_q1,PAHdb v4.00 uid 96 (neutral geometry),C59H20,59,1,2,UKS,superH,cat,0,1,0,0.1,1.0,96,cation of PAHdb singlet neutral,1.4
+C59H20_95_cat_q1,PAHdb v4.00 uid 95 (neutral geometry),C59H20,59,1,2,UKS,superH,cat,0,1,0,0.1,1.0,95,cation of PAHdb singlet neutral,1.4
+C59H20_91_cat_q1,PAHdb v4.00 uid 91 (neutral geometry),C59H20,59,1,2,UKS,superH,cat,0,1,0,0.1,1.0,91,cation of PAHdb singlet neutral,1.4
+C59H20_90_cat_q1,PAHdb v4.00 uid 90 (neutral geometry),C59H20,59,1,2,UKS,superH,cat,0,1,0,0.1,1.0,90,cation of PAHdb singlet neutral,1.4
+C87H24_650_cat_q1,PAHdb v4.00 uid 650 (neutral geometry),C87H24,87,1,2,UKS,superH,cat,0,1,0,0.0833,1.0,650,cation of PAHdb singlet neutral,2.1
+C96H26_692_cat_q1,PAHdb v4.00 uid 692 (neutral geometry),C96H26,96,1,2,UKS,superH,cat,0,0,2,0.0769,1.0,692,cation of PAHdb singlet neutral,2.1
+C96H26_691_cat_q1,PAHdb v4.00 uid 691 (neutral geometry),C96H26,96,1,2,UKS,superH,cat,0,0,2,0.0769,1.0,691,cation of PAHdb singlet neutral,2.1
+C96H28_189_cat_q1,PAHdb v4.00 uid 189 (neutral geometry),C96H28,96,1,2,UKS,superH,cat,0,4,0,0.2857,1.0,189,cation of PAHdb singlet neutral,2.1
