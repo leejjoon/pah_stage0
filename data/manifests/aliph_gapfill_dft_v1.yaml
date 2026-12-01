@@ -1,0 +1,28 @@
+# Data manifest (CLAUDE.md, "Closing out a compute campaign and archiving")
+dataset: aliph_gapfill_dft_v1
+description: >
+  SPHEREx Stage 1 Gate S0 gap-fill: 151 B3LYP/6-31G* geometry optimisations + analytic harmonic frequencies and IR
+  intensities of aliphatic PAH derivatives (CH3 / CH2 / tertiary CH): 13 non-held-out cores (22-94 C) x 5 variants
+  x {neutral singlet RKS, cation doublet UKS} + 21 cation-only jobs on PAHdb v4.00 superhydrogenated neutrals.
+  Per job: result json (geometry, unscaled frequencies, km/mol intensities, dipole, Mulliken, <S^2>), Cartesian
+  Hessian (npy), BFGS and PySCF logs; plus start geometries, job/shard lists, code, run logs, validation reruns.
+sha256: 3b253db10a1b60ec79d76f815b914feb07f8992dd66a316857ed15712e122ff5   # aliph_gapfill_dft_v1-2026-12-01.tgz
+size: 72.6 MB (91 MB unpacked)
+files: aliph_gapfill_dft_v1/SHA256SUMS inside the tarball (792 files); README.txt describes the layout
+left_out: superseded and duplicate run copies (VESSL out/ placeholders, gh200 local_out/), .cur.xyz restart files
+code: uncommitted on feat-spherex-aliph at archive time (based on 8c37939); the exact scripts are in code/ in the
+  tarball (d1/aliph_dft.py, uks_ir.py, aliph_vessl_worker.sh, aliph_local_tail.sh, aliph_xtb_minfix.py, ...)
+produced: >
+  2026-11-29..2026-12-01. VESSL Cloud (org caac): A100 SXM 80 GB (79 jobs) and H100 SXM 80 GB (15 jobs),
+  nvidia/cuda:12.6.3-devel-ubuntu24.04 + pip pins of container D; gh200 GPU 0, container D (57 jobs). VESSL spend
+  $387.61 (user cap $450). Volume pah-spherex-s1 (objvol-jf7ci2skmwpz) deleted by 2026-12-01 after the store copy.
+settings: GPU4PySCF 1.9.2 / PySCF 2.15.0 / CuPy 14.2.0; b3lypg (VWN3), 6-31G* cart (6D), grid (99,590);
+  SCF 1e-9 (opt) / 1e-11 (final); BFGS fmax 0.02 eV/A; CPHF default secondary grid (50,194) SG-1
+checks: 151/151 complete (3N-6 frequencies, Hessian, charge/mult); 109 no imaginary mode, 25 only |f| < 50 cm^-1,
+  17 methyl torsions at -50i..-82i (near-free rotors, not followed by design); UKS <S^2> <= 0.85.
+  VESSL gives no server-side hashes: copy-back validated by content only.
+locations:
+  - gh200:/var/tmp/jjlee-pah/spherex_s1/aliph_gapfill_dft_v1-2026-12-01.tgz   # working copy (NVMe, no backup)
+  - gh200:~/projects/pah-data/aliph_gapfill_dft_v1-2026-12-01.tgz             # store copy 2026-12-01: sidecar + SHA256SUMS, sha256 -c OK, byte-identical to the working copy, chmod 400
+  - z2mini:~/projects/pah-data-mirror/aliph_gapfill_dft_v1-2026-12-01.tgz     # PENDING: pull from z2mini (gh200 cannot reach z2mini)
+record: reports/spherex_s1_gapfill/README.md

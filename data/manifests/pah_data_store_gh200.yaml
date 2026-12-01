@@ -204,3 +204,8 @@ packages:
     size: 24368811171
     origin: local
     content: "D1 cation MLMD trajectories at 900 K (traj/<uid>_T900.npz, 100 cations; MACE v8 q1, 8 replicas x 32,000 frames at 2 fs (64 ps NVE): positions [8, 32000, N, 3] float32, epot/ekin, T_nve, intact flags, model/seed/thermostat metadata); input of cation_mlmd_spectra_v1-2026-11-26.tgz; kept for mode_energy IVR, Eckart-frame and paired re-evaluations (coordinator 2026-11-27 00:09). Contents checked with tar -d before /var/tmp/jjlee-pah/d1/cation_mlmd/traj/ was deleted"
+  - file: aliph_gapfill_dft_v1-2026-12-01.tgz
+    sha256: 3b253db10a1b60ec79d76f815b914feb07f8992dd66a316857ed15712e122ff5
+    size: 72594381
+    origin: local
+    content: "SPHEREx Stage 1 Gate S0 gap-fill DFT (feat-spherex-aliph): 151 B3LYP/6-31G* opt + analytic IR of methyl / CH2 / tertiary-CH PAH derivatives, neutral RKS + cation UKS, with Hessians; manifest data/manifests/aliph_gapfill_dft_v1.yaml"
