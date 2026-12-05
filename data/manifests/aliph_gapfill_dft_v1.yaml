@@ -24,5 +24,5 @@ checks: 151/151 complete (3N-6 frequencies, Hessian, charge/mult); 109 no imagin
 locations:
   - gh200:/var/tmp/jjlee-pah/spherex_s1/aliph_gapfill_dft_v1-2026-12-01.tgz   # working copy (NVMe, no backup)
   - gh200:~/projects/pah-data/aliph_gapfill_dft_v1-2026-12-01.tgz             # store copy 2026-12-01: sidecar + SHA256SUMS, sha256 -c OK, byte-identical to the working copy, chmod 400
-  - z2mini:~/projects/pah-data-mirror/aliph_gapfill_dft_v1-2026-12-01.tgz     # PENDING: pull from z2mini (gh200 cannot reach z2mini)
+  - z2mini:~/projects/pah-data-mirror/aliph_gapfill_dft_v1-2026-12-01.tgz     # mirrored and verified 2026-12-02 (z2mini mirror.sh; shared-notes branch note)
 record: reports/spherex_s1_gapfill/README.md

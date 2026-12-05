@@ -98,6 +98,18 @@ def run(a):
     for k, s in enumerate(seeds):           # Maxwell-Boltzmann at T, per-replica seed
         rng = np.random.default_rng(s)
         v[k] = torch.tensor(rng.standard_normal((N, 3)), dtype=tdt, device=device) * torch.sqrt(kB * Tt[k] / m)[:, None]
+    if a.start:                             # paired ensemble: every replica from one saved state (Gate S1a)
+        z0 = np.load(a.start); x0 = np.asarray(z0["frames_pos"][a.start_frame], float)
+        v0 = np.asarray(z0["frames_vel"][a.start_frame], float)       # ASE velocity units, as saved by aimd_pyscf.py
+        assert x0.shape == (N, 3), "start state does not match the geometry's atoms"
+        x = torch.tensor(x0, dtype=tdt, device=device).expand(B, N, 3).clone()
+        mm = atoms.get_masses()[:, None]; ek0 = 0.5 * (mm * v0 ** 2).sum()
+        for k, s in enumerate(seeds):
+            rng = np.random.default_rng(s)
+            vk = v0 + a.perturb * rng.standard_normal((N, 3)) * np.sqrt(kB * float(Tt[k]) / mm) if k else v0.copy()
+            vk -= (mm * vk).sum(0) / mm.sum()
+            vk *= np.sqrt(ek0 / (0.5 * (mm * vk ** 2).sum()))           # same kinetic energy as the saved state
+            v[k] = torch.tensor(vk, dtype=tdt, device=device)
     gen = torch.Generator(device=device); gen.manual_seed(a.seed0 * 7919 + a.charge)
 
     def fix_com(v):
@@ -247,6 +259,10 @@ def main():
     r.add_argument("--nvt-ps", type=float, default=2.0); r.add_argument("--nve-ps", type=float, default=25.0)
     r.add_argument("--dipole-fs", type=float, default=2.0); r.add_argument("--frames-fs", type=float, default=10.0)
     r.add_argument("--tag", default="naph"); r.add_argument("--seed0", type=int, default=0)
+    r.add_argument("--start", help="npz with frames_pos/frames_vel (aimd_pyscf.py --frames-fs): every replica starts "
+                   "from frame --start-frame, replica k > 0 with velocities perturbed by --perturb x thermal speed and "
+                   "rescaled to the same kinetic energy (paired ensemble; use --nvt-ps 0 and one temperature)")
+    r.add_argument("--start-frame", type=int, default=0); r.add_argument("--perturb", type=float, default=0.01)
     a = ap.parse_args()
     {"run": run, "ref": ref, "relabel": relabel}[a.cmd](a)
 
