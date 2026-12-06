@@ -1,0 +1,47 @@
+3.3/3.4 edge ('C18H12_2355_M1', 0): 3017.0 cm^-1 (highest aliphatic C-H mode 2998.2, lowest aromatic 3035.8)
+3.3/3.4 edge ('C18H12_2355_M1', 1): 3044.2 cm^-1 (highest aliphatic C-H mode 3021.9, lowest aromatic 3066.5)
+3.3/3.4 edge ('C18H12_2355_H2', 0): 2997.2 cm^-1 (highest aliphatic C-H mode 2955.9, lowest aromatic 3038.6)
+3.3/3.4 edge ('C18H12_2355_H2', 1): 3029.6 cm^-1 (highest aliphatic C-H mode 2989.3, lowest aromatic 3069.9)
+series cut to 8.0 ps NVE at 2.0 fs, autocorrelation window 0.64 ps; scaled axis; windows {'3.3': (2995, 3200), '3.4': (2750, 2990), 'CH3_hi': (2940, 2995), 'CH3_lo': (2850, 2940), 'CH2_hi': (2900, 2965), 'CH2_lo': (2740, 2900)}
+DFT  C18H12_2355_H2|q0       300 K (<T>   222, n  1, grid 25.1): 3.3  171.6 km/mol norm 0.855 cen 3056.2  3.4  109.0 km/mol norm 1.132 cen 2919.2  red 0.215
+DFT  C18H12_2355_H2|q0       900 K (<T>   833, n  1, grid 25.1): 3.3  140.7 km/mol norm 0.845 cen 3045.7  3.4  246.3 km/mol norm 1.635 cen 2898.7  red 0.346
+DFT  C18H12_2355_H2|q1       300 K (<T>   259, n  1, grid 25.1): 3.3   41.9 km/mol norm 1.459 cen 3097.6  3.4   32.3 km/mol norm 1.228 cen 2914.8  red 0.214
+DFT  C18H12_2355_H2|q1       900 K (<T>   853, n  1, grid 25.1): 3.3   17.2 km/mol norm 0.743 cen 3084.0  3.4   66.3 km/mol norm 2.560 cen 2919.9  red 0.288
+DFT  C18H12_2355_M1|q0       300 K (<T>   297, n  1, grid 25.1): 3.3  203.6 km/mol norm 0.967 cen 3062.5  3.4   80.0 km/mol norm 1.330 cen 2930.3  red 0.136
+DFT  C18H12_2355_M1|q0       900 K (<T>   932, n  1, grid 25.1): 3.3   63.6 km/mol norm 0.352 cen 3059.6  3.4  215.8 km/mol norm 2.899 cen 2939.4  red 0.174
+DFT  C18H12_2355_M1|q1       300 K (<T>   240, n  1, grid 25.1): 3.3   35.1 km/mol norm 1.597 cen 3105.8  3.4   62.4 km/mol norm 3.024 cen 2882.0  red 0.561
+DFT  C18H12_2355_M1|q1       900 K (<T>   952, n  1, grid 25.1): 3.3   31.7 km/mol norm 1.157 cen 3103.6  3.4  127.2 km/mol norm 10.149 cen 2895.4  red 0.403
+MLMD C18H12_2355_H2|q0       300 K (<T>   222, n  1, grid 25.1): 3.3  158.9 km/mol norm 0.792 cen 3056.2  3.4  107.9 km/mol norm 1.121 cen 2918.3  red 0.226
+MLMD C18H12_2355_H2|q0       900 K (<T>   833, n  1, grid 25.1): 3.3  113.5 km/mol norm 0.682 cen 3044.9  3.4  203.9 km/mol norm 1.354 cen 2896.0  red 0.356
+MLMD C18H12_2355_H2|q1       300 K (<T>   259, n  1, grid 25.1): 3.3   33.8 km/mol norm 1.175 cen 3100.5  3.4   22.8 km/mol norm 0.869 cen 2917.1  red 0.198
+MLMD C18H12_2355_H2|q1       900 K (<T>   853, n  1, grid 25.1): 3.3    8.8 km/mol norm 0.379 cen 3095.6  3.4   38.4 km/mol norm 1.483 cen 2913.3  red 0.328
+MLMD C18H12_2355_M1|q0       300 K (<T>   297, n  1, grid 25.1): 3.3  192.9 km/mol norm 0.916 cen 3062.0  3.4   76.8 km/mol norm 1.276 cen 2929.4  red 0.141
+MLMD C18H12_2355_M1|q0       900 K (<T>   932, n  1, grid 25.1): 3.3   49.6 km/mol norm 0.275 cen 3058.3  3.4  159.7 km/mol norm 2.145 cen 2942.7  red 0.155
+MLMD C18H12_2355_M1|q1       300 K (<T>   240, n  1, grid 25.1): 3.3   28.1 km/mol norm 1.277 cen 3108.6  3.4   22.2 km/mol norm 1.079 cen 2901.9  red 0.450
+MLMD C18H12_2355_M1|q1       900 K (<T>   952, n  1, grid 25.1): 3.3   11.0 km/mol norm 0.402 cen 3095.0  3.4   28.6 km/mol norm 2.281 cen 2915.1  red 0.367
+
+Gate S1a: MLMD - DFT (tolerance); sigma_1 = one-trajectory scatter from the MLMD replicas
+  C18H12_2355_H2|q0 slope_3.3                DFT   -0.178  MLMD   -2.265 +- nan  diff  -2.087 (tol 3.000, sigma_1 nan)  pass
+  C18H12_2355_H2|q0 censhift_3.3             DFT   -1.720  MLMD   -1.849 +- nan  diff  -0.129 (tol 2.500, sigma_1 nan)  pass
+  C18H12_2355_H2|q0 slope_3.4                DFT   +7.270  MLMD   +3.398 +- nan  diff  -3.872 (tol 3.000, sigma_1 nan)  FAIL
+  C18H12_2355_H2|q0 censhift_3.4             DFT   -3.350  MLMD   -3.643 +- nan  diff  -0.293 (tol 2.500, sigma_1 nan)  pass
+  C18H12_2355_H2|q1 slope_3.3                DFT   -8.268  MLMD  -11.421 +- nan  diff  -3.153 (tol 3.000, sigma_1 nan)  FAIL
+  C18H12_2355_H2|q1 censhift_3.3             DFT   -2.280  MLMD   -0.823 +- nan  diff  +1.457 (tol 2.500, sigma_1 nan)  pass
+  C18H12_2355_H2|q1 slope_3.4                DFT  +18.274  MLMD  +11.922 +- nan  diff  -6.352 (tol 3.000, sigma_1 nan)  FAIL
+  C18H12_2355_H2|q1 censhift_3.4             DFT   +0.866  MLMD   -0.638 +- nan  diff  -1.504 (tol 2.500, sigma_1 nan)  pass
+  C18H12_2355_M1|q0 slope_3.3                DFT  -10.014  MLMD  -11.031 +- nan  diff  -1.017 (tol 3.000, sigma_1 nan)  pass
+  C18H12_2355_M1|q0 censhift_3.3             DFT   -0.460  MLMD   -0.589 +- nan  diff  -0.129 (tol 2.500, sigma_1 nan)  pass
+  C18H12_2355_M1|q0 slope_3.4                DFT  +18.586  MLMD  +10.723 +- nan  diff  -7.864 (tol 3.000, sigma_1 nan)  FAIL
+  C18H12_2355_M1|q0 censhift_3.4             DFT   +1.438  MLMD   +2.085 +- nan  diff  +0.647 (tol 2.500, sigma_1 nan)  pass
+  C18H12_2355_M1|q1 slope_3.3                DFT   -3.870  MLMD   -9.630 +- nan  diff  -5.760 (tol 3.000, sigma_1 nan)  FAIL
+  C18H12_2355_M1|q1 censhift_3.3             DFT   -0.315  MLMD   -1.915 +- nan  diff  -1.600 (tol 2.500, sigma_1 nan)  pass
+  C18H12_2355_M1|q1 slope_3.4                DFT  +33.118  MLMD  +15.656 +- nan  diff -17.463 (tol 3.000, sigma_1 nan)  FAIL
+  C18H12_2355_M1|q1 censhift_3.4             DFT   +1.895  MLMD   +1.853 +- nan  diff  -0.042 (tol 2.500, sigma_1 nan)  pass
+  q0|300 dcen                                DFT  -11.067  MLMD  -11.140 +- nan  diff  -0.073 (tol 2.213, sigma_1 nan)  pass
+  q0|300 dred                                DFT   +0.079  MLMD   +0.085 +- nan  diff  +0.007 (tol 0.016, sigma_1 nan)  pass
+  q0|900 dcen                                DFT  -40.667  MLMD  -46.634 +- nan  diff  -5.968 (tol 8.133, sigma_1 nan)  pass
+  q0|900 dred                                DFT   +0.171  MLMD   +0.201 +- nan  diff  +0.029 (tol 0.034, sigma_1 nan)  pass
+  q1|300 dcen                                DFT  +32.855  MLMD  +15.145 +- nan  diff -17.710 (tol 6.571, sigma_1 nan)  FAIL
+  q1|300 dred                                DFT   -0.347  MLMD   -0.252 +- nan  diff  +0.094 (tol 0.069, sigma_1 nan)  FAIL
+  q1|900 dcen                                DFT  +24.515  MLMD   -1.822 +- nan  diff -26.337 (tol 4.903, sigma_1 nan)  FAIL
+  q1|900 dred                                DFT   -0.115  MLMD   -0.040 +- nan  diff  +0.075 (tol 0.023, sigma_1 nan)  FAIL

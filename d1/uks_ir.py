@@ -39,6 +39,22 @@ def eval_ir_freq_intensity_uks(mf, hessian_obj):
     c = contract('ixn,i->ixn', mode.reshape(natm, 3, -1), 1 / np.sqrt(mass)).reshape(3 * natm, -1)
     freq = cupy.sign(e) * cupy.sqrt(cupy.abs(e)) * unit2cm
 
+    tmp = atomic_polar_tensor_uks(mf, hessian_obj, log)
+    alpha = physical_constants["fine-structure constant"][0]; amu = physical_constants["atomic mass constant"][0]
+    m_e = physical_constants["electron mass"][0]; N_A = physical_constants["Avogadro constant"][0]
+    a_0 = physical_constants["Bohr radius"][0]
+    unit_kmmol = alpha ** 2 * (1e-3 / amu) * m_e * N_A * np.pi * a_0 / 3
+    inten = contract('xym,myn->xn', tmp, c.reshape(natm, 3, -1))
+    inten = contract('xn,xn->n', inten, inten) * unit_kmmol
+    return freq.get(), inten.get(), hessian
+
+
+def atomic_polar_tensor_uks(mf, hessian_obj, log=None):
+    """Atomic polar tensors d mu_x / d R_{a,y} (atomic units, i.e. e), cupy array (3 [x], 3 [y], natm), for a
+    converged UKS/UHF object (a closed-shell molecule run as UKS gives the RKS result). Needs only the CPHF response
+    to nuclear displacements, not the Hessian itself."""
+    log = log or logger.new_logger(hessian_obj, mf.mol.verbose)
+    mol = mf.mol; natm = mol.natm; nao = mol.nao
     mo_coeff = cupy.asarray(mf.mo_coeff); mo_occ = cupy.asarray(mf.mo_occ); mo_energy = cupy.asarray(mf.mo_energy)
     dm0 = cupy.asarray(mf.make_rdm1()); dm0 = dm0[0] + dm0[1]
     atmlst = range(natm)
@@ -65,10 +81,4 @@ def eval_ir_freq_intensity_uks(mf, hessian_obj):
             tmp[:, :, ia] -= contract('xuv,yuv->xy', hmuao, dm1) * 2
         tmp[:, :, ia] -= contract('xyuv,vu->xy', h11ao, dm0)
         tmp[:, :, ia] += mol.atom_charge(ia) * cupy.eye(3)
-    alpha = physical_constants["fine-structure constant"][0]; amu = physical_constants["atomic mass constant"][0]
-    m_e = physical_constants["electron mass"][0]; N_A = physical_constants["Avogadro constant"][0]
-    a_0 = physical_constants["Bohr radius"][0]
-    unit_kmmol = alpha ** 2 * (1e-3 / amu) * m_e * N_A * np.pi * a_0 / 3
-    inten = contract('xym,myn->xn', tmp, c.reshape(natm, 3, -1))
-    inten = contract('xn,xn->n', inten, inten) * unit_kmmol
-    return freq.get(), inten.get(), hessian
+    return tmp

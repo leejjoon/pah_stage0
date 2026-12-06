@@ -109,3 +109,79 @@ therefore needs a dipole source whose harmonic part is DFT by construction (see 
 - Scratch, not archived: `gh200:/var/tmp/jjlee-pah/spherex_s1/polar_topup/pilot/`. It holds frames, DFT labels, datasets,
   the runs `ft_{A,B1,B2,C}` and scored models. The labels (about 3,100 frames) are worth archiving with the Stage 1
   data if a later polar model is trained.
+
+## 6. Workaround design: a dipole whose harmonic part is DFT (tested on the S1a DFT-AIMD frames)
+
+**The agreed fallback cannot take slopes from polar_v7 for cations.** The fallback was: DFT harmonic data for absolute
+intensities, MLMD for temperature slopes. But polar_v7's cation slopes are wrong even on identical DFT dynamics
+(S1a §5): superH-cation 3.4 slope +46 against DFT +14 %/100 K. The slope source for cations therefore has to change.
+
+Three candidates were scored on the eight S1a DFT-AIMD runs (4,000 frames each, DFT dipoles at every frame). Any
+difference from DFT is then pure dipole-model error. Tools:
+- `d1/dft_apt.py`: DFT atomic polar tensors at the minima, CPHF (`d1/uks_ir.atomic_polar_tensor_uks`). They reproduce
+  the stored DFT intensities to within 1%, about 2 min per 32-atom molecule.
+- `d1/apt_dipole.py`: polar_v7 tensors by finite differences, and the dipole series along each trajectory: COM removal,
+  Kabsch fit, methyl-H relabelling.
+
+1. **Constant additive deficit** (no compute): add the harmonic shortfall to polar_v7's window. Rejected:
+   - polar_v7 already over-predicts the methyl-cation 3.4 window (79 vs 62 km/mol), so adding to it goes the wrong way;
+   - the cation 3.3 window would go negative-biased at 900 K.
+2. **`lin`**, µ = µ0 + APT_DFT · u (harmonic DFT dipole surface only). **Rejected.** It loses the non-fundamental
+   intensity that fills the cation 3.4 window: M1 q+1 gives 22 / 29 km/mol against DFT 62 / 127 at 300 / 900 K. The
+   cation differential centroid fails by 18–26 cm⁻¹.
+3. **`hyb`**, µ = µ_polar + (APT_DFT − APT_polar) · u: polar_v7 with its linear term replaced by DFT's. Its harmonic
+   intensities are DFT's by construction, and it keeps polar_v7's nonlinear part.
+
+Raw band strengths on the DFT frames, km/mol, given as DFT / polar_v7 / hyb (`results/s1a_relabel_strengths.txt`):
+
+| Run | 3.3 | 3.4 | 3.4/3.3 |
+|---|---|---|---|
+| H2 q0 300 K | 172 / 186 / 172 | 109 / 139 / 107 | 0.64 / 0.75 / 0.62 |
+| H2 q0 900 K | 141 / 133 / 139 | 246 / 282 / 236 | 1.75 / 2.13 / 1.70 |
+| **H2 q+1 300 K** | 42 / 60 / 41 | 32 / 16 / 33 | **0.77 / 0.27 / 0.79** |
+| **H2 q+1 900 K** | 17 / 35 / 21 | 66 / 58 / 75 | **3.85 / 1.66 / 3.51** |
+| M1 q0 300 K | 204 / 197 / 198 | 80 / 83 / 80 | 0.39 / 0.42 / 0.41 |
+| M1 q0 900 K | 64 / 70 / 65 | 216 / 226 / 217 | 3.39 / 3.23 / 3.36 |
+| **M1 q+1 300 K** | 35 / 68 / 39 | 62 / 79 / 93 | **1.78 / 1.15 / 2.38** |
+| **M1 q+1 900 K** | 32 / 31 / 29 | 127 / 154 / 150 | **4.01 / 4.98 / 5.23** |
+
+Gate items on identical dynamics (`results/s1a_relabel_{model,apt_hyb}.txt`; this run's spectral grid is 25.1 ps, so the
+numbers differ slightly from S1a §5):
+
+| Item | polar_v7 | hyb |
+|---|---|---|
+| Failed items | 4 of 24 | 5 of 24 |
+| superH-cation 3.4 slope (DFT +18.3 %/100 K) | +52.2 | +22.3 |
+| superH-cation 3.3 slope (DFT −8.3) | −2.7 | −6.0 |
+| methyl-cation 3.3 slope (DFT −3.9) | −7.9 | −5.7 |
+| methyl-cation 3.4 slope (DFT +33.1) | +30.7 | +23.4 |
+| cation differential centroid, 300 K (DFT +32.9 cm⁻¹) | +38.1 | +32.1 |
+| cation differential centroid, 900 K (DFT +24.5 cm⁻¹) | +22.5 | +18.3 |
+
+Neutrals: hyb is as good as or better than polar_v7 on every item; q0 900 K red-wing share is marginal for both.
+
+**What hyb fixes:**
+- the superH-cation failure (3.4/3.3 of 0.79 vs DFT 0.77, against polar_v7's 0.27);
+- the cation 3.3 strengths (polar_v7 is 1.4–2x high).
+
+**What it leaves:** the methyl-cation 3.4 window is 34% high at 300 K and 18% high at 900 K, so its slope is too low.
+That window is mostly non-fundamental intensity (DFT window / harmonic fundamentals = 3–10x), which comes from
+polar_v7's nonlinear part. No linear correction can fix that part.
+
+**Proposed Phase 1 path for cations (needs the user's go-ahead before production compute):**
+1. MLMD dynamics from v8, unchanged. Its forces pass S1a.
+2. Dipole = hyb, per cation species, at its DFT minimum. That needs the DFT tensor (`dft_apt.py`) and polar_v7's
+   tensor (`apt_dipole.py polar-apt`), and the MLMD atom order must match the minimum.
+3. Neutrals stay on polar_v7 (they pass S1a), so the original Phase 1 path is unchanged for them.
+4. Rule form for the cation aliphatic windows: an additive per-aliphatic-H non-fundamental term plus multiplicative
+   slopes on the DFT fundamentals. A multiplicative %/100 K rule on a near-zero DFT stick blows up (PAHdb superH
+   cations, 0.7–35x).
+5. The methyl-cation 3.4 residual (+18–34%) is carried as a systematic error. In Phase 2 a variant scales the
+   methyl-cation non-fundamental term by 0.75, and Gates S2/S3 report the sensitivity.
+
+**Cost.** Species: the 86 gap-fill cations (39 methyl, 47 superH), which already have DFT minima and Hessians.
+- Their Hessian+IR took 112 GPU-h in total on mixed A100/H100/GH200.
+- The tensor alone is about 50–80% of that: about 60–90 GPU-h, roughly 1.5–2 days on gh200's two GPUs.
+- The largest (124 atoms) dominates.
+- Choosing the plan's 35 + 35 cations, with fewer at the top size, roughly halves it.
+- PAHdb cations would need their own minima, so they are left out.
