@@ -185,3 +185,28 @@ polar_v7's nonlinear part. No linear correction can fix that part.
 - The largest (124 atoms) dominates.
 - Choosing the plan's 35 + 35 cations, with fewer at the top size, roughly halves it.
 - PAHdb cations would need their own minima, so they are left out.
+
+## 7. Production DFT polar tensors for the 86 gap-fill cations (2026-12-06..07)
+
+- `d1/dft_apt.py` at the stored Gate S0 minima of all 86 gap-fill cations (39 methyl, 47 superH; 34–130 atoms).
+  84 ran on VESSL A100-80GB (`d1/apt_vessl_worker.sh`, same pinned x86 stack as the gap-fill worker), 2 on gh200.
+  The x86 A100 stack reproduces the container-D GH200 tensor of C18H12_2355_M1_q1 to 2×10⁻¹¹ e.
+- Cost: 56.5 A100-h on VESSL, $100.80 (13 h wall over two batches); the polar tensor costs about half the
+  stored Hessian time.
+- Check (`results/cation_apt_summary.tsv`): every tensor, contracted with the stored Hessian modes, reproduces
+  the stored intensities. The worst mode is 6% off (C96H28_189_cat_q1, one member of a near-degenerate 1628 cm⁻¹
+  pair whose sum agrees to 0.2%). C–H stretch sums agree to within 0.2%. The translational sum rule holds to
+  ≤ 3×10⁻³ e, except 0.07 (yy) for C96H28_189_cat_q1: a grid translation error, harmless because the
+  displacement u has no centre-of-mass motion.
+- On gh200, the 130-atom C94H24_3211_M4_q1 failed twice with "GPU memory insufficient" while another user's job
+  held 70 GB per GPU. With that co-tenant, the CPHF cap leaves fewer than 16 atoms per block. It ran (4.3 h) once
+  the GPU was free.
+- Data: `/var/tmp/jjlee-pah/spherex_s1/apt/cation_dft/` (DFT, `<job>.apt.npy`), `apt/cation_polar/`
+  (polar_v7 finite-difference tensors, `d1/apt_dipole.py polar-apt`).
+- polar_v7 tensors for all 86 cations (`apt/cation_polar/<job>.polar_apt.npy`, sum rule 0 by construction since
+  `model_dipoles` centres on the COM). Contracted with the DFT modes, `results/cation_apt_harmonic_ch.tsv`, they give
+  polar/DFT aliphatic C–H intensity 0.88 [0.42–1.21] for methyl cations. That is identical to the gap-fill score
+  (`results/gapfill_summary.txt`), so these finite-difference tensors are consistent with the earlier polar_v7
+  harmonic check. Aliphatic C–H modes are classified by mode weight on H bonded to sp3 C (> 50%), because
+  unscaled B3LYP puts them at about 3000–3100 cm⁻¹. superH cations: median 1.24, p10–p90 0.23–18 (near-zero DFT
+  intensities in some PAHdb superH cations, as in section 6).
