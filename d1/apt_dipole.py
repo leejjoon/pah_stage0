@@ -44,6 +44,71 @@ def apt_dmu(frames, ref_pos, m, groups, apt):
     return out
 
 
+MIRROR = np.diag([-1.0, 1.0, 1.0])
+
+
+def ch2_groups(sym, P):
+    d = np.linalg.norm(P[:, None] - P[None], axis=-1); out = []
+    for i, s in enumerate(sym):
+        if s == "C":
+            hs = [j for j, t in enumerate(sym) if t == "H" and d[i, j] < 1.2]
+            if len(hs) == 2:
+                out.append(hs)
+    return out
+
+
+def is_chiral(sym, P, m, tol=0.1):
+    """True when the minimum and its mirror image differ by more than tol (A rms) after the best proper rotation and
+    the H relabelling of methyl / CH2 groups: then a pucker flip leads to the mirror-image minimum (2026-12-09)"""
+    g3, g2 = methyl_groups(sym, P), ch2_groups(sym, P)
+    if not g2:
+        return False
+    cc, _ = _fit(P[None] @ MIRROR, P, m, g3, g2)
+    return float(np.sqrt(((cc[0] - P) ** 2).sum(1).mean())) > tol
+
+
+def _fit(F, P, m, g3, g2):
+    """frames (n, N, 3): COM removal, batched mass-weighted Kabsch onto P, then methyl (cyclic) and CH2 (swap) H
+    relabelling to the closest labelling of P. Returns fitted frames and the rotations (cc = c @ R.T)."""
+    c = F - (m[None, :, None] * F).sum(1, keepdims=True) / m.sum()
+    C = np.einsum("fai,faj->fij", c * m[None, :, None], np.broadcast_to(P, c.shape))
+    U, S, Vt = np.linalg.svd(C); V, Ut = Vt.transpose(0, 2, 1), U.transpose(0, 2, 1)
+    D = np.zeros_like(C); D[:, 0, 0] = 1; D[:, 1, 1] = 1; D[:, 2, 2] = np.sign(np.linalg.det(V @ Ut))
+    R = V @ D @ Ut; cc = np.einsum("fai,fji->faj", c, R); idx = np.arange(len(cc))
+    for hs in g3:
+        cand = np.stack([cc[:, hs[j:] + hs[:j]] for j in range(3)])
+        cc[:, hs] = cand[np.linalg.norm(cand - P[hs][None, None], axis=-1).sum(-1).argmin(0), idx]
+    for hs in g2:
+        cand = np.stack([cc[:, hs], cc[:, hs[::-1]]])
+        cc[:, hs] = cand[np.linalg.norm(cand - P[hs][None, None], axis=-1).sum(-1).argmin(0), idx]
+    return cc, R
+
+
+def apt_dmu_mirror(frames, ref_pos, m, sym, apt, chunk=500, blend=0.05):
+    """apt_dmu for minima with a CH2 pucker that can flip (2026-12-09: in the S1 hyb cation MLMD, superH cations spend
+    ~half of the 600/900 K frames in the other pucker, where u from the one minimum is ~2 A on the CH2 H and the
+    axial/equatorial APTs land on the wrong atoms). For a chiral minimum the flipped pucker is its mirror image, an
+    exact minimum whose APT is M APT[a] M (M = a reflection, applied to both indices). Each frame is fitted to the
+    minimum and to its mirror (methyl and CH2 H relabelled), with squared deviations r0, r1, and the two linear
+    predictions are blended with w1 = 1 / (1 + exp(-(r0 - r1) / (blend (r0 + r1)))): a hard switch would put a step
+    (median ~0.3 e*A for C90H24_6503_H2_q1 at 900 K, ~2 per ps) into the series at every crossing of the flip barrier,
+    and a step train is a flat pedestal under the qm=3 prefactor, i.e. under the 3.4 um window. Achiral minima: as
+    apt_dmu (no CH2 swap). Returns (lab-frame dmu (n, 3), w1 (n,))."""
+    g3, g2 = methyl_groups(sym, ref_pos), ch2_groups(sym, ref_pos)
+    if not is_chiral(sym, ref_pos, m):
+        return apt_dmu(frames, ref_pos, m, g3, apt), np.zeros(len(frames))
+    Pm = ref_pos @ MIRROR; Am = np.einsum("yi,aij,jx->ayx", MIRROR, apt, MIRROR)
+    out, wts = [], []
+    for s in range(0, len(frames), chunk):
+        F = np.asarray(frames[s:s + chunk], float)
+        c0, R0 = _fit(F, ref_pos, m, g3, g2); c1, R1 = _fit(F, Pm, m, g3, g2)
+        r0 = ((c0 - ref_pos) ** 2).sum((1, 2)); r1 = ((c1 - Pm) ** 2).sum((1, 2))
+        w = 1.0 / (1.0 + np.exp(-np.clip((r0 - r1) / (blend * (r0 + r1)), -50, 50)))
+        d0 = np.einsum("fay,ayx,fxj->fj", c0 - ref_pos, apt, R0); d1 = np.einsum("fay,ayx,fxj->fj", c1 - Pm, Am, R1)
+        out.append((1 - w)[:, None] * d0 + w[:, None] * d1); wts.append(w)
+    return np.concatenate(out), np.concatenate(wts)
+
+
 def polar_apt(a):
     from polar_pair_check import model_dipoles
     rf = np.load(a.ref, allow_pickle=True); sym = [str(s) for s in rf["symbols"]]; P0 = rf["pos"]; n = len(sym)
