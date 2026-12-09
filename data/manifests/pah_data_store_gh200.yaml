@@ -209,3 +209,8 @@ packages:
     size: 72594381
     origin: local
     content: "SPHEREx Stage 1 Gate S0 gap-fill DFT (feat-spherex-aliph): 151 B3LYP/6-31G* opt + analytic IR of methyl / CH2 / tertiary-CH PAH derivatives, neutral RKS + cation UKS, with Hessians; manifest data/manifests/aliph_gapfill_dft_v1.yaml"
+  - file: aliph_cation_apt_v1-2026-12-10b.tgz
+    sha256: 061cbb6c15ed3981aae3ed378c121fa480bac6d1a3ce6007f4f8db613b9c08bb
+    size: 1228849
+    origin: local
+    content: "SPHEREx Stage 1 (feat-spherex-aliph): B3LYP/6-31G* and polar_v7 atomic polar tensors at the minima of the 86 gap-fill cations + S1a pair, input of the hyb cation MLMD dipole; manifest data/manifests/aliph_cation_apt_v1.yaml"

@@ -1,0 +1,25 @@
+# Data manifest (CLAUDE.md, "Closing out a compute campaign and archiving")
+dataset: aliph_cation_apt_v1
+description: >
+  SPHEREx Stage 1 Phase 1: atomic polar tensors (d mu / d R, e) at the B3LYP/6-31G* minima of the 86 Gate-S0
+  gap-fill cations (UKS doublet), from DFT (GPU4PySCF CPHF) and from polar_v7 (finite differences, h = 0.005 A),
+  plus the reference minima (ref_<job>.npz) and the S1a pair (C18H12_2355 M1/H2, q0/q1) with its DFT-AIMD
+  comparison. Input of the hyb dipole mu = mu_polar_v7 + (APT_DFT - APT_polar).u of the cation MLMD
+  (d1/apt_dipole.py, d1/apt_hyb_post.py, d1/cation_hyb_mlmd.sh).
+sha256: 061cbb6c15ed3981aae3ed378c121fa480bac6d1a3ce6007f4f8db613b9c08bb   # aliph_cation_apt_v1-2026-12-10b.tgz
+size: 1.2 MB (501 files)
+files: aliph_cation_apt_v1/SHA256SUMS inside the tarball; README.txt describes the layout
+left_out: VESSL input staging (geometries + Hessians; already in aliph_gapfill_dft_v1-2026-12-01.tgz); the 84 VESSL
+  APT outputs (byte-identical to cation_dft/). Tag 2026-12-10 was removed from the store minutes after creation
+  (its inner SHA256SUMS listed itself); 2026-12-10b is the only copy.
+code: 1a36374 (dft_apt.py, apt_dipole.py), d4edee9 (86 cation APTs), 00beec5 (hyb MLMD scripts)
+produced: >
+  2026-12-06..2026-12-07. VESSL Cloud (org caac, 84 cations; $100.80, volume deleted) and gh200 GPU (2 cations:
+  C90H24_6503_M4_q1, C94H24_3211_M4_q1); polar_v7 APTs on gh200 container B.
+settings: GPU4PySCF 1.9.2; b3lypg (VWN3), 6-31G* cart (6D), UKS doublet, CPHF; checks per job in <job>.apt.json
+  (sum rule, recomputed DFT dipole and IR intensities against aliph_gapfill_dft_v1, I_maxrel)
+locations:
+  - gh200:~/projects/pah-data/aliph_cation_apt_v1-2026-12-10b.tgz   # store copy 2026-12-10: sidecar + SHA256SUMS, sha256 -c OK, chmod 400
+  - gh200:/var/tmp/jjlee-pah/spherex_s1/pack/aliph_cation_apt_v1-2026-12-10b.tgz   # working copy (NVMe, no backup)
+  - z2mini:~/projects/pah-data-mirror/   # pending (z2mini mirror.sh; z2mini is not reachable from gh200)
+record: reports/spherex_s1_polar_topup/README.md (sections 6-7), reports/spherex_s1_phase1/README.md; shared-notes branch note feat-spherex-aliph
