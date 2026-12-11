@@ -155,3 +155,15 @@ cations.
    of 2–3 methyl H or one CH2, so it sets the floor of the f_aliph false positives that Gate S2 should test.
 4. The rule tables (`tdep_rules_aliph_v1.csv`: CH3_hi/lo and CH2_hi/lo shifts, strengths, widths) wait for the neutral
    Phase 1 MLMD.
+
+## 6. Neutral MLMD: example of the 3.4 µm decomposition (2026-12-12)
+
+![Neutral 3.4 µm decomposition example](figures/neutral_decomp_example.png)
+
+`figures/neutral_decomp_example.png` (`d1/plot_neutral_decomp_example.py`) shows two neutrals whose s is near
+their class median, C40H16_7069_M4 (4 CH3) and C62H20_6673_H2 (2 CH2), at 300/600/900 K. Each panel holds the
+8-replica mean L16 spectrum minus the linear baseline, the 0 K sticks below the axis (aromatic blue, aliphatic orange)
+and the split of the 3.4 window into the aromatic wing A = a0 + a1·I_arom,3.3 and s·I_aliph. As T rises, the
+3.3 µm band broadens and red-shifts into the window, so A grows (methyl −4 → 63, dihydro 4 → 168 km/mol) while
+s·I_aliph stays roughly flat (s = 0.82/0.83/0.72 and 1.04/1.14/1.03). The analysis is `d1/aliph_3p4_decomp_neutral.py`;
+the MLMD driver is `d1/neutral_aliph_mlmd.sh` on gh200 and `d1/runpod/` on the RunPod L40S pods.

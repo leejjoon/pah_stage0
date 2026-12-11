@@ -10,7 +10,9 @@
 #               but leaves the linear APT correction far from where it was fitted
 #   dH_p99      the same for H after the cyclic methyl relabelling of apt_dipole.apt_dmu
 #   dmu_rms, dmu_blk_lo, dmu_blk_hi   rms |hyb - polar| (e*A) over the run and the lowest / highest 1 ps block value: a step
-#               or plateau in the block series marks a run where the correction changed regime
+#               or plateau in the block series marks a run where the correction changed regime (NaN for plain
+#               polar_v7 runs without dipole_polar, e.g. the neutral Phase 1 MLMD of d1/neutral_aliph_mlmd.sh, whose
+#               run/ dir and ref/ dir are passed as <hyb dir> and <apt ref dir>; runs are <job>_q0|q1_<T>K_r<k>.npz)
 import argparse, glob, os, re, sys
 from multiprocessing import Pool
 import numpy as np
@@ -45,7 +47,7 @@ def fitted(F, P0, m, groups):
 
 def one(job):
     p, refdir = job
-    b = os.path.basename(p); mm = re.match(r"(.+_q1)_(\d+)K_r(\d+)\.npz$", b); sp, T, r = mm.group(1), int(mm.group(2)), int(mm.group(3))
+    b = os.path.basename(p); mm = re.match(r"(.+_q[01])_(\d+)K_r(\d+)\.npz$", b); sp, T, r = mm.group(1), int(mm.group(2)), int(mm.group(3))
     rf = np.load(f"{refdir}/ref_{sp}.npz", allow_pickle=True); sym = [str(s) for s in rf["symbols"]]; m = rf["masses"]; P0 = rf["pos"]
     z = np.load(p, allow_pickle=True); F = z["frames_pos"].astype(float); N = len(sym); fe = int(z["frames_every"])
     dt_frame_ps = fe * 0.5e-3
@@ -62,8 +64,11 @@ def one(job):
     cc = np.concatenate([fitted(F[s:s + 500], P0, m, methyl_groups(sym, P0)) for s in range(0, len(F), 500)])
     dd = np.linalg.norm(cc - P0, axis=-1); iC = [i for i, x in enumerate(sym) if x == "C"]; iH = [i for i, x in enumerate(sym) if x == "H"]
     dC = dd[:, iC].max(1); dH = dd[:, iH].max(1)
-    dm = np.linalg.norm(z["dipole"] - z["dipole_polar"], axis=1); nb = int(round(1.0 / 2e-3))   # dipoles every 2 fs
-    blk = np.sqrt((dm[: len(dm) // nb * nb] ** 2).reshape(-1, nb).mean(1))
+    if "dipole_polar" in z.files:   # hyb runs; plain polar_v7 runs (the neutrals) have no correction: NaN
+        dm = np.linalg.norm(z["dipole"] - z["dipole_polar"], axis=1); nb = int(round(1.0 / 2e-3))   # dipoles every 2 fs
+        blk = np.sqrt((dm[: len(dm) // nb * nb] ** 2).reshape(-1, nb).mean(1))
+    else:
+        dm = blk = np.full(1, np.nan)
     return dict(species=sp, T=T, r=r, N=N, intact=int(intact), frames_changed=float(ch.mean()), first_change_ps=first,
                 T_nve=Tn, drift_meV_atom=drift, dC_max=float(dC.max()), dC_p99=float(np.percentile(dC, 99)),
                 dH_p99=float(np.percentile(dH, 99)), dmu_rms=float(np.sqrt((dm ** 2).mean())), dmu_blk_lo=float(blk.min()),
@@ -74,7 +79,7 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument("hyb"); ap.add_argument("refdir"); ap.add_argument("out")
     ap.add_argument("--procs", type=int, default=48); ap.add_argument("--only", default="")
     a = ap.parse_args()
-    files = sorted(glob.glob(f"{a.hyb}/*_q1_*K_r*.npz"))
+    files = sorted(glob.glob(f"{a.hyb}/*_q[01]_*K_r*.npz"))
     if a.only:
         files = [f for f in files if any(s in os.path.basename(f) for s in a.only.split(","))]
     with Pool(a.procs) as pool:

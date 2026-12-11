@@ -5,7 +5,8 @@
 #       [--exclude-list file]
 # Out: <out>/<species>_<T>K_spec.npz with dipole [R_intact, F, 3] (e*A), T_nve [R_intact] (qa NVE mean), replicas,
 # intact [R], dt_fs, n_frames, acf_len_s (FRACTION of the series, as cation_mlmd_dipoles.py), species, temp, method.
-# Replicas with intact == 0 in the QA table are dropped (Rule B1).
+# Replicas with intact == 0 in the QA table are dropped (Rule B1). Also takes the plain polar_v7 neutral runs
+# (d1/neutral_aliph_mlmd.sh run/, <job>_q0_<T>K_r<k>.npz; --key dipole).
 import argparse, collections, glob, os, re, sys
 import numpy as np
 
@@ -21,8 +22,8 @@ def main():
     qa = {(r["species"], int(r["T"]), int(r["r"])): r for r in (dict(zip(H, x)) for x in L[1:])}
     excl = {os.path.basename(l.strip())[:-5] for l in open(a.exclude_list) if l.strip()} if a.exclude_list else set()
     runs = collections.defaultdict(dict)
-    for p in glob.glob(f"{a.hyb}/*_q1_*K_r*.npz"):
-        sp, T, r = re.match(r"(.+_q1)_(\d+)K_r(\d+)\.npz$", os.path.basename(p)).groups()
+    for p in glob.glob(f"{a.hyb}/*_q[01]_*K_r*.npz"):
+        sp, T, r = re.match(r"(.+_q[01])_(\d+)K_r(\d+)\.npz$", os.path.basename(p)).groups()
         if sp in excl or (a.species and sp not in a.species.split(",")):
             continue
         runs[(sp, int(T))][int(r)] = p
