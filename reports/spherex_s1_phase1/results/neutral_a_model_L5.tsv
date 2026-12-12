@@ -1,0 +1,13 @@
+T	sticks	model	a0	a1	s_CH3	rms	n
+300	polar	a0+a1*I_arom33	-9.101	0.02523	0.8258	9.33	39
+300	polar	core+a1*I_arom33	nan	0.09553	0.8618	7.07	39
+300	dft	a0+a1*I_arom33	31.48	-0.07099	0.7322	43.1	39
+300	dft	core+a1*I_arom33	nan	0.3073	0.9512	38.8	39
+600	polar	a0+a1*I_arom33	-17.53	0.1489	0.8245	10.2	39
+600	polar	core+a1*I_arom33	nan	0.09833	0.803	10.3	39
+600	dft	a0+a1*I_arom33	18.56	0.05359	0.7502	37.6	39
+600	dft	core+a1*I_arom33	nan	0.3325	0.9104	35.2	39
+900	polar	a0+a1*I_arom33	-15.09	0.3458	0.7125	11.6	39
+900	polar	core+a1*I_arom33	nan	0.3461	0.7114	13.1	39
+900	dft	a0+a1*I_arom33	17.75	0.2631	0.6412	35.6	39
+900	dft	core+a1*I_arom33	nan	0.5845	0.8269	31.1	39

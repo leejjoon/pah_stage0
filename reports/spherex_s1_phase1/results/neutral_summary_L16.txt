@@ -1,0 +1,42 @@
+sticks CH3 (gap-fill, n=39): polar_v7/DFT I_aliph median 0.89; I_arom33 polar/DFT 0.99; aliph above 2990 (DFT) median 15%; ambiguous modes max 4
+sticks CH2 (gap-fill, n=13): polar_v7/DFT I_aliph median 1.45; I_arom33 polar/DFT 1.08; aliph above 2990 (DFT) median 0%; ambiguous modes max 0
+sticks CH2+CH (gap-fill, n=13): polar_v7/DFT I_aliph median 2.12; I_arom33 polar/DFT 1.06; aliph above 2990 (DFT) median 0%; ambiguous modes max 0
+L16 300 K [polar sticks] methyl ladder: s_CH3 = 0.810 +- 0.011 (fit rms 8.2); B_CH3 = -5.96 +- 0.41 km/mol per H; A_core median 3.8 [-13.8, 23.0]
+   a0+a1*I_arom33: a1 = 0.0261 +- 0.0071, s_CH3 = 0.825 +- 0.013, a0 = -9.5 +- 4.7; rms 9.6 km/mol
+   core+a1*I_arom33: a1 = 0.1000 +- 0.0318, s_CH3 = 0.863 +- 0.019; rms 7.0 km/mol
+   CH2     gapfill n=13: s 1.04 [0.94, 1.41]  s_dft 1.54  B/H 2.7 [-3.8, 25.6] km/mol
+   CH2     pahdb   n=27: s 1.12 [0.89, 3.32]  s_dft nan  B/H 3.2 [-5.0, 76.7] km/mol
+   CH2+CH  gapfill n=13: s 0.97 [0.75, 1.23]  s_dft 1.80  B/H -1.4 [-20.2, 31.3] km/mol
+   CH3     gapfill n=39: s 0.83 [0.77, 0.90]  s_dft 0.71  B/H -4.4 [-6.3, -2.1] km/mol
+   CH3     pahdb   n= 8: s 0.94 [0.80, 1.01]  s_dft nan  B/H -2.1 [-7.6, 0.5] km/mol
+   mixed   pahdb   n= 3: s 1.01 [0.57, 1.63]  s_dft nan  B/H 0.1 [-9.0, 2.4] km/mol
+L16 300 K [dft sticks] methyl ladder: s_CH3 = 0.774 +- 0.053 (fit rms 39.3); B_CH3 = -6.59 +- 1.77 km/mol per H; A_core median -19.5 [-66.8, 39.1]
+   a0+a1*I_arom33: a1 = -0.0701 +- 0.0308, s_CH3 = 0.731 +- 0.057, a0 = 31.1 +- 20.2; rms 43.2 km/mol
+   core+a1*I_arom33: a1 = 0.3142 +- 0.2400, s_CH3 = 0.954 +- 0.147; rms 38.7 km/mol
+   3.3_b / I_arom33 (polar_v7 sticks) median 0.99; (3.4_b+3.3_b) / (I_aliph+I_arom33) median 0.97
+L16 600 K [polar sticks] methyl ladder: s_CH3 = 0.753 +- 0.015 (fit rms 11.0); B_CH3 = -7.61 +- 0.61 km/mol per H; A_core median 52.4 [25.6, 141.7]
+   a0+a1*I_arom33: a1 = 0.1481 +- 0.0076, s_CH3 = 0.826 +- 0.014, a0 = -17.6 +- 5.1; rms 10.4 km/mol
+   core+a1*I_arom33: a1 = 0.0950 +- 0.0472, s_CH3 = 0.804 +- 0.029; rms 10.4 km/mol
+   CH2     gapfill n=13: s 1.16 [1.01, 1.52]  s_dft 1.61  B/H 8.0 [0.7, 34.3] km/mol
+   CH2     pahdb   n=27: s 1.08 [0.83, 9.03]  s_dft nan  B/H 4.2 [-6.8, 317.2] km/mol
+   CH2+CH  gapfill n=13: s 0.87 [0.43, 1.34]  s_dft 1.63  B/H -8.0 [-48.0, 49.1] km/mol
+   CH3     gapfill n=39: s 0.83 [0.75, 0.93]  s_dft 0.67  B/H -4.5 [-7.0, -1.2] km/mol
+   CH3     pahdb   n= 8: s 0.90 [0.82, 1.02]  s_dft nan  B/H -3.1 [-11.1, 1.5] km/mol
+   mixed   pahdb   n= 3: s 0.95 [0.72, 1.05]  s_dft nan  B/H -0.2 [-4.0, 1.3] km/mol
+L16 600 K [dft sticks] methyl ladder: s_CH3 = 0.723 +- 0.049 (fit rms 36.1); B_CH3 = -8.24 +- 1.65 km/mol per H; A_core median 54.1 [2.6, 89.9]
+   a0+a1*I_arom33: a1 = 0.0526 +- 0.0268, s_CH3 = 0.753 +- 0.049, a0 = 18.4 +- 17.6; rms 37.6 km/mol
+   core+a1*I_arom33: a1 = 0.3329 +- 0.2178, s_CH3 = 0.914 +- 0.134; rms 35.1 km/mol
+   3.3_b / I_arom33 (polar_v7 sticks) median 0.87; (3.4_b+3.3_b) / (I_aliph+I_arom33) median 0.96
+L16 900 K [polar sticks] methyl ladder: s_CH3 = 0.535 +- 0.026 (fit rms 19.6); B_CH3 = -14.51 +- 1.04 km/mol per H; A_core median 163.6 [82.7, 342.3]
+   a0+a1*I_arom33: a1 = 0.3475 +- 0.0087, s_CH3 = 0.721 +- 0.016, a0 = -16.3 +- 5.8; rms 11.7 km/mol
+   core+a1*I_arom33: a1 = 0.3344 +- 0.0600, s_CH3 = 0.712 +- 0.037; rms 13.2 km/mol
+   CH2     gapfill n=13: s 1.12 [0.98, 1.44]  s_dft 1.56  B/H 4.9 [-1.1, 20.9] km/mol
+   CH2     pahdb   n=27: s 0.95 [0.66, 12.58]  s_dft nan  B/H -3.2 [-33.7, 437.6] km/mol
+   CH2+CH  gapfill n=13: s 0.62 [0.02, 1.11]  s_dft 1.22  B/H -23.9 [-84.3, 14.6] km/mol
+   CH3     gapfill n=39: s 0.72 [0.59, 0.83]  s_dft 0.59  B/H -7.4 [-10.1, -3.7] km/mol
+   CH3     pahdb   n= 8: s 0.78 [0.62, 1.00]  s_dft nan  B/H -8.3 [-26.0, 0.3] km/mol
+   mixed   pahdb   n= 3: s 0.60 [-0.24, 1.44]  s_dft nan  B/H -5.5 [-5.8, 9.7] km/mol
+L16 900 K [dft sticks] methyl ladder: s_CH3 = 0.499 +- 0.049 (fit rms 35.9); B_CH3 = -15.14 +- 1.79 km/mol per H; A_core median 148.9 [71.3, 288.8]
+   a0+a1*I_arom33: a1 = 0.2639 +- 0.0256, s_CH3 = 0.649 +- 0.047, a0 = 16.9 +- 16.8; rms 35.9 km/mol
+   core+a1*I_arom33: a1 = 0.5666 +- 0.1954, s_CH3 = 0.824 +- 0.120; rms 31.5 km/mol
+   3.3_b / I_arom33 (polar_v7 sticks) median 0.64; (3.4_b+3.3_b) / (I_aliph+I_arom33) median 0.92

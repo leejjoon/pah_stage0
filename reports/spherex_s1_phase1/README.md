@@ -1,6 +1,6 @@
-# SPHEREx Stage 1 Phase 1: hyb cation MLMD of the 86 gap-fill cations, and the 3.4 µm decomposition
+# SPHEREx Stage 1 Phase 1: hyb cation MLMD of the 86 gap-fill cations, neutral MLMD of 104 species, and the 3.4 µm decomposition
 
-Branch `feat-spherex-aliph`, gh200, 2026-12-07..10. This follows `reports/spherex_s1_polar_topup/README.md` §6–7, which
+Branch `feat-spherex-aliph`, gh200, 2026-12-07..10 (cations, §1–5) and 2026-12-10..12 (neutrals, §6–8). This follows `reports/spherex_s1_polar_topup/README.md` §6–7, which
 set up the hyb dipole and the DFT polar tensors. It also answers the coordinator review of 2026-12-07 21:27 in the
 shared notes, item 2: separate the aromatic-core background in the 3.4 µm window from the per-aliphatic-H term.
 
@@ -13,6 +13,10 @@ shared notes, item 2: separate the aromatic-core background in the 3.4 µm windo
 | Spectra (Rule B1) | `d1/cation_hyb_spec.py` → `d1/cation_spec_export.py` | `cation_mlmd_v{1,2}/spec/{hyb,polar}_{L16,L5}/` |
 | Band integrals | `d1/aliph_band_integrals.py` | `results/bands_v{1,2}_s1_*.tsv`, `results/d1_polar_*.tsv` |
 | 3.4 µm decomposition | `d1/aliph_3p4_decomp.py` | `results/{a_arom,ladder_*,per_species_*,summary}_*` |
+| Neutral species, MLMD | `d1/neutral_aliph_inputs.py`, `d1/neutral_aliph_mlmd.sh` + `d1/neutral_aliph_worker.sh` (gh200), `d1/runpod/` (RunPod) | `neutral_mlmd_v1/` → `results/neutral_species.tsv` |
+| Neutral QA, spectra, bands | `d1/cation_hyb_qa.py`, `d1/cation_hyb_spec.py`, `d1/aliph_band_integrals.py` | `results/qa_neutral_v1.tsv`, `results/bands_neutral_polar_{L16,L5}.tsv` |
+| Neutral 3.4 µm decomposition | `d1/aliph_3p4_decomp_neutral.py` | `results/neutral_{sticks,ladder_*,a_model_*,per_species_*,summary_*}` |
+| Example figure | `d1/plot_neutral_decomp_example.py` | `figures/neutral_decomp_example.png` |
 
 The polar tensors are archived as `aliph_cation_apt_v1-2026-12-10b.tgz` (`data/manifests/aliph_cation_apt_v1.yaml`).
 The MLMD runs and spectra are working copies on gh200 NVMe and are not archived yet. `cation_mlmd_v2/raw/` holds the
@@ -156,14 +160,94 @@ cations.
 4. The rule tables (`tdep_rules_aliph_v1.csv`: CH3_hi/lo and CH2_hi/lo shifts, strengths, widths) wait for the neutral
    Phase 1 MLMD.
 
-## 6. Neutral MLMD: example of the 3.4 µm decomposition (2026-12-12)
+## 6. Neutral MLMD (2026-12-10..11)
+
+- **Species** (`results/neutral_species.tsv`): the 104 spin-ok neutrals of Gate S0. 65 are gap-fill species
+  (39 methyl; 26 superhydrogenated, 13 H2 and 13 H2t) and 39 come from PAHdb (8 methyl, 31 superhydrogenated).
+- **Setup:** as the cations (§1), but with the plain polar_v7 dipole (Gate S1a), MACE v8 head q0, 300/600/900 K ×
+  8 replicas, 2 ps NVT + 64 ps NVE. Dipole, positions and velocities are kept every 2 fs, so a hyb correction stays
+  possible if neutral DFT polar tensors are computed later. Each species also has its v8 harmonic reference (`ref/`).
+- **Where:** gh200 (both GPUs) and 6 RunPod L40S pods (`d1/runpod/`, about $115–120). Pod outputs were copied back
+  with sha256 checks (`neutral_mlmd_v1/pod_sums/`).
+- **Incidents:**
+  - A controller bug (now fixed in `d1/runpod/runpod_ctl.sh`) deleted pods while species ran; 13 species were lost
+    and rerun on gh200.
+  - Pod p4 had uncorrectable GPU ECC errors from about 2026-12-10 13:24 UTC. Its 4 failed and 2 suspect species
+    were rerun on gh200 (the suspect outputs are kept in `neutral_mlmd_v1/quarantine_ecc_p4/`). Its 3 earlier species
+    are kept: their refs recomputed on gh200 are identical (`neutral_mlmd_v1/ecc_check/`).
+- **QA** (`results/qa_neutral_v1.tsv`): 2,493 of 2,496 replicas intact. The 3 broken ones are all at 900 K
+  (C24H16_379 r6, C59H20_95 r3, C78H22_6581_H2t r7) and are dropped (Rule B1). |NVE drift| ≤ 0.11 meV/atom;
+  mean T_nve 294 / 591 / 887 K.
+- **Bands** (`results/bands_neutral_polar_{L16,L5}.tsv`, same windows and baseline as §3–4). Median baseline-subtracted
+  integrals, km/mol, L16:
+
+| Class | 3.4_b at 300 / 600 / 900 K | 3.3_b at 300 / 600 / 900 K |
+|---|---|---|
+| methyl | 130 / 199 / 298 | 458 / 409 / 300 |
+| superhydrogenated | 197 / 271 / 370 | 487 / 410 / 289 |
+
+  3.4_b rises about 2.3× from 300 to 900 K while 3.3_b falls. L5 medians are within about 1% of L16.
+
+## 7. Neutral 3.4 µm decomposition (2026-12-12)
+
+**Why not the cation model:** the D1 neutral libraries were made with Mai et al.'s model and dipole, not polar_v7, so
+they cannot calibrate the aromatic term for these runs. The fit therefore uses the 39 gap-fill methyl species.
+
+**Fundamentals** (`results/neutral_sticks.tsv`): the sticks the MLMD itself carries, i.e. the v8 modes with polar_v7
+intensities from `ref/` (frequencies × 0.9578). A C–H stretch is aliphatic when the sp3-H share of its mass-weighted
+mode is above 0.5, regardless of where it lies (coordinator guardrail 1: 15% of the DFT CH3 intensity is above
+2990 cm⁻¹). A DFT-stick column is computed for the gap-fill species from their B3LYP/6-31G* Hessians and IR
+intensities (`aliph_gapfill_dft_v1`); modes are matched above 2000 cm⁻¹ only, since methyl torsions can be imaginary.
+
+**A must scale with the species' own aromatic C–H, not be a constant per core.** Each CH3 replaces an aromatic H, so
+the cation-style per-core constant (`neutral_ladder_*`) is biased: it gives s_CH3 = 0.54 at 900 K. The model used is
+
+  3.4_b = A + s · I_aliph,  A = a0 + a1 · I_arom,3.3
+
+(`results/neutral_a_model_{L16,L5}.tsv`, polar sticks, fitted jointly with s_CH3 on the 39 methyl species):
+
+| T | a1 | a0 (km/mol) | s_CH3 | rms (km/mol) |
+|---|---|---|---|---|
+| 300 K | 0.026 ± 0.007 | −9.5 ± 4.7 | 0.825 ± 0.013 | 9.6 |
+| 600 K | 0.148 ± 0.008 | −17.6 ± 5.1 | 0.826 ± 0.014 | 10.4 |
+| 900 K | 0.348 ± 0.009 | −16.3 ± 5.8 | 0.721 ± 0.016 | 11.7 |
+
+A fit with a per-core constant plus a1 · I_arom,3.3 agrees (a1 = 0.10 / 0.10 / 0.33). The A term is the red wing of the
+3.3 µm band: 3.3_b / I_arom,3.3 = 0.99 / 0.87 / 0.64, while the sum of both windows over all C–H sticks stays at
+0.97 / 0.96 / 0.92. Fits on the DFT sticks are about four times worse (rms 36–43 km/mol), which is expected since the
+spectra were made with polar_v7.
+
+**Per species** (`results/neutral_per_species_{L16,L5}.tsv`): s = (3.4_b − A) / I_aliph. Medians (p10–p90 in the
+summary files). C20H16_347 is left out of the class summaries.
+
+| Class | n | s at 300 / 600 / 900 K | factor on DFT sticks at 300 / 600 / 900 K |
+|---|---|---|---|
+| CH3, gap-fill | 39 | 0.83 / 0.83 / 0.72 | 0.71 / 0.67 / 0.59 |
+| CH3, PAHdb (out of sample) | 8 | 0.94 / 0.90 / 0.78 | — |
+| CH2, gap-fill (H2) | 13 | 1.04 / 1.16 / 1.12 | 1.54 / 1.61 / 1.56 |
+| CH2, PAHdb | 27 | 1.12 / 1.08 / 0.95 | — |
+| CH2 + CH, gap-fill (H2t) | 13 | 0.97 / 0.87 / 0.62 (wide at 900 K) | 1.80 / 1.63 / 1.22 |
+| mixed, PAHdb | 3 | 1.01 / 0.95 / 0.60 | — |
+
+- No positive per-aliphatic-H non-fundamental term: B per H is negative for CH3 and +3 to +8 km/mol for CH2, inside
+  the spread. This matches the cations (§4–5).
+- The "factor on DFT sticks" column is what reproduces these polar_v7 spectra from DFT intensities. It folds in
+  polar_v7's harmonic error (polar_v7 / DFT I_aliph = 0.89 CH3, 1.45 CH2, 2.12 CH2 + CH).
+- L5 gives the same numbers to within the quoted precision.
+
+**Example** (`d1/plot_neutral_decomp_example.py`): two species whose s is near their class median, C40H16_7069_M4
+(4 CH3) and C62H20_6673_H2 (2 CH2). Each panel shows the 8-replica mean L16 spectrum minus the linear baseline, the 0 K
+sticks below the axis (aromatic blue, aliphatic orange), and the split of the 3.4 µm window. As T rises the 3.3 µm
+band broadens and red-shifts into the window, so A grows (methyl −4 → 63, dihydro 4 → 168 km/mol) while s · I_aliph
+stays roughly flat (s = 0.82 / 0.83 / 0.72 and 1.04 / 1.14 / 1.03).
 
 ![Neutral 3.4 µm decomposition example](figures/neutral_decomp_example.png)
 
-`figures/neutral_decomp_example.png` (`d1/plot_neutral_decomp_example.py`) shows two neutrals whose s is near
-their class median, C40H16_7069_M4 (4 CH3) and C62H20_6673_H2 (2 CH2), at 300/600/900 K. Each panel holds the
-8-replica mean L16 spectrum minus the linear baseline, the 0 K sticks below the axis (aromatic blue, aliphatic orange)
-and the split of the 3.4 window into the aromatic wing A = a0 + a1·I_arom,3.3 and s·I_aliph. As T rises, the
-3.3 µm band broadens and red-shifts into the window, so A grows (methyl −4 → 63, dihydro 4 → 168 km/mol) while
-s·I_aliph stays roughly flat (s = 0.82/0.83/0.72 and 1.04/1.14/1.03). The analysis is `d1/aliph_3p4_decomp_neutral.py`;
-the MLMD driver is `d1/neutral_aliph_mlmd.sh` on gh200 and `d1/runpod/` on the RunPod L40S pods.
+## 8. Open items before the rule tables
+
+1. The cation fit (§4) used a per-core constant A. The same bias may lower the cation methyl s (0.85 at 900 K): refit
+   the cations with A ∝ I_arom,3.3.
+2. Coordinator guardrail 2: check the residual ΔA left after rule-broadened 0 K 3.3 µm sticks.
+3. Decide the rule form: s (polar_v7 space) × DFT sticks, which assumes polar_v7's anharmonic factor transfers while
+   its harmonic CH2 error does not, or DFT polar tensors for the neutrals (hyb correction, as for the cations).
+4. Archive `neutral_mlmd_v1/` (run/ 133 GB) to the data store; it is a working copy on gh200 NVMe.
