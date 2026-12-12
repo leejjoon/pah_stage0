@@ -16,6 +16,10 @@ shared notes, item 2: separate the aromatic-core background in the 3.4 µm windo
 | Neutral species, MLMD | `d1/neutral_aliph_inputs.py`, `d1/neutral_aliph_mlmd.sh` + `d1/neutral_aliph_worker.sh` (gh200), `d1/runpod/` (RunPod) | `neutral_mlmd_v1/` → `results/neutral_species.tsv` |
 | Neutral QA, spectra, bands | `d1/cation_hyb_qa.py`, `d1/cation_hyb_spec.py`, `d1/aliph_band_integrals.py` | `results/qa_neutral_v1.tsv`, `results/bands_neutral_polar_{L16,L5}.tsv` |
 | Neutral 3.4 µm decomposition | `d1/aliph_3p4_decomp_neutral.py` | `results/neutral_{sticks,ladder_*,a_model_*,per_species_*,summary_*}` |
+| Cation refit, residual ΔA (§9) | `d1/aliph_3p4_refit.py`, figure `d1/plot_refit.py` | `results/refit_{sticks,wing_*,fits_*,per_species_*,summary_*}`, `figures/refit_fits_L16.png` |
+| Carrier-split rules (§10) | `d1/aliph_rules_fit.py` | `d1/tdep_rules_aliph_v1.{csv,md}`, `d1/perline_widths_aliph_v1.csv`, `results/rules_aliph_*`, `results/tdep_rules_aliph_v1_L5.csv` |
+| Pedestal past 2800 cm⁻¹ (§10) | `slice/emission.py --ped-ext` | — |
+| Archive split (§10) | `d1/aliph_mlmd_pack.py` | `pack/` → store (see §10.3) |
 | Example figure | `d1/plot_neutral_decomp_example.py` | `figures/neutral_decomp_example.png` |
 
 The polar tensors are archived as `aliph_cation_apt_v1-2026-12-10b.tgz` (`data/manifests/aliph_cation_apt_v1.yaml`).
@@ -218,7 +222,9 @@ A fit with a per-core constant plus a1 · I_arom,3.3 agrees (a1 = 0.10 / 0.10 / 
 spectra were made with polar_v7.
 
 **Per species** (`results/neutral_per_species_{L16,L5}.tsv`): s = (3.4_b − A) / I_aliph. Medians (p10–p90 in the
-summary files). C20H16_347 is left out of the class summaries.
+summary files). C20H16_347 is left out of the class summaries. I_aliph is every sp3-tagged C–H stretch stick,
+including the 18% (median) of the CH3 intensity above 2990 cm⁻¹, which stays in the 3.3 µm window in the MLMD
+(§9.3). s therefore is not an in-window factor: per in-window aliphatic stick, the CH3 factor is 1.01 / 1.06 / 0.91.
 
 | Class | n | s at 300 / 600 / 900 K | factor on DFT sticks at 300 / 600 / 900 K |
 |---|---|---|---|
@@ -245,9 +251,133 @@ stays roughly flat (s = 0.82 / 0.83 / 0.72 and 1.04 / 1.14 / 1.03).
 
 ## 8. Open items before the rule tables
 
-1. The cation fit (§4) used a per-core constant A. The same bias may lower the cation methyl s (0.85 at 900 K): refit
-   the cations with A ∝ I_arom,3.3.
-2. Coordinator guardrail 2: check the residual ΔA left after rule-broadened 0 K 3.3 µm sticks.
-3. Decide the rule form: s (polar_v7 space) × DFT sticks, which assumes polar_v7's anharmonic factor transfers while
-   its harmonic CH2 error does not, or DFT polar tensors for the neutrals (hyb correction, as for the cations).
+1. ~~Refit the cations with A ∝ I_arom,3.3~~: done, §9.1 (coordinator decision of 2026-12-12 16:37).
+2. ~~Residual ΔA after rule-broadened 0 K 3.3 µm sticks~~: done, §9.2.
+3. Rule form: the coordinator chose polar_v7-space s(T) × 0 K DFT sticks with a ±15% CH2/CH3 variant (12-12 16:37).
+   Which stick sum s multiplies (all tagged, or in-window) must match how the rules place the CH3 sticks above
+   2990 cm⁻¹ (§9.3).
 4. Archive `neutral_mlmd_v1/` (run/ 133 GB) to the data store; it is a working copy on gh200 NVMe.
+
+## 9. Cation refit and the residual background ΔA (2026-12-12)
+
+`d1/aliph_3p4_refit.py`, results `results/refit_*` (L16; L5 agrees to within a few percent). Coordinator decisions of
+2026-12-12 16:37, items 1 and 2.
+
+### 9.1 Cations: the two-term background is not supported
+
+The coordinator's model was A_cat = a0 + a1·N_C + a2·I_arom,3.3 with sp3-tagged I_aliph, fitted per T jointly with
+s_CH3 on the 100 D1 aromatic cations (I_aliph = 0) and the 39 gap-fill methyl cations (hyb spectra, DFT sticks):
+
+| T | a0 (km/mol) | a1 per C | a2 | s_CH3 (all tagged) | robust σ |
+|---|---|---|---|---|---|
+| 300 K | −5.5 ± 4.0 | 0.39 ± 0.08 | 0.010 ± 0.007 | 0.49 | 8.9 |
+| 600 K | −16.3 ± 5.2 | 0.89 ± 0.10 | 0.013 ± 0.009 | 0.47 | 12.7 |
+| 900 K | −35.0 ± 7.2 | 1.79 ± 0.14 | 0.013 ± 0.012 | 0.37 | 20.0 |
+
+- **There is no positive a2.** N_C alone fits as well (same rms). The aromatic cations' 3.4 µm background follows
+  size, not the 3.3 µm stick strength, as expected when the emission.py 3.3 wing is only 9–14% of it (§9.2).
+  - The tight bounds in the table come from one D1 cation, C94H26_v4u9427. Its PAHdb I_arom,3.3 is 2883 km/mol, 3×
+    any other species; the coordinator identified it as a CPHF pole (I_total 129,191 km/mol).
+  - Without it, a2 = 0.023 ± 0.020 / −0.020 ± 0.026 / −0.067 ± 0.036: loosely constrained, negative at 900 K.
+  - Figure: `figures/refit_fits_L16.png` (`d1/plot_refit.py`).
+  - The species is excluded from §10.
+- **The methyl cations alone cannot separate the terms.** On the 39 methyl cations the N_C coefficient comes out
+  negative (−1.9 to −3.8 per C; N_C and I_arom,3.3 are collinear over 13 cores). The within-core fit (per-core
+  offsets + a·I_arom,3.3) has a = 0.75 / 1.10 / 1.53, above 1, because within a core I_arom,3.3 and I_aliph both move
+  with the number of CH3 groups. s_CH3 therefore depends on the fit: 0.49–0.66 (300 K), 0.47–0.74 (600 K),
+  0.37–0.71 (900 K).
+- **Like for like, the old cation result stands.** Half of the DFT CH3 intensity of the methyl cations (median 52%)
+  lies above 2990 cm⁻¹, so the tagged I_aliph is about 2.05 × the old in-window sum. Per in-window aliphatic stick,
+  the joint fit gives s_CH3 = 0.98 / 1.00 / 0.77, against 0.99 / 1.06 / 0.85 with the per-core A of §4. The per-core
+  bias found for the neutrals does not carry over to the cations.
+- CH2 (in-window): 0.97 / 0.83 / 0.86, against 0.91 / 0.83 / 0.85 in §4.
+
+### 9.2 The residual ΔA after emission.py's 3.3 µm wing
+
+W = the baseline-subtracted 2750–2990 cm⁻¹ integral of each species' 0 K aromatic C–H sticks, broadened as
+`slice/emission.py` does at the replica-mean T_nve. W uses the v5 rule tables (neutral `tdep_rules_v1_clean.csv` +
+`perline_widths_v2_clean.csv`, cation `tdep_rules_cation_v1.csv` + `perline_widths_cation_v1.csv`): the 3.3 µm
+position and strength rules, a Lorentzian of the C–H stretch family's FWHM, an absorption profile (no Planck factor),
+and T clamped to ≥ 300 K. ΔA = A − W is the part emission.py still has to add.
+
+| | 300 K | 600 K | 900 K |
+|---|---|---|---|
+| Neutral methyl (gap-fill), W / A / ΔA (km/mol) | 4 / 0 / −5 | 21 / 37 / +15 | 63 / 111 / +41 |
+| Neutral CH2 (gap-fill), W / A / ΔA | 7 / 3 / −3 | 32 / 55 / +25 | 114 / 155 / +57 |
+| D1 aromatic cations, W / 3.4_b / ΔA | 2 / 25 / +22 | 4 / 44 / +37 | 10 / 77 / +61 |
+
+**Neutrals:** emission.py's wing already carries about 60% of A at 600–900 K. After subtracting it, the within-core
+I_arom,3.3 slope is zero (0.08 ± 0.03, −0.01 ± 0.05, 0.02 ± 0.05), and a size term fits ΔA as well as or better than
+I_arom,3.3. The proposed form is therefore ΔA = d0 + d1·N_C, the same form as the cations:
+
+| T | Neutral ΔA (39 methyl) | robust σ | s_CH3 | Cation ΔA (D1 + methyl, hyb) | robust σ |
+|---|---|---|---|---|---|
+| 300 K | −7.2 + 0.08·N_C | 6.7 | 0.82 | −5.3 + 0.40·N_C | 9.0 |
+| 600 K | −8.6 + 0.70·N_C | 7.1 | 0.78 | −14.4 + 0.84·N_C | 12.5 |
+| 900 K | −0.8 + 1.22·N_C | 9.0 | 0.67 | −29.3 + 1.56·N_C | 18.4 |
+
+The I_arom,3.3 form (d1 = 0.011 / 0.076 / 0.130, robust σ 7.2 / 9.2 / 10.6) gives s_CH3 = 0.83 / 0.83 / 0.75, so
+s_CH3(900 K) is 0.67–0.75 depending on the ΔA form. The neutral fit uses only the 39 methyl species (no aromatic-only
+neutrals with polar_v7 spectra exist).
+
+### 9.3 Closure of the 3.3 µm window
+
+| Median | 300 K | 600 K | 900 K |
+|---|---|---|---|
+| Neutral methyl: MLMD 3.3_b / I_arom,3.3 | 1.02 | 0.93 | 0.75 |
+| Neutral methyl: rule-broadened 3.3_b / I_arom,3.3 | 0.96 | 0.75 | 0.46 |
+| Neutral methyl: (3.4_b + 3.3_b) / all C–H sticks | 0.97 | 0.96 | 0.93 |
+| Methyl cations (hyb): 3.3_b / (I_arom,3.3 + aliphatic above 2990) | 0.95 | 0.87 | 0.76 |
+| Methyl cations (hyb): (3.4_b + 3.3_b) / all C–H sticks | 1.01 | 1.00 | 0.98 |
+| D1 cations: MLMD 3.3_b / I_arom,3.3 | 1.07 | 0.95 | 0.78 |
+| D1 cations: rule-broadened 3.3_b / I_arom,3.3 | 0.96 | 0.97 | 0.97 |
+
+- The total C–H stretch strength is conserved in the MLMD. The CH3 sticks above 2990 cm⁻¹ stay in the 3.3 µm window,
+  so they belong to the 3.3 band, not to s.
+- **The rules do not close the 3.3 µm window.** For neutrals at 900 K the rule-broadened 3.3_b is 0.46 of the sticks
+  against 0.75 in these MLMD: the D1 neutral strength rule (−4.3% per 100 K, from Mai et al.'s model) loses more than
+  v8 + polar_v7 does. For cations the rules keep 0.97 against 0.78. ΔA corrects the 3.4 µm window only, so the
+  3.4 / 3.3 ratio of rule-built spectra still differs from the MLMD at 900 K, in opposite directions for the two charges.
+
+## 10. Rule tables, pedestal fix, archive (2026-12-12; coordinator items 3–5)
+
+### 10.1 Carrier-split C–H stretch rules (item 3)
+
+`d1/aliph_rules_fit.py` → `d1/tdep_rules_aliph_v1.csv` and `d1/perline_widths_aliph_v1.csv`. The method, the values
+and the caveats are in `d1/tdep_rules_aliph_v1.md`. In short:
+
+- **Routing:** each 0 K stick is routed to `3.3_arom`, `CH3_hi/lo` or `CH2_hi/lo` by its frequency and its species'
+  carrier, as `emission.py` can do. The aliphatic/aromatic boundary is 3025 cm⁻¹ on the ×0.9578 scale: no aromatic
+  stick lies below it.
+- **Fit:**
+  - per species: Lorentzian shift and FWHM;
+  - per charge: one joint robust fit for the in-window sub-band strengths and ΔA = (d0 + d1·N_C) × the D1 window shape.
+- **3.3_arom** is fitted on the v8 MLMD, so the 3.3 µm window now closes:
+  - 3.3_b forward/MLMD is 0.95–1.03 in every charge × carrier × T cell (it was 0.46 / 0.97 at 900 K with the old tables).
+  - 3.4_b is 0.88–1.09; 3.4/3.3 is 0.89–1.10.
+  - The remaining offsets are by carrier: neutral CH3 +8–9%, CH2 cations −6 to −12%.
+- **Position slopes of 3.3_arom** are −5.6 to −6.6 cm⁻¹ per 100 K, against Mai's −9.15. The strength slope is
+  −3.6 to +1.3 % per 100 K.
+- **Not done here:**
+  - `emission.py` does not read the new tables yet (Phase 2 Step 1);
+  - the `--alt-33-mai` and ±15% variants are for Phase 2/3.
+
+### 10.2 Pedestal past 2800 cm⁻¹ (item 5)
+
+The problem: the default pedestal (1700–2800 cm⁻¹) stops at 2800, giving a step of 0.04–0.5 in the spectrum inside the
+3.4 µm window.
+
+The fix: `slice/emission.py --ped-ext R`.
+- The density is kept to 2660 cm⁻¹, falls linearly to R × that density at 3270, and stays flat to the end of the grid.
+- Between the anchor centres it is exactly linear, so the local-baseline integrals (and ΔA) do not see it.
+- **R = 0.35** is the measured MLMD floor at 3230–3450 over the floor at 2000–2200 (neutrals 0.39–0.44, D1 cations
+  0.23–0.33).
+
+Checks:
+- Without the option, the output is byte-identical to the committed `emission.py` (4 PAHdb species, v5 tables).
+- With R = 0.35, the step across 2800 is 0.99–1.01.
+
+### 10.3 Archive split (item 4)
+
+Packages (tag 2026-12-12, gh200 store; manifests `data/manifests/aliph_{neutral,cation}_mlmd_v1.yaml`): `aliph_{neutral,cation}_mlmd_spectra_v1` (1.1 / 2.0 GB; spectra, 2 fs dipoles, refs, bands; for the z2mini mirror) and `aliph_{neutral,cation}_mlmd_traj_T{300,600,900}_v1` (9.2 / 10.8 GB each; gh200 store only). Left out: the 2 fs frames `neutral_mlmd_v1/run` (135 GB) and `cation_mlmd_v2/raw` (35 GB), which stay on NVMe until the rules are accepted and the user approves deletion, and `quarantine_ecc_p4` (1.4 GB, the ECC-faulty pod). Not done from gh200: the z2mini mirror pull and its `mirror.sh` exclude for `*_mlmd_traj_*` (z2mini is not reachable from here). Trajectory frames are thinned
+from 2 fs to 10 fs (`d1/aliph_mlmd_pack.py thin`); the 2 fs dipoles stay in every replica file.

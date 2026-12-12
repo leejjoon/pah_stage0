@@ -1,0 +1,47 @@
+# Data manifest (CLAUDE.md, "Closing out a compute campaign and archiving")
+dataset: aliph_neutral_mlmd_v1
+description: >
+  SPHEREx Stage 1 Phase 1 104 aliphatic neutrals: MACE v8 q0 forces + polar_v7 dipoles; 104 spin-ok methyl / CH2 / CH2+CH neutrals (SPHEREx Stage 1 Phase 1), 300/600/900 K x 8 replicas, 2 ps BAOAB NVT + 64 ps NVE, 0.5 fs step, dipole every 2 fs; 2,493/2,496 replicas intact. Archive split of coordinator 2026-12-12 item 4: a compact spectra package
+  (spectra, 2 fs dipoles, minima/refs, band integrals; mirrored to z2mini) and per-T trajectory packages (frames every 10 fs,
+  gh200 store only).
+code: d0c7fb5 + working tree of 2026-12-12 on feat-spherex-aliph (d1/aliph_mlmd_pack.{py,sh}; commit pending)
+produced: 2026-12-10..2026-12-11 on gh200 (GPU 0/1, d1/neutral_aliph_mlmd.sh + d1/neutral_aliph_worker.sh) and RunPod (d1/runpod/; account shared, pods deleted); spectra, bands 2026-12-11..12 on gh200
+left_out: neutral_mlmd_v1/run (2 fs frames, 135 GB; 10 fs-thinned copies in the traj packages; to be deleted only after tdep_rules_aliph_v1 is accepted and with the user's go-ahead), neutral_mlmd_v1/quarantine_ecc_p4 (1.4 GB, outputs of the RunPod pod with GPU ECC errors, rerun elsewhere), queue files
+record: reports/spherex_s1_phase1/README.md (sections 1, 6, 10); d1/tdep_rules_aliph_v1.md; shared-notes branch note feat-spherex-aliph
+packages:
+  - file: aliph_neutral_mlmd_spectra_v1-2026-12-12.tgz
+    sha256: 6048e3662177e6706b00388708754e6ee423517d85165b0f23ea312febfc8a7e
+    size: 1086906468   # 1.09 GB
+    files: 1457 + SHA256SUMS (aliph_neutral_mlmd_spectra_v1/SHA256SUMS inside; README.txt describes the layout)
+    content: "104 aliphatic neutrals: spectra package"
+    locations:
+      - gh200:~/projects/pah-data/aliph_neutral_mlmd_spectra_v1-2026-12-12.tgz   # store copy 2026-12-12: sidecar + SHA256SUMS, sha256 -c OK, chmod 400
+      - gh200:/var/tmp/jjlee-pah/spherex_s1/pack/aliph_neutral_mlmd_spectra_v1-2026-12-12.tgz   # working copy (NVMe, no backup)
+      - z2mini:~/projects/pah-data-mirror/   # pending: z2mini mirror.sh pulls (z2mini not reachable from gh200)
+  - file: aliph_neutral_mlmd_traj_T300_v1-2026-12-12.tgz
+    sha256: d4b9bf85bf36e2cdc14f6e37350593bfa3c767bdd16b119768254e751c4852ba
+    size: 9226894867   # 9.23 GB
+    files: 833 + SHA256SUMS (aliph_neutral_mlmd_traj_T300_v1/SHA256SUMS inside; README.txt describes the layout)
+    content: "104 aliphatic neutrals: trajectories at 300 K, frames every 10 fs"
+    locations:
+      - gh200:~/projects/pah-data/aliph_neutral_mlmd_traj_T300_v1-2026-12-12.tgz   # store copy 2026-12-12: sidecar + SHA256SUMS, sha256 -c OK, chmod 400
+      - gh200:/var/tmp/jjlee-pah/spherex_s1/pack/aliph_neutral_mlmd_traj_T300_v1-2026-12-12.tgz   # working copy (NVMe, no backup)
+      - gh200 store only (trajectory package; z2mini mirror.sh should exclude '*_mlmd_traj_*', coordinator 2026-12-12 item 4; not changed from gh200)
+  - file: aliph_neutral_mlmd_traj_T600_v1-2026-12-12.tgz
+    sha256: 86a00653d86c5e73748f879b64532cf5bd0a80628411f8354215e885ecbd5033
+    size: 9224260576   # 9.22 GB
+    files: 833 + SHA256SUMS (aliph_neutral_mlmd_traj_T600_v1/SHA256SUMS inside; README.txt describes the layout)
+    content: "104 aliphatic neutrals: trajectories at 600 K, frames every 10 fs"
+    locations:
+      - gh200:~/projects/pah-data/aliph_neutral_mlmd_traj_T600_v1-2026-12-12.tgz   # store copy 2026-12-12: sidecar + SHA256SUMS, sha256 -c OK, chmod 400
+      - gh200:/var/tmp/jjlee-pah/spherex_s1/pack/aliph_neutral_mlmd_traj_T600_v1-2026-12-12.tgz   # working copy (NVMe, no backup)
+      - gh200 store only (trajectory package; z2mini mirror.sh should exclude '*_mlmd_traj_*', coordinator 2026-12-12 item 4; not changed from gh200)
+  - file: aliph_neutral_mlmd_traj_T900_v1-2026-12-12.tgz
+    sha256: ffcacbe817ee8fb15d35dded09ede786225b119ccdada97d050ff730f74bfff7
+    size: 9227644843   # 9.23 GB
+    files: 833 + SHA256SUMS (aliph_neutral_mlmd_traj_T900_v1/SHA256SUMS inside; README.txt describes the layout)
+    content: "104 aliphatic neutrals: trajectories at 900 K, frames every 10 fs"
+    locations:
+      - gh200:~/projects/pah-data/aliph_neutral_mlmd_traj_T900_v1-2026-12-12.tgz   # store copy 2026-12-12: sidecar + SHA256SUMS, sha256 -c OK, chmod 400
+      - gh200:/var/tmp/jjlee-pah/spherex_s1/pack/aliph_neutral_mlmd_traj_T900_v1-2026-12-12.tgz   # working copy (NVMe, no backup)
+      - gh200 store only (trajectory package; z2mini mirror.sh should exclude '*_mlmd_traj_*', coordinator 2026-12-12 item 4; not changed from gh200)

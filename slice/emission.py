@@ -10,7 +10,7 @@
 #   tdep   D1 temperature rules (d1/tdep_rules_v1.md): at each temperature step every line is shifted by its
 #          feature's position rule, scaled by its feature's strength rule and broadened by a Lorentzian of its line
 #          family's width (d1/perline_widths_v2.csv); a flat background in 1700-2800 cm^-1 holds 1.6 % of the total
-#          intensity at 300 K and +0.9 % per 100 K. Size terms are used where they exceed 2 standard errors, as in
+#          intensity at 300 K and +0.9 % per 100 K (--ped-ext R extends it past 2800 cm^-1; see PED_EXT). Size terms are used where they exceed 2 standard errors, as in
 #          the rules page. The rules are valid for 300-900 K: below 300 K the 300 K values are used, above 1200 K the
 #          1200 K values (linear extrapolation in between), and strength factors are kept within [0.5, 2].
 #   harm   the PAHdb-style reference: fixed harmonic lines, no shift, Gaussian of FWHM 15 cm^-1 (plan 5.3).
@@ -55,6 +55,26 @@ FEATURES = [("3.3", 2800, 3300), ("6.2", 1540, 1700), ("7.7", 1220, 1470), ("8.6
 # line families of perline_widths_v2.csv; lines outside every family take the nearest family's width
 WIDTH_FALLBACK = [(0, 650, 650), (1000, 1100, 1100), (1700, 2800, 1470), (3300, 1e9, 2800)]   # lo, hi, family lo
 PED = (1700.0, 2800.0, 0.016, 0.009)                                                # range, share at 300 K, per 100 K
+# --ped-ext R (SPHEREx Stage 1 Phase 2, coordinator 2026-12-12 item 5): the default pedestal stops abruptly at 2800
+# cm^-1 (3.571 um), inside the 3.4 um window [2750, 2990] and between the 3.4 um baseline anchors (2620-2700,
+# 3230-3310). With --ped-ext its density (the 1700-2800 density of the default) is kept to 2660 cm^-1 (centre of the
+# low anchor), falls linearly to R times that density at 3270 (centre of the high anchor) and stays at R to the end of
+# GRID. Between the anchor centres it is exactly linear, so the local-baseline band integrals of the 3.3/3.4 um
+# rules (d1/aliph_rules_fit.py, dA) do not see it. R = 0.35: the MLMD floor at 3230-3450 over the floor at 2000-2200
+# (0.39-0.44 for the 104 v8 neutrals, 0.23-0.33 for the 100 D1 cations, 300-900 K; L = 16 ps). The per-cm^-1 density
+# of 1700-2660 is unchanged (the share of 1700-2800 drops by 2 % at R = 0.35), so the total pedestal share grows.
+# Without the option the output is unchanged.
+PED_EXT = None                                                                       # R, or None (default pedestal)
+PED_RAMP = (2660.0, 3270.0)
+
+
+def ped_shape():
+    """Pedestal density shape on GRID (1 = the default 1700-2800 density)."""
+    if PED_EXT is None:
+        return ((GRID >= PED[0]) & (GRID < PED[1])).astype(float)
+    w = np.where(GRID >= PED[0], 1.0, 0.0)
+    r = (GRID - PED_RAMP[0]) / (PED_RAMP[1] - PED_RAMP[0])
+    return np.where(GRID < PED_RAMP[0], w, np.where(GRID < PED_RAMP[1], 1.0 - (1.0 - PED_EXT) * r, PED_EXT))
 # upper T of the rules, strength clip (lo, hi); for charged species only: CC strength-slope offset, position-slope
 # factor, width-growth factor
 VARIANTS = {"tdep": (T_HI, 0.5, 2.0, 0.0, 1.0, 1.0), "tdep900": (900.0, 0.5, 2.0, 0.0, 1.0, 1.0), "tdeplin": (np.inf, 0.05, 20.0, 0.0, 1.0, 1.0),
@@ -136,7 +156,7 @@ def cascade(args):
     for v, (b, val) in (ALT.items() if charge else ()):
         lo, hi = next((lo, hi) for f, lo, hi in FEATURES if f == b)
         ssalt[v] = np.where((nua >= lo) & (nua < hi), val, ssa)
-    ped = (GRID >= PED[0]) & (GRID < PED[1]); dg = GRID[1] - GRID[0]
+    pshape = ped_shape(); ped = pshape > 0; dg = GRID[1] - GRID[0]
     harm = np.zeros((len(energies), GRID.size), np.float32); tdep = {v: np.zeros_like(harm) for v in variants}
     acc = {v: np.zeros(GRID.size) for v in variants}; eline = np.zeros(nua.size); done = 0
     sig = 15.0 / 2.3548
@@ -156,7 +176,7 @@ def cascade(args):
                 p = nua + psa * fsh * dTe; g = np.clip(1 + (sv + dcc * cc) * dTe, c0, c1); gam = 0.5 * (w0a + wsa * fwd * dTe)
                 w = Aa * g * p ** 3 / np.expm1(HC_K * p / T)
                 wped = np.zeros(GRID.size)
-                wped[ped] = (PED[2] + PED[3] * dTe) * (Aa * g).sum() / (PED[1] - PED[0]) * GRID[ped] ** 3 / np.expm1(HC_K * GRID[ped] / T)
+                wped[ped] = (PED[2] + PED[3] * dTe) * (Aa * g).sum() / (PED[1] - PED[0]) * pshape[ped] * GRID[ped] ** 3 / np.expm1(HC_K * GRID[ped] / T)
                 norm = w.sum() + wped.sum() * dg
                 big = w > 1e-7 * norm
                 L = (gam[big, None] / np.pi) / ((GRID[None, :] - p[big, None]) ** 2 + gam[big, None] ** 2)
@@ -178,9 +198,10 @@ def main():
     ap.add_argument("--jobs", type=int, default=32); ap.add_argument("--energies", default="3,4,5,6,8,10,12")
     ap.add_argument("--clamps", action="store_true"); ap.add_argument("--b4", action="store_true"); ap.add_argument("--rules")
     ap.add_argument("--widths"); ap.add_argument("--rules-cation"); ap.add_argument("--widths-cation")
-    ap.add_argument("--alt", default="")
+    ap.add_argument("--alt", default=""); ap.add_argument("--ped-ext", type=float, default=None)
     a = ap.parse_args()
-    global RULES, WIDTHS, RULES_Q, WIDTHS_Q
+    global RULES, WIDTHS, RULES_Q, WIDTHS_Q, PED_EXT
+    PED_EXT = a.ped_ext                                                               # before the pool forks
     for x in filter(None, a.alt.split(",")):
         n, b, val = x.split(":"); assert n not in VARIANTS and n != "harm" and b in [f[0] for f in FEATURES]; ALT[n] = (b, float(val))
     if a.rules or a.widths:
@@ -227,6 +248,7 @@ def main():
         h.attrs["rules_cation"] = os.path.basename(a.rules_cation or "") or "as neutral"
         h.attrs["widths_cation"] = os.path.basename(a.widths_cation or "") or "as neutral"
         h.attrs["alt"] = a.alt
+        h.attrs["ped_ext"] = "none (1700-2800 cm^-1)" if PED_EXT is None else f"R = {PED_EXT} (ramp {PED_RAMP[0]:.0f}-{PED_RAMP[1]:.0f} cm^-1)"
         h.attrs["variants"] = (f"tdep: {h.attrs['rules']} + {h.attrs['widths']} (charged species: {h.attrs['rules_cation']}, "
                                f"{h.attrs['widths_cation']}); harm: fixed lines, Gaussian FWHM 15 cm^-1")
     nc = np.array([t[1] for t in tasks])

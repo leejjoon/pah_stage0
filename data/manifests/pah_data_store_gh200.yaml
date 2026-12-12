@@ -214,3 +214,43 @@ packages:
     size: 1228849
     origin: local
     content: "SPHEREx Stage 1 (feat-spherex-aliph): B3LYP/6-31G* and polar_v7 atomic polar tensors at the minima of the 86 gap-fill cations + S1a pair, input of the hyb cation MLMD dipole; manifest data/manifests/aliph_cation_apt_v1.yaml"
+  - file: aliph_neutral_mlmd_spectra_v1-2026-12-12.tgz
+    sha256: 6048e3662177e6706b00388708754e6ee423517d85165b0f23ea312febfc8a7e
+    size: 1086906468
+    origin: local
+    content: "SPHEREx Stage 1 Phase 1 (feat-spherex-aliph) neutral MLMD, spectra + 2 fs dipoles + refs + bands; manifest data/manifests/aliph_neutral_mlmd_v1.yaml"
+  - file: aliph_neutral_mlmd_traj_T300_v1-2026-12-12.tgz
+    sha256: d4b9bf85bf36e2cdc14f6e37350593bfa3c767bdd16b119768254e751c4852ba
+    size: 9226894867
+    origin: local
+    content: "SPHEREx Stage 1 Phase 1 (feat-spherex-aliph) neutral MLMD, trajectories, frames every 10 fs; manifest data/manifests/aliph_neutral_mlmd_v1.yaml"
+  - file: aliph_neutral_mlmd_traj_T600_v1-2026-12-12.tgz
+    sha256: 86a00653d86c5e73748f879b64532cf5bd0a80628411f8354215e885ecbd5033
+    size: 9224260576
+    origin: local
+    content: "SPHEREx Stage 1 Phase 1 (feat-spherex-aliph) neutral MLMD, trajectories, frames every 10 fs; manifest data/manifests/aliph_neutral_mlmd_v1.yaml"
+  - file: aliph_neutral_mlmd_traj_T900_v1-2026-12-12.tgz
+    sha256: ffcacbe817ee8fb15d35dded09ede786225b119ccdada97d050ff730f74bfff7
+    size: 9227644843
+    origin: local
+    content: "SPHEREx Stage 1 Phase 1 (feat-spherex-aliph) neutral MLMD, trajectories, frames every 10 fs; manifest data/manifests/aliph_neutral_mlmd_v1.yaml"
+  - file: aliph_cation_mlmd_spectra_v1-2026-12-12.tgz
+    sha256: ccb537b44cf3c0e41789d00069d30013310784e0f9eaf0b0714653f792841e36
+    size: 2014579606
+    origin: local
+    content: "SPHEREx Stage 1 Phase 1 (feat-spherex-aliph) cation MLMD, spectra + 2 fs dipoles + refs + bands; manifest data/manifests/aliph_cation_mlmd_v1.yaml"
+  - file: aliph_cation_mlmd_traj_T300_v1-2026-12-12.tgz
+    sha256: e67ff9d1b94c77c15cb86ffbd0e7e03e6776f6f6992e0b3340b61a1fad34b5a8
+    size: 10759465553
+    origin: local
+    content: "SPHEREx Stage 1 Phase 1 (feat-spherex-aliph) cation MLMD, trajectories, frames every 10 fs; manifest data/manifests/aliph_cation_mlmd_v1.yaml"
+  - file: aliph_cation_mlmd_traj_T600_v1-2026-12-12.tgz
+    sha256: a4214516ea3c834357328fe1714fbefd3cdf1dae9ed6bf8c3ae7973c9cddce5e
+    size: 10755510549
+    origin: local
+    content: "SPHEREx Stage 1 Phase 1 (feat-spherex-aliph) cation MLMD, trajectories, frames every 10 fs; manifest data/manifests/aliph_cation_mlmd_v1.yaml"
+  - file: aliph_cation_mlmd_traj_T900_v1-2026-12-12.tgz
+    sha256: 07d5fd7259f3f36f3f9804c054bdc8cf1c559bdafb6735b99e31fd3667a8a2db
+    size: 10761137412
+    origin: local
+    content: "SPHEREx Stage 1 Phase 1 (feat-spherex-aliph) cation MLMD, trajectories, frames every 10 fs; manifest data/manifests/aliph_cation_mlmd_v1.yaml"

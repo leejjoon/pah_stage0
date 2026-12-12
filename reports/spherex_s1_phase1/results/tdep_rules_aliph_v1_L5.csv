@@ -1,0 +1,95 @@
+charge,carrier,band,quantity,unit,n_species,at_Nc50,se,per_decade_Nc,se_decade,scatter,v300,v600,v900,T600,T900,note
+0,CH3,3.3_arom,position,cm-1 per 100 K,47,-6.0271,0.10288,0.51565,0.53595,0.53145,,,,,,
+0,CH3,3.3_arom,width,"per-line FWHM, cm-1 per 100 K",47,4.7377,0.15519,-0.14143,0.80843,0.92126,,,,,,
+0,CH3,3.3_arom,width300,"per-line FWHM at 300 K, cm-1",47,14.413,0.27903,-0.99203,1.4536,1.8086,,,,,,
+0,CH3,3.3_arom,pos300,cm-1 (MLMD - stick offset at 300 K; applied in the closure; stick-set specific),47,-6.9026,0.17853,-1.9192,0.93005,1.1587,,,,,,
+0,CH3,3.3_arom,strength,fraction of 300 K per 100 K,47,-0.0012931,0.0070751,-0.073765,0.036857,0.019561,,,,,,
+0,CH3,3.3_arom,scale300,g at 300 K (MLMD / 0 K sticks),47,0.97616,0.013825,0.14298,0.07202,0.058424,,,,,,
+0,CH3,CH3_hi,position,cm-1 per 100 K,47,-0.94217,1.3658,24.163,7.1149,7.9768,,,,,,
+0,CH3,CH3_hi,width,"per-line FWHM, cm-1 per 100 K",47,3.2812,1.2182,-15.727,6.3463,7.093,,,,,,
+0,CH3,CH3_hi,width300,"per-line FWHM at 300 K, cm-1",47,55.87,3.7718,44.503,19.649,28.228,,,,,,
+0,CH3,CH3_hi,pos300,cm-1 (MLMD - stick offset at 300 K; applied in the closure; stick-set specific),47,-20.46,5.2284,-60.297,27.237,22.548,,,,,,
+0,CH3,CH3_hi,strength,fraction of 300 K per 100 K,47,-0.059806,0.097138,0,nan,nan,1,1.4355,0.64456,590.29,888.51,class fit (step b); g/g(300) tabulated in v300/v600/v900 at the mean T_nve (use these: g is not linear in T); g at 300/600/900 K: 1.119+-0.329/1.606+-0.810/0.721+-0.557
+0,CH3,CH3_hi,scale300,"g at 300 K (MLMD / 0 K sticks, in-window)",47,1.119,0.32942,0,nan,nan,,,,,,class fit (step b)
+0,CH3,CH3_lo,position,cm-1 per 100 K,47,-7.2986,1.1199,3.7282,5.8341,8.5017,,,,,,
+0,CH3,CH3_lo,width,"per-line FWHM, cm-1 per 100 K",47,3.2812,1.2182,-15.727,6.3463,7.093,,,,,,
+0,CH3,CH3_lo,width300,"per-line FWHM at 300 K, cm-1",47,55.87,3.7718,44.503,19.649,28.228,,,,,,
+0,CH3,CH3_lo,pos300,cm-1 (MLMD - stick offset at 300 K; applied in the closure; stick-set specific),47,-1.9002,3.7132,11.204,19.343,16.151,,,,,,
+0,CH3,CH3_lo,strength,fraction of 300 K per 100 K,47,-0.012239,0.060834,0,nan,nan,1,0.91707,0.92707,590.29,888.51,class fit (step b); g/g(300) tabulated in v300/v600/v900 at the mean T_nve (use these: g is not linear in T); g at 300/600/900 K: 1.062+-0.184/0.974+-0.422/0.984+-0.338
+0,CH3,CH3_lo,scale300,"g at 300 K (MLMD / 0 K sticks, in-window)",47,1.0618,0.18434,0,nan,nan,,,,,,class fit (step b)
+0,CH2,3.3_arom,position,cm-1 per 100 K,52,-5.6331,0.057055,0.20755,0.26531,0.3498,,,,,,
+0,CH2,3.3_arom,width,"per-line FWHM, cm-1 per 100 K",52,4.0888,0.11214,0.18526,0.52144,0.66183,,,,,,
+0,CH2,3.3_arom,width300,"per-line FWHM at 300 K, cm-1",52,13.783,0.25669,-0.9198,1.1936,1.7603,,,,,,
+0,CH2,3.3_arom,pos300,cm-1 (MLMD - stick offset at 300 K; applied in the closure; stick-set specific),52,-7.5765,0.16913,-0.079994,0.78647,1.0216,,,,,,
+0,CH2,3.3_arom,strength,fraction of 300 K per 100 K,52,-0.038002,0.0025181,-0.032819,0.011709,0.014909,,,,,,
+0,CH2,3.3_arom,scale300,g at 300 K (MLMD / 0 K sticks),52,1.0118,0.013214,0.024456,0.061443,0.062161,,,,,,
+0,CH2,CH2_hi,position,cm-1 per 100 K,50,-5.3502,0.68486,2.0906,3.1914,1.8721,,,,,,
+0,CH2,CH2_hi,width,"per-line FWHM, cm-1 per 100 K",50,8.9967,0.80734,-1.563,3.7621,2.3173,,,,,,
+0,CH2,CH2_hi,width300,"per-line FWHM at 300 K, cm-1",50,18.683,1.1595,-4.6221,5.4031,5.3213,,,,,,
+0,CH2,CH2_hi,pos300,cm-1 (MLMD - stick offset at 300 K; applied in the closure; stick-set specific),50,-5.7619,2.6557,-3.8595,12.375,4.3976,,,,,,
+0,CH2,CH2_hi,strength,fraction of 300 K per 100 K,50,0.035617,0.036218,0,nan,nan,1,1.1914,1.2093,593.52,883.95,class fit (step b); g/g(300) tabulated in v300/v600/v900 at the mean T_nve (use these: g is not linear in T); g at 300/600/900 K: 1.108+-0.092/1.320+-0.200/1.340+-0.218
+0,CH2,CH2_hi,scale300,"g at 300 K (MLMD / 0 K sticks, in-window)",50,1.1082,0.092051,0,nan,nan,,,,,,class fit (step b)
+0,CH2,CH2_lo,position,cm-1 per 100 K,53,-4.7159,0.72414,0.49493,3.3299,1.5887,,,,,,
+0,CH2,CH2_lo,width,"per-line FWHM, cm-1 per 100 K",53,8.8999,0.82032,-3.6684,3.7721,3.2857,,,,,,
+0,CH2,CH2_lo,width300,"per-line FWHM at 300 K, cm-1",53,19.325,1.2394,-6.2441,5.6993,5.4936,,,,,,
+0,CH2,CH2_lo,pos300,cm-1 (MLMD - stick offset at 300 K; applied in the closure; stick-set specific),53,-9.9273,0.85777,0.12541,3.9443,4.9252,,,,,,
+0,CH2,CH2_lo,strength,fraction of 300 K per 100 K,53,0.036628,0.013433,0,nan,nan,1,1.1705,1.2156,593.08,884.3,class fit (step b); g/g(300) tabulated in v300/v600/v900 at the mean T_nve (use these: g is not linear in T); g at 300/600/900 K: 0.904+-0.027/1.058+-0.057/1.099+-0.067
+0,CH2,CH2_lo,scale300,"g at 300 K (MLMD / 0 K sticks, in-window)",53,0.90399,0.02651,0,nan,nan,,,,,,class fit (step b)
+0,all,dA_3.4,d0,km/mol,100,nan,nan,nan,nan,nan,5.7897,6.7095,-13.587,,,2750-2990 total; split into P1-P3 by the D1 cation shape phi(T) = 300: 0.580/0.389/0.029; 600: 0.500/0.214/0.282; 900: 0.210/0.231/0.556; 300/600/900 K: 5.790+-27.382/6.709+-52.120/-13.587+-48.126
+0,all,dA_3.4,d1,km/mol per C,100,nan,nan,nan,nan,nan,0.20542,0.76784,2.2404,,,2750-2990 total; split into P1-P3 by the D1 cation shape phi(T) = 300: 0.580/0.389/0.029; 600: 0.500/0.214/0.282; 900: 0.210/0.231/0.556; 300/600/900 K: 0.205+-0.472/0.768+-0.903/2.240+-0.814
+0,all,dA_P1,d0,km/mol,100,nan,nan,nan,nan,nan,3.3573,3.3575,-2.8474,,,"2750-2850 cm-1, flat density; 300/600/900 K: 3.357+-15.878/3.357+-26.081/-2.847+-10.086"
+0,all,dA_P1,d1,km/mol per C,100,nan,nan,nan,nan,nan,0.11912,0.38423,0.46951,,,"2750-2850 cm-1, flat density; 300/600/900 K: 0.119+-0.273/0.384+-0.452/0.470+-0.171"
+0,all,dA_P2,d0,km/mol,100,nan,nan,nan,nan,nan,2.2542,1.4374,-3.1382,,,"2850-2940 cm-1, flat density; 300/600/900 K: 2.254+-10.661/1.437+-11.166/-3.138+-11.116"
+0,all,dA_P2,d1,km/mol per C,100,nan,nan,nan,nan,nan,0.07998,0.1645,0.51745,,,"2850-2940 cm-1, flat density; 300/600/900 K: 0.080+-0.184/0.165+-0.193/0.517+-0.188"
+0,all,dA_P3,d0,km/mol,100,nan,nan,nan,nan,nan,0.16948,1.892,-7.5589,,,"2940-2990 cm-1, flat density; 300/600/900 K: 0.169+-0.802/1.892+-14.697/-7.559+-26.774"
+0,all,dA_P3,d1,km/mol per C,100,nan,nan,nan,nan,nan,0.0060133,0.21652,1.2464,,,"2940-2990 cm-1, flat density; 300/600/900 K: 0.006+-0.014/0.217+-0.255/1.246+-0.453"
+1,arom,3.3_arom,position,cm-1 per 100 K,99,-6.4484,0.10281,0.35883,0.5391,0.74557,,,,,,
+1,arom,3.3_arom,width,"per-line FWHM, cm-1 per 100 K",99,3.6638,0.18762,3.7452,0.98384,1.2962,,,,,,
+1,arom,3.3_arom,width300,"per-line FWHM at 300 K, cm-1",99,19.224,0.69657,-7.6562,3.6527,4.1158,,,,,,
+1,arom,3.3_arom,pos300,cm-1 (MLMD - stick offset at 300 K; applied in the closure; stick-set specific),99,-17.651,0.68981,17.64,3.6172,3.9831,,,,,,
+1,arom,3.3_arom,strength,fraction of 300 K per 100 K,99,-0.023983,0.0022371,0.034844,0.011731,0.015519,,,,,,
+1,arom,3.3_arom,scale300,g at 300 K (MLMD / 0 K sticks),99,1.1786,0.031133,-0.29576,0.16326,0.23545,,,,,,
+1,CH3,3.3_arom,position,cm-1 per 100 K,39,-6.5891,0.098972,1.7059,0.52695,0.63678,,,,,,
+1,CH3,3.3_arom,width,"per-line FWHM, cm-1 per 100 K",39,4.6277,0.17765,-0.10619,0.94585,1.0349,,,,,,
+1,CH3,3.3_arom,width300,"per-line FWHM at 300 K, cm-1",39,16.777,0.52002,-3.6836,2.7687,2.6354,,,,,,
+1,CH3,3.3_arom,pos300,cm-1 (MLMD - stick offset at 300 K; applied in the closure; stick-set specific),39,-6.2326,0.32692,0.85123,1.7406,1.523,,,,,,
+1,CH3,3.3_arom,strength,fraction of 300 K per 100 K,39,0.009094,0.0039409,-0.070407,0.020982,0.017551,,,,,,
+1,CH3,3.3_arom,scale300,g at 300 K (MLMD / 0 K sticks),39,1.1091,0.013945,-0.14146,0.074247,0.097421,,,,,,
+1,CH3,CH3_hi,position,cm-1 per 100 K,39,-4.3526,1.7905,10.254,9.5329,9.1092,,,,,,
+1,CH3,CH3_hi,width,"per-line FWHM, cm-1 per 100 K",39,4.4288,1.5222,-6.5027,8.1044,9.0425,,,,,,
+1,CH3,CH3_hi,width300,"per-line FWHM at 300 K, cm-1",39,53.16,4.295,25.179,22.868,26.252,,,,,,
+1,CH3,CH3_hi,pos300,cm-1 (MLMD - stick offset at 300 K; applied in the closure; stick-set specific),39,-2.1231,5.6269,-36.081,29.959,18.791,,,,,,
+1,CH3,CH3_hi,strength,fraction of 300 K per 100 K,39,-0.11179,0.062861,0,nan,nan,1,0.82698,0.34083,593.57,883.23,class fit (step b); g/g(300) tabulated in v300/v600/v900 at the mean T_nve (use these: g is not linear in T); g at 300/600/900 K: 0.760+-0.223/0.628+-0.256/0.259+-0.171
+1,CH3,CH3_hi,scale300,"g at 300 K (MLMD / 0 K sticks, in-window)",39,0.75997,0.22326,0,nan,nan,,,,,,class fit (step b)
+1,CH3,CH3_lo,position,cm-1 per 100 K,39,-12.073,1.0368,7.8017,5.5203,7.1175,,,,,,
+1,CH3,CH3_lo,width,"per-line FWHM, cm-1 per 100 K",39,4.4288,1.5222,-6.5027,8.1044,9.0425,,,,,,
+1,CH3,CH3_lo,width300,"per-line FWHM at 300 K, cm-1",39,53.16,4.295,25.179,22.868,26.252,,,,,,
+1,CH3,CH3_lo,pos300,cm-1 (MLMD - stick offset at 300 K; applied in the closure; stick-set specific),39,19.999,2.5011,-21.952,13.317,13.372,,,,,,
+1,CH3,CH3_lo,strength,fraction of 300 K per 100 K,39,-0.0030416,0.033492,0,nan,nan,1,1.2747,0.97924,593.57,883.23,class fit (step b); g/g(300) tabulated in v300/v600/v900 at the mean T_nve (use these: g is not linear in T); g at 300/600/900 K: 0.956+-0.144/1.219+-0.131/0.936+-0.121
+1,CH3,CH3_lo,scale300,"g at 300 K (MLMD / 0 K sticks, in-window)",39,0.95603,0.14409,0,nan,nan,,,,,,class fit (step b)
+1,CH2,3.3_arom,position,cm-1 per 100 K,46,-6.1903,0.075796,1.4647,0.38401,0.55635,,,,,,
+1,CH2,3.3_arom,width,"per-line FWHM, cm-1 per 100 K",46,4.7935,0.17242,-0.42319,0.87352,0.71454,,,,,,
+1,CH2,3.3_arom,width300,"per-line FWHM at 300 K, cm-1",46,15.098,0.38205,2.1923,1.9356,2.3011,,,,,,
+1,CH2,3.3_arom,pos300,cm-1 (MLMD - stick offset at 300 K; applied in the closure; stick-set specific),46,-5.2161,0.26964,2.4105,1.3661,1.2455,,,,,,
+1,CH2,3.3_arom,strength,fraction of 300 K per 100 K,46,-0.017355,0.003492,-0.044154,0.017692,0.017342,,,,,,
+1,CH2,3.3_arom,scale300,g at 300 K (MLMD / 0 K sticks),46,1.0738,0.019305,-0.25248,0.097804,0.06595,,,,,,
+1,CH2,CH2_hi,position,cm-1 per 100 K,33,-3.0965,1.3455,8.2235,6.7435,6.3764,,,,,,
+1,CH2,CH2_hi,width,"per-line FWHM, cm-1 per 100 K",33,9.5814,1.7055,0.27822,8.5478,9.1355,,,,,,
+1,CH2,CH2_hi,width300,"per-line FWHM at 300 K, cm-1",33,23.529,3.5004,25.636,17.544,11.08,,,,,,
+1,CH2,CH2_hi,pos300,cm-1 (MLMD - stick offset at 300 K; applied in the closure; stick-set specific),33,3.4786,3.5825,46.341,17.955,10.313,,,,,,
+1,CH2,CH2_hi,strength,fraction of 300 K per 100 K,33,0.072984,0.042917,0,nan,nan,1,1.0044,1.4333,589.92,890.65,class fit (step b); g/g(300) tabulated in v300/v600/v900 at the mean T_nve (use these: g is not linear in T); g at 300/600/900 K: 1.068+-0.142/1.073+-0.157/1.531+-0.233
+1,CH2,CH2_hi,scale300,"g at 300 K (MLMD / 0 K sticks, in-window)",33,1.068,0.14245,0,nan,nan,,,,,,class fit (step b)
+1,CH2,CH2_lo,position,cm-1 per 100 K,45,-4.8988,1.1822,6.9651,6.2046,5.91,,,,,,
+1,CH2,CH2_lo,width,"per-line FWHM, cm-1 per 100 K",45,8.0756,1.4779,2.7714,7.7564,8.5412,,,,,,
+1,CH2,CH2_lo,width300,"per-line FWHM at 300 K, cm-1",45,26.688,4.7393,49.209,24.873,15.441,,,,,,
+1,CH2,CH2_lo,pos300,cm-1 (MLMD - stick offset at 300 K; applied in the closure; stick-set specific),45,-0.68578,4.4568,-21.581,23.39,24.493,,,,,,
+1,CH2,CH2_lo,strength,fraction of 300 K per 100 K,45,-0.018176,0.0022536,0,nan,nan,1,0.94428,0.89184,592.43,889.29,class fit (step b); g/g(300) tabulated in v300/v600/v900 at the mean T_nve (use these: g is not linear in T); g at 300/600/900 K: 0.825+-0.006/0.779+-0.007/0.736+-0.009
+1,CH2,CH2_lo,scale300,"g at 300 K (MLMD / 0 K sticks, in-window)",45,0.82493,0.0064934,0,nan,nan,,,,,,class fit (step b)
+1,all,dA_3.4,d0,km/mol,184,nan,nan,nan,nan,nan,-2.2644,-7.4895,-15.869,,,2750-2990 total; split into P1-P3 by the D1 cation shape phi(T) = 300: 0.580/0.389/0.029; 600: 0.500/0.214/0.282; 900: 0.210/0.231/0.556; 300/600/900 K: -2.264+-5.187/-7.489+-5.190/-15.869+-5.623
+1,all,dA_3.4,d1,km/mol per C,184,nan,nan,nan,nan,nan,0.28566,0.4996,0.94693,,,2750-2990 total; split into P1-P3 by the D1 cation shape phi(T) = 300: 0.580/0.389/0.029; 600: 0.500/0.214/0.282; 900: 0.210/0.231/0.556; 300/600/900 K: 0.286+-0.081/0.500+-0.080/0.947+-0.086
+1,all,dA_P1,d0,km/mol,184,nan,nan,nan,nan,nan,-1.3131,-3.7478,-3.3257,,,"2750-2850 cm-1, flat density; 300/600/900 K: -1.313+-3.008/-3.748+-2.597/-3.326+-1.178"
+1,all,dA_P1,d1,km/mol per C,184,nan,nan,nan,nan,nan,0.16564,0.25,0.19845,,,"2750-2850 cm-1, flat density; 300/600/900 K: 0.166+-0.047/0.250+-0.040/0.198+-0.018"
+1,all,dA_P2,d0,km/mol,184,nan,nan,nan,nan,nan,-0.88164,-1.6046,-3.6653,,,"2850-2940 cm-1, flat density; 300/600/900 K: -0.882+-2.020/-1.605+-1.112/-3.665+-1.299"
+1,all,dA_P2,d1,km/mol per C,184,nan,nan,nan,nan,nan,0.11122,0.10703,0.21871,,,"2850-2940 cm-1, flat density; 300/600/900 K: 0.111+-0.031/0.107+-0.017/0.219+-0.020"
+1,all,dA_P3,d0,km/mol,184,nan,nan,nan,nan,nan,-0.066287,-2.1119,-8.8286,,,"2940-2990 cm-1, flat density; 300/600/900 K: -0.066+-0.152/-2.112+-1.464/-8.829+-3.128"
+1,all,dA_P3,d1,km/mol per C,184,nan,nan,nan,nan,nan,0.0083622,0.14088,0.5268,,,"2940-2990 cm-1, flat density; 300/600/900 K: 0.008+-0.002/0.141+-0.023/0.527+-0.048"

@@ -1,0 +1,157 @@
+rules: neutral 3.3 pos (-9.15, 0.0), strength (-0.0428, -0.0125), CH FWHM (10.57, 5.86); cation pos (-6.8021, 0.0), strength (0.0175, -0.0633), CH FWHM (10.64, 1.22)
+===== neu polar L16
+300 K W (emission.py 3.3 wing) median over the 39 methyl species 4.3 km/mol
+   300 K gap-fill methyl: 3.3_b / I_arom33 1.02; rule-broadened W33 / I_arom33 0.96; (3.4_b + 3.3_b) / (I_aliph + I_arom33) 0.97; aliph above 2990 / I_aliph 0.18; 3.3_b / (I_arom33 + I_aliph above 2990) 0.95
+   300 K 3.4_b    methyl    a0+a1*Iar        coef -9.496+-4.7, 0.02606+-0.0071; s_CH3 0.825+-0.013; rms 9.2, robust sigma 8.0 (n=39)
+   300 K 3.4_b    methyl    a0+a1*NC         coef -6.695+-4.6, 0.2143+-0.069; s_CH3 0.809+-0.013; rms 9.6, robust sigma 6.7 (n=39)
+   300 K 3.4_b    methyl    a0+a1*NC+a2*Iar  coef -10.55+-4.8, -0.3041+-0.26, 0.05763+-0.027; s_CH3 0.846+-0.021; rms 9.0, robust sigma 7.6 (n=39)
+   300 K 3.4_b    methyl    core+a*Iar       coef 0.09999+-0.032; s_CH3 0.863+-0.019; rms 5.5, robust sigma 5.1 (n=39)
+   300 K 3.4_b-W  methyl    a0+a1*Iar        coef -8.773+-4.7, 0.01101+-0.0071; s_CH3 0.827+-0.013; rms 9.2, robust sigma 7.2 (n=39)
+   300 K 3.4_b-W  methyl    a0+a1*NC         coef -7.16+-4.5, 0.08243+-0.067; s_CH3 0.820+-0.013; rms 9.3, robust sigma 6.7 (n=39)
+   300 K 3.4_b-W  methyl    a0+a1*NC+a2*Iar  coef -9.648+-4.8, -0.2521+-0.26, 0.03719+-0.028; s_CH3 0.844+-0.022; rms 9.1, robust sigma 7.8 (n=39)
+   300 K 3.4_b-W  methyl    core+a*Iar       coef 0.07835+-0.032; s_CH3 0.862+-0.019; rms 5.5, robust sigma 5.2 (n=39)
+   300 K CH2     gapfill n=13: s 1.04 [0.94, 1.41]  s_win 1.11  A 3.4  W 7.3  dA -3.3
+   300 K CH2     pahdb   n=27: s 1.12 [0.89, 3.32]  s_win 1.12  A 3.8  W 8.6  dA -3.2
+   300 K CH2+CH  gapfill n=13: s 0.97 [0.75, 1.23]  s_win 0.97  A 3.6  W 7.3  dA -3.3
+   300 K CH3     gapfill n=39: s 0.83 [0.77, 0.90]  s_win 1.01  A 0.0  W 4.3  dA -4.8
+   300 K CH3     pahdb   n= 8: s 0.94 [0.80, 1.01]  s_win 1.16  A 5.3  W 10.6  dA -2.5
+   300 K mixed   pahdb   n= 3: s 1.01 [0.57, 1.63]  s_win 1.40  A 20.2  W 16.9  dA +3.8
+   300 K dA scatter (robust sigma of the 3.4_b-W fit) 7.2 km/mol; of the 3.4_b fit 8.0
+600 K W (emission.py 3.3 wing) median over the 39 methyl species 20.5 km/mol
+   600 K gap-fill methyl: 3.3_b / I_arom33 0.93; rule-broadened W33 / I_arom33 0.75; (3.4_b + 3.3_b) / (I_aliph + I_arom33) 0.96; aliph above 2990 / I_aliph 0.18; 3.3_b / (I_arom33 + I_aliph above 2990) 0.86
+   600 K 3.4_b    methyl    a0+a1*Iar        coef -17.61+-5.1, 0.1481+-0.0076; s_CH3 0.826+-0.014; rms 9.9, robust sigma 10.8 (n=39)
+   600 K 3.4_b    methyl    a0+a1*NC         coef -7.572+-6.3, 1.33+-0.093; s_CH3 0.732+-0.018; rms 13.1, robust sigma 9.0 (n=39)
+   600 K 3.4_b    methyl    a0+a1*NC+a2*Iar  coef -17.74+-5.3, -0.0364+-0.28, 0.1519+-0.03; s_CH3 0.829+-0.024; rms 9.9, robust sigma 10.9 (n=39)
+   600 K 3.4_b    methyl    core+a*Iar       coef 0.09499+-0.047; s_CH3 0.804+-0.029; rms 8.2, robust sigma 7.5 (n=39)
+   600 K 3.4_b-W  methyl    a0+a1*Iar        coef -12.69+-5, 0.07595+-0.0074; s_CH3 0.829+-0.014; rms 9.6, robust sigma 9.2 (n=39)
+   600 K 3.4_b-W  methyl    a0+a1*NC         coef -8.612+-4.7, 0.7022+-0.07; s_CH3 0.781+-0.013; rms 9.8, robust sigma 7.1 (n=39)
+   600 K 3.4_b-W  methyl    a0+a1*NC+a2*Iar  coef -11.69+-5, 0.2884+-0.27, 0.046+-0.029; s_CH3 0.810+-0.023; rms 9.5, robust sigma 8.5 (n=39)
+   600 K 3.4_b-W  methyl    core+a*Iar       coef -0.01202+-0.045; s_CH3 0.789+-0.027; rms 7.7, robust sigma 6.7 (n=39)
+   600 K CH2     gapfill n=13: s 1.16 [1.01, 1.52]  s_win 1.19  A 55.4  W 32.3  dA +24.8
+   600 K CH2     pahdb   n=27: s 1.08 [0.83, 9.03]  s_win 1.08  A 57.7  W 43.6  dA +25.9
+   600 K CH2+CH  gapfill n=13: s 0.87 [0.43, 1.34]  s_win 0.87  A 56.6  W 34.8  dA +25.4
+   600 K CH3     gapfill n=39: s 0.83 [0.75, 0.93]  s_win 1.06  A 36.5  W 20.5  dA +15.0
+   600 K CH3     pahdb   n= 8: s 0.90 [0.82, 1.02]  s_win 1.12  A 66.4  W 58.9  dA +30.4
+   600 K mixed   pahdb   n= 3: s 0.95 [0.72, 1.05]  s_win 0.80  A 151.2  W 78.0  dA +73.9
+   600 K dA scatter (robust sigma of the 3.4_b-W fit) 9.2 km/mol; of the 3.4_b fit 10.8
+900 K W (emission.py 3.3 wing) median over the 39 methyl species 63.1 km/mol
+   900 K gap-fill methyl: 3.3_b / I_arom33 0.75; rule-broadened W33 / I_arom33 0.46; (3.4_b + 3.3_b) / (I_aliph + I_arom33) 0.93; aliph above 2990 / I_aliph 0.18; 3.3_b / (I_arom33 + I_aliph above 2990) 0.65
+   900 K 3.4_b    methyl    a0+a1*Iar        coef -16.27+-5.8, 0.3475+-0.0087; s_CH3 0.721+-0.016; rms 11.3, robust sigma 12.2 (n=39)
+   900 K 3.4_b    methyl    a0+a1*NC         coef 6.326+-10, 3.139+-0.15; s_CH3 0.499+-0.029; rms 21.4, robust sigma 19.4 (n=39)
+   900 K 3.4_b    methyl    a0+a1*NC+a2*Iar  coef -15.61+-6, 0.1911+-0.32, 0.3277+-0.034; s_CH3 0.708+-0.027; rms 11.2, robust sigma 12.0 (n=39)
+   900 K 3.4_b    methyl    core+a*Iar       coef 0.3344+-0.06; s_CH3 0.712+-0.037; rms 10.4, robust sigma 11.9 (n=39)
+   900 K 3.4_b-W  methyl    a0+a1*Iar        coef -6.685+-5.4, 0.1298+-0.0081; s_CH3 0.751+-0.015; rms 10.5, robust sigma 10.6 (n=39)
+   900 K 3.4_b-W  methyl    a0+a1*NC         coef -0.8423+-4.6, 1.222+-0.069; s_CH3 0.667+-0.013; rms 9.6, robust sigma 9.0 (n=39)
+   900 K 3.4_b-W  methyl    a0+a1*NC+a2*Iar  coef -3.838+-4.9, 0.8193+-0.26, 0.04476+-0.028; s_CH3 0.695+-0.022; rms 9.3, robust sigma 10.0 (n=39)
+   900 K 3.4_b-W  methyl    core+a*Iar       coef 0.0153+-0.046; s_CH3 0.694+-0.028; rms 7.9, robust sigma 8.0 (n=39)
+   900 K CH2     gapfill n=13: s 1.12 [0.98, 1.44]  s_win 1.21  A 155.1  W 114.1  dA +57.3
+   900 K CH2     pahdb   n=27: s 0.95 [0.66, 12.58]  s_win 0.95  A 160.5  W 116.7  dA +59.4
+   900 K CH2+CH  gapfill n=13: s 0.62 [0.02, 1.11]  s_win 0.62  A 157.9  W 109.7  dA +58.4
+   900 K CH3     gapfill n=39: s 0.72 [0.59, 0.83]  s_win 0.91  A 110.6  W 63.1  dA +40.7
+   900 K CH3     pahdb   n= 8: s 0.78 [0.62, 1.00]  s_win 0.97  A 180.9  W 144.8  dA +67.0
+   900 K mixed   pahdb   n= 3: s 0.60 [-0.24, 1.44]  s_win 0.07  A 379.8  W 233.4  dA +141.3
+   900 K dA scatter (robust sigma of the 3.4_b-W fit) 10.6 km/mol; of the 3.4_b fit 12.2
+===== cat hyb L16
+300 K D1 aromatic cations (n=100): 3.4_b median 24.6, W (emission.py 3.3 wing) median 1.7, W/3.4_b median 0.09; 3.4_b - W median +22.1, robust sigma 16.9
+   300 K D1 aromatic: 3.3_b / I_arom33 1.07; rule-broadened W33 / I_arom33 0.96; (3.4_b + 3.3_b) / (I_aliph + I_arom33) 1.15; aliph above 2990 / I_aliph 0.00; 3.3_b / (I_arom33 + I_aliph above 2990) 1.07
+   300 K gap-fill methyl: 3.3_b / I_arom33 1.20; rule-broadened W33 / I_arom33 0.96; (3.4_b + 3.3_b) / (I_aliph + I_arom33) 1.01; aliph above 2990 / I_aliph 0.52; 3.3_b / (I_arom33 + I_aliph above 2990) 0.95
+   300 K 3.4_b    D1+methyl a0+a1*NC+a2*Iar  coef -5.477+-4, 0.3916+-0.079, 0.01027+-0.0069; s_CH3 0.493+-0.026; rms 16.7, robust sigma 8.9 (n=139)
+   300 K 3.4_b    D1+methyl a0+a1*NC         coef -7.129+-3.8, 0.4734+-0.057; s_CH3 0.486+-0.026; rms 16.8, robust sigma 9.5 (n=139)
+   300 K 3.4_b    methyl    a0+a1*NC+a2*Iar  coef 37.82+-12, -1.886+-0.64, 0.3369+-0.098; s_CH3 0.636+-0.036; rms 7.1, robust sigma 6.7 (n=39)
+   300 K 3.4_b    methyl    core+a*Iar       coef 0.7546+-0.14; s_CH3 0.659+-0.029; rms 4.8, robust sigma 3.6 (n=39)
+   300 K 3.4_b-W  D1+methyl a0+a1*NC+a2*Iar  coef -5.656+-4, 0.415+-0.08, -0.001624+-0.007; s_CH3 0.491+-0.026; rms 16.9, robust sigma 9.0 (n=139)
+   300 K 3.4_b-W  D1+methyl a0+a1*NC         coef -5.341+-3.9, 0.4016+-0.058; s_CH3 0.492+-0.026; rms 16.9, robust sigma 9.0 (n=139)
+   300 K 3.4_b-W  methyl    a0+a1*NC+a2*Iar  coef 37.07+-12, -1.833+-0.64, 0.3182+-0.098; s_CH3 0.637+-0.036; rms 7.1, robust sigma 7.4 (n=39)
+   300 K 3.4_b-W  methyl    core+a*Iar       coef 0.726+-0.14; s_CH3 0.660+-0.029; rms 4.8, robust sigma 3.6 (n=39)
+   300 K CH2     gapfill n=13: s 0.96 [0.67, 1.02]  s_win 0.97  A 15.9  W 1.7  dA +14.8
+   300 K CH2+CH  gapfill n=13: s 0.69 [0.45, 1.16]  s_win 0.69  A 16.2  W 2.0  dA +14.8
+   300 K CH3     gapfill n=39: s 0.47 [0.31, 0.63]  s_win 0.98  A 16.8  W 1.2  dA +15.6
+   300 K cat_CH  pahdb   n= 3: s -2.02 [-2.91, -0.82]  s_win -1.27  A 37.3  W 6.1  dA +33.4
+   300 K cat_CH2 pahdb   n=17: s 4.73 [-0.32, 72.01]  s_win 4.73  A 14.8  W 1.9  dA +13.6
+   300 K dA scatter (robust sigma of the 3.4_b-W fit) 9.0 km/mol; of the 3.4_b fit 8.9
+600 K D1 aromatic cations (n=100): 3.4_b median 44.3, W (emission.py 3.3 wing) median 4.4, W/3.4_b median 0.12; 3.4_b - W median +37.4, robust sigma 28.9
+   600 K D1 aromatic: 3.3_b / I_arom33 0.95; rule-broadened W33 / I_arom33 0.97; (3.4_b + 3.3_b) / (I_aliph + I_arom33) 1.10; aliph above 2990 / I_aliph 0.00; 3.3_b / (I_arom33 + I_aliph above 2990) 0.95
+   600 K gap-fill methyl: 3.3_b / I_arom33 1.13; rule-broadened W33 / I_arom33 0.99; (3.4_b + 3.3_b) / (I_aliph + I_arom33) 1.00; aliph above 2990 / I_aliph 0.52; 3.3_b / (I_arom33 + I_aliph above 2990) 0.87
+   600 K 3.4_b    D1+methyl a0+a1*NC+a2*Iar  coef -16.27+-5.2, 0.8936+-0.1, 0.01326+-0.0091; s_CH3 0.472+-0.034; rms 22.1, robust sigma 12.7 (n=139)
+   600 K 3.4_b    D1+methyl a0+a1*NC         coef -18.18+-5.1, 0.9926+-0.076; s_CH3 0.464+-0.034; rms 22.2, robust sigma 12.6 (n=139)
+   600 K 3.4_b    methyl    a0+a1*NC+a2*Iar  coef 57.91+-16, -2.739+-0.83, 0.5199+-0.13; s_CH3 0.697+-0.046; rms 9.1, robust sigma 6.0 (n=39)
+   600 K 3.4_b    methyl    core+a*Iar       coef 1.097+-0.16; s_CH3 0.739+-0.033; rms 5.6, robust sigma 4.5 (n=39)
+   600 K 3.4_b-W  D1+methyl a0+a1*NC+a2*Iar  coef -16.49+-5.2, 0.9394+-0.1, -0.01328+-0.0091; s_CH3 0.467+-0.034; rms 22.1, robust sigma 12.4 (n=139)
+   600 K 3.4_b-W  D1+methyl a0+a1*NC         coef -14.41+-5.1, 0.8368+-0.076; s_CH3 0.475+-0.034; rms 22.3, robust sigma 12.5 (n=139)
+   600 K 3.4_b-W  methyl    a0+a1*NC+a2*Iar  coef 56.7+-16, -2.673+-0.83, 0.4858+-0.13; s_CH3 0.704+-0.046; rms 9.2, robust sigma 5.7 (n=39)
+   600 K 3.4_b-W  methyl    core+a*Iar       coef 1.047+-0.16; s_CH3 0.744+-0.033; rms 5.5, robust sigma 4.4 (n=39)
+   600 K CH2     gapfill n=13: s 0.81 [0.67, 1.00]  s_win 0.83  A 30.7  W 4.0  dA +28.2
+   600 K CH2+CH  gapfill n=13: s 0.73 [0.31, 1.12]  s_win 0.73  A 31.1  W 4.8  dA +27.8
+   600 K CH3     gapfill n=39: s 0.46 [0.24, 0.71]  s_win 1.00  A 32.7  W 3.0  dA +29.9
+   600 K cat_CH  pahdb   n= 3: s -0.32 [-4.47, 2.10]  s_win -2.92  A 76.2  W 13.9  dA +67.0
+   600 K cat_CH2 pahdb   n=17: s 3.47 [-0.07, 57.46]  s_win 3.47  A 28.2  W 4.5  dA +25.6
+   600 K dA scatter (robust sigma of the 3.4_b-W fit) 12.4 km/mol; of the 3.4_b fit 12.7
+900 K D1 aromatic cations (n=100): 3.4_b median 76.5, W (emission.py 3.3 wing) median 10.3, W/3.4_b median 0.14; 3.4_b - W median +60.5, robust sigma 52.9
+   900 K D1 aromatic: 3.3_b / I_arom33 0.78; rule-broadened W33 / I_arom33 0.97; (3.4_b + 3.3_b) / (I_aliph + I_arom33) 1.05; aliph above 2990 / I_aliph 0.00; 3.3_b / (I_arom33 + I_aliph above 2990) 0.78
+   900 K gap-fill methyl: 3.3_b / I_arom33 1.00; rule-broadened W33 / I_arom33 1.00; (3.4_b + 3.3_b) / (I_aliph + I_arom33) 0.98; aliph above 2990 / I_aliph 0.52; 3.3_b / (I_arom33 + I_aliph above 2990) 0.76
+   900 K 3.4_b    D1+methyl a0+a1*NC+a2*Iar  coef -34.99+-7.2, 1.794+-0.14, 0.01284+-0.012; s_CH3 0.367+-0.047; rms 30.3, robust sigma 20.0 (n=139)
+   900 K 3.4_b    D1+methyl a0+a1*NC         coef -36.88+-6.9, 1.89+-0.1; s_CH3 0.360+-0.046; rms 30.3, robust sigma 19.4 (n=139)
+   900 K 3.4_b    methyl    a0+a1*NC+a2*Iar  coef 83.99+-20, -3.847+-1, 0.8076+-0.16; s_CH3 0.677+-0.057; rms 11.3, robust sigma 7.5 (n=39)
+   900 K 3.4_b    methyl    core+a*Iar       coef 1.525+-0.21; s_CH3 0.709+-0.044; rms 7.5, robust sigma 4.6 (n=39)
+   900 K 3.4_b-W  D1+methyl a0+a1*NC+a2*Iar  coef -36.42+-6.9, 1.922+-0.14, -0.04904+-0.012; s_CH3 0.352+-0.045; rms 29.0, robust sigma 17.6 (n=139)
+   900 K 3.4_b-W  D1+methyl a0+a1*NC         coef -29.25+-7, 1.559+-0.11; s_CH3 0.380+-0.047; rms 30.9, robust sigma 18.4 (n=139)
+   900 K 3.4_b-W  methyl    a0+a1*NC+a2*Iar  coef 80.39+-20, -3.661+-1, 0.7245+-0.16; s_CH3 0.693+-0.057; rms 11.3, robust sigma 6.5 (n=39)
+   900 K 3.4_b-W  methyl    core+a*Iar       coef 1.422+-0.21; s_CH3 0.718+-0.043; rms 7.3, robust sigma 4.9 (n=39)
+   900 K CH2     gapfill n=13: s 0.81 [0.65, 1.15]  s_win 0.86  A 56.9  W 9.2  dA +51.2
+   900 K CH2+CH  gapfill n=13: s 0.68 [0.14, 1.29]  s_win 0.68  A 57.4  W 11.2  dA +49.6
+   900 K CH3     gapfill n=39: s 0.37 [0.18, 0.74]  s_win 0.77  A 60.7  W 7.4  dA +54.4
+   900 K cat_CH  pahdb   n= 3: s 0.99 [-1.25, 6.77]  s_win -0.41  A 143.7  W 32.8  dA +123.3
+   900 K cat_CH2 pahdb   n=17: s 4.99 [-0.51, 39.05]  s_win 4.99  A 51.7  W 10.9  dA +46.2
+   900 K dA scatter (robust sigma of the 3.4_b-W fit) 17.6 km/mol; of the 3.4_b fit 20.0
+===== cat polar L16
+300 K D1 aromatic cations (n=100): 3.4_b median 24.6, W (emission.py 3.3 wing) median 1.7, W/3.4_b median 0.09; 3.4_b - W median +22.1, robust sigma 16.9
+   300 K D1 aromatic: 3.3_b / I_arom33 1.07; rule-broadened W33 / I_arom33 0.96; (3.4_b + 3.3_b) / (I_aliph + I_arom33) 1.15; aliph above 2990 / I_aliph 0.00; 3.3_b / (I_arom33 + I_aliph above 2990) 1.07
+   300 K gap-fill methyl: 3.3_b / I_arom33 1.07; rule-broadened W33 / I_arom33 0.96; (3.4_b + 3.3_b) / (I_aliph + I_arom33) 0.97; aliph above 2990 / I_aliph 0.39; 3.3_b / (I_arom33 + I_aliph above 2990) 0.94
+   300 K 3.4_b    D1+methyl a0+a1*NC+a2*Iar  coef -4.996+-3.9, 0.3994+-0.08, 0.008865+-0.0068; s_CH3 0.453+-0.020; rms 16.6, robust sigma 9.8 (n=139)
+   300 K 3.4_b    D1+methyl a0+a1*NC         coef -6.549+-3.8, 0.4743+-0.057; s_CH3 0.447+-0.020; rms 16.7, robust sigma 10.4 (n=139)
+   300 K 3.4_b    methyl    a0+a1*NC+a2*Iar  coef -5.343+-6.7, 0.4959+-0.26, -0.02316+-0.029; s_CH3 0.467+-0.025; rms 8.1, robust sigma 8.2 (n=39)
+   300 K 3.4_b    methyl    core+a*Iar       coef 0.1729+-0.047; s_CH3 0.593+-0.030; rms 4.7, robust sigma 4.1 (n=39)
+   300 K 3.4_b-W  D1+methyl a0+a1*NC+a2*Iar  coef -5.453+-4, 0.4282+-0.081, -0.003022+-0.0069; s_CH3 0.451+-0.021; rms 16.8, robust sigma 10.2 (n=139)
+   300 K 3.4_b-W  D1+methyl a0+a1*NC         coef -4.847+-3.8, 0.4002+-0.058; s_CH3 0.454+-0.020; rms 16.9, robust sigma 9.8 (n=139)
+   300 K 3.4_b-W  methyl    a0+a1*NC+a2*Iar  coef -5.75+-6.8, 0.5199+-0.27, -0.03574+-0.029; s_CH3 0.466+-0.025; rms 8.2, robust sigma 8.2 (n=39)
+   300 K 3.4_b-W  methyl    core+a*Iar       coef 0.166+-0.047; s_CH3 0.596+-0.030; rms 4.7, robust sigma 4.0 (n=39)
+   300 K CH2     gapfill n=13: s 0.75 [0.56, 1.01]  s_win 0.83  A 16.7  W 2.0  dA +15.4
+   300 K CH2+CH  gapfill n=13: s 0.57 [0.41, 0.85]  s_win 0.62  A 17.2  W 3.6  dA +15.2
+   300 K CH3     gapfill n=39: s 0.44 [0.21, 0.67]  s_win 0.64  A 17.6  W 1.4  dA +16.1
+   300 K cat_CH  pahdb   n= 3: s 0.03 [-0.14, 0.19]  s_win 0.23  A 40.1  W 9.1  dA +33.2
+   300 K cat_CH2 pahdb   n=17: s 0.80 [0.41, 1.79]  s_win 0.80  A 16.2  W 2.8  dA +14.0
+   300 K dA scatter (robust sigma of the 3.4_b-W fit) 10.2 km/mol; of the 3.4_b fit 9.8
+600 K D1 aromatic cations (n=100): 3.4_b median 44.3, W (emission.py 3.3 wing) median 4.4, W/3.4_b median 0.12; 3.4_b - W median +37.4, robust sigma 28.9
+   600 K D1 aromatic: 3.3_b / I_arom33 0.95; rule-broadened W33 / I_arom33 0.97; (3.4_b + 3.3_b) / (I_aliph + I_arom33) 1.10; aliph above 2990 / I_aliph 0.00; 3.3_b / (I_arom33 + I_aliph above 2990) 0.95
+   600 K gap-fill methyl: 3.3_b / I_arom33 1.00; rule-broadened W33 / I_arom33 0.98; (3.4_b + 3.3_b) / (I_aliph + I_arom33) 0.94; aliph above 2990 / I_aliph 0.39; 3.3_b / (I_arom33 + I_aliph above 2990) 0.85
+   600 K 3.4_b    D1+methyl a0+a1*NC+a2*Iar  coef -16.39+-5.1, 0.9151+-0.1, 0.01158+-0.0089; s_CH3 0.380+-0.027; rms 21.7, robust sigma 12.6 (n=139)
+   600 K 3.4_b    D1+methyl a0+a1*NC         coef -18.1+-4.9, 1.002+-0.075; s_CH3 0.375+-0.026; rms 21.7, robust sigma 12.4 (n=139)
+   600 K 3.4_b    methyl    a0+a1*NC+a2*Iar  coef -2.408+-7.6, 0.5911+-0.3, 0.01947+-0.032; s_CH3 0.411+-0.028; rms 9.1, robust sigma 8.7 (n=39)
+   600 K 3.4_b    methyl    core+a*Iar       coef 0.2093+-0.061; s_CH3 0.547+-0.039; rms 6.1, robust sigma 5.1 (n=39)
+   600 K 3.4_b-W  D1+methyl a0+a1*NC+a2*Iar  coef -16.9+-5.1, 0.9641+-0.1, -0.01488+-0.0088; s_CH3 0.375+-0.026; rms 21.6, robust sigma 12.4 (n=139)
+   600 K 3.4_b-W  D1+methyl a0+a1*NC         coef -14.34+-5, 0.8439+-0.076; s_CH3 0.383+-0.026; rms 21.9, robust sigma 12.2 (n=139)
+   600 K 3.4_b-W  methyl    a0+a1*NC+a2*Iar  coef -3.301+-7.6, 0.6372+-0.3, -0.007881+-0.033; s_CH3 0.410+-0.029; rms 9.2, robust sigma 9.8 (n=39)
+   600 K 3.4_b-W  methyl    core+a*Iar       coef 0.1871+-0.061; s_CH3 0.549+-0.039; rms 6.1, robust sigma 5.3 (n=39)
+   600 K CH2     gapfill n=13: s 0.73 [0.45, 1.26]  s_win 0.90  A 31.7  W 4.6  dA +28.3
+   600 K CH2+CH  gapfill n=13: s 0.39 [0.16, 0.78]  s_win 0.39  A 32.3  W 8.6  dA +27.5
+   600 K CH3     gapfill n=39: s 0.39 [0.15, 0.75]  s_win 0.59  A 33.8  W 3.3  dA +29.9
+   600 K cat_CH  pahdb   n= 3: s -0.04 [-0.18, 0.09]  s_win 0.12  A 80.3  W 20.0  dA +63.6
+   600 K cat_CH2 pahdb   n=17: s 0.66 [-0.03, 1.45]  s_win 0.66  A 29.7  W 6.4  dA +25.1
+   600 K dA scatter (robust sigma of the 3.4_b-W fit) 12.4 km/mol; of the 3.4_b fit 12.6
+900 K D1 aromatic cations (n=100): 3.4_b median 76.5, W (emission.py 3.3 wing) median 10.3, W/3.4_b median 0.14; 3.4_b - W median +60.5, robust sigma 52.9
+   900 K D1 aromatic: 3.3_b / I_arom33 0.78; rule-broadened W33 / I_arom33 0.97; (3.4_b + 3.3_b) / (I_aliph + I_arom33) 1.05; aliph above 2990 / I_aliph 0.00; 3.3_b / (I_arom33 + I_aliph above 2990) 0.78
+   900 K gap-fill methyl: 3.3_b / I_arom33 0.87; rule-broadened W33 / I_arom33 0.99; (3.4_b + 3.3_b) / (I_aliph + I_arom33) 0.90; aliph above 2990 / I_aliph 0.39; 3.3_b / (I_arom33 + I_aliph above 2990) 0.69
+   900 K 3.4_b    D1+methyl a0+a1*NC+a2*Iar  coef -37.11+-7, 1.853+-0.14, 0.01238+-0.012; s_CH3 0.257+-0.036; rms 29.7, robust sigma 20.2 (n=139)
+   900 K 3.4_b    D1+methyl a0+a1*NC         coef -39.04+-6.7, 1.949+-0.1; s_CH3 0.251+-0.036; rms 29.7, robust sigma 19.6 (n=139)
+   900 K 3.4_b    methyl    a0+a1*NC+a2*Iar  coef -2.529+-9.9, 0.7412+-0.39, 0.1287+-0.042; s_CH3 0.305+-0.037; rms 11.9, robust sigma 9.2 (n=39)
+   900 K 3.4_b    methyl    core+a*Iar       coef 0.3103+-0.089; s_CH3 0.441+-0.057; rms 8.8, robust sigma 4.8 (n=39)
+   900 K 3.4_b-W  D1+methyl a0+a1*NC+a2*Iar  coef -39.05+-6.7, 1.989+-0.14, -0.04962+-0.012; s_CH3 0.245+-0.035; rms 28.2, robust sigma 17.1 (n=139)
+   900 K 3.4_b-W  D1+methyl a0+a1*NC         coef -31.1+-6.9, 1.608+-0.1; s_CH3 0.265+-0.037; rms 30.3, robust sigma 17.8 (n=139)
+   900 K 3.4_b-W  methyl    a0+a1*NC+a2*Iar  coef -1.857+-9.9, 0.7461+-0.39, 0.07576+-0.043; s_CH3 0.311+-0.037; rms 12.0, robust sigma 10.2 (n=39)
+   900 K 3.4_b-W  methyl    core+a*Iar       coef 0.2715+-0.09; s_CH3 0.455+-0.058; rms 8.9, robust sigma 5.3 (n=39)
+   900 K CH2     gapfill n=13: s 0.93 [0.68, 1.81]  s_win 1.43  A 58.0  W 10.5  dA +50.5
+   900 K CH2+CH  gapfill n=13: s 0.31 [0.01, 1.17]  s_win 0.31  A 58.7  W 20.7  dA +47.7
+   900 K CH3     gapfill n=39: s 0.33 [0.16, 1.03]  s_win 0.49  A 62.0  W 8.7  dA +53.2
+   900 K cat_CH  pahdb   n= 3: s 0.38 [0.17, 0.58]  s_win 0.63  A 150.2  W 49.3  dA +111.7
+   900 K cat_CH2 pahdb   n=17: s 0.58 [-0.06, 1.45]  s_win 0.58  A 53.3  W 15.5  dA +43.4
+   900 K dA scatter (robust sigma of the 3.4_b-W fit) 17.1 km/mol; of the 3.4_b fit 20.2

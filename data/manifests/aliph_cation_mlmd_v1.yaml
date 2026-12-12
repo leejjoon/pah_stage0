@@ -1,0 +1,47 @@
+# Data manifest (CLAUDE.md, "Closing out a compute campaign and archiving")
+dataset: aliph_cation_mlmd_v1
+description: >
+  SPHEREx Stage 1 Phase 1 86 gap-fill cations: MACE v8 q1 forces; hyb dipole (polar_v7 + (APT_DFT - APT_polar).u, aliph_cation_apt_v1) and polar_v7 dipole; 86 Gate-S0 gap-fill cations, 300/600/900 K x 8 replicas, 2 ps NVT + 64 ps NVE; cation_mlmd_v2 = 27 chiral cations rerun with the mirror-aware correction. Archive split of coordinator 2026-12-12 item 4: a compact spectra package
+  (spectra, 2 fs dipoles, minima/refs, band integrals; mirrored to z2mini) and per-T trajectory packages (frames every 10 fs,
+  gh200 store only).
+code: d0c7fb5 + working tree of 2026-12-12 on feat-spherex-aliph (d1/aliph_mlmd_pack.{py,sh}; commit pending)
+produced: 2026-12-07..2026-12-10 on gh200 (d1/cation_hyb_mlmd.sh, d1/apt_hyb_post.py)
+left_out: cation_mlmd_v2/raw/*.npz (2 fs raw runs of the 27-cation rerun, 35 GB, kept on gh200 NVMe by user decision 2026-12-10; their 10 fs hyb copies are in the traj packages)
+record: reports/spherex_s1_phase1/README.md (sections 1, 6, 10); d1/tdep_rules_aliph_v1.md; shared-notes branch note feat-spherex-aliph
+packages:
+  - file: aliph_cation_mlmd_spectra_v1-2026-12-12.tgz
+    sha256: ccb537b44cf3c0e41789d00069d30013310784e0f9eaf0b0714653f792841e36
+    size: 2014579606   # 2.01 GB
+    files: 2414 + SHA256SUMS (aliph_cation_mlmd_spectra_v1/SHA256SUMS inside; README.txt describes the layout)
+    content: "86 gap-fill cations: spectra package"
+    locations:
+      - gh200:~/projects/pah-data/aliph_cation_mlmd_spectra_v1-2026-12-12.tgz   # store copy 2026-12-12: sidecar + SHA256SUMS, sha256 -c OK, chmod 400
+      - gh200:/var/tmp/jjlee-pah/spherex_s1/pack/aliph_cation_mlmd_spectra_v1-2026-12-12.tgz   # working copy (NVMe, no backup)
+      - z2mini:~/projects/pah-data-mirror/   # pending: z2mini mirror.sh pulls (z2mini not reachable from gh200)
+  - file: aliph_cation_mlmd_traj_T300_v1-2026-12-12.tgz
+    sha256: e67ff9d1b94c77c15cb86ffbd0e7e03e6776f6f6992e0b3340b61a1fad34b5a8
+    size: 10759465553   # 10.76 GB
+    files: 905 + SHA256SUMS (aliph_cation_mlmd_traj_T300_v1/SHA256SUMS inside; README.txt describes the layout)
+    content: "86 gap-fill cations: trajectories at 300 K, frames every 10 fs"
+    locations:
+      - gh200:~/projects/pah-data/aliph_cation_mlmd_traj_T300_v1-2026-12-12.tgz   # store copy 2026-12-12: sidecar + SHA256SUMS, sha256 -c OK, chmod 400
+      - gh200:/var/tmp/jjlee-pah/spherex_s1/pack/aliph_cation_mlmd_traj_T300_v1-2026-12-12.tgz   # working copy (NVMe, no backup)
+      - gh200 store only (trajectory package; z2mini mirror.sh should exclude '*_mlmd_traj_*', coordinator 2026-12-12 item 4; not changed from gh200)
+  - file: aliph_cation_mlmd_traj_T600_v1-2026-12-12.tgz
+    sha256: a4214516ea3c834357328fe1714fbefd3cdf1dae9ed6bf8c3ae7973c9cddce5e
+    size: 10755510549   # 10.76 GB
+    files: 905 + SHA256SUMS (aliph_cation_mlmd_traj_T600_v1/SHA256SUMS inside; README.txt describes the layout)
+    content: "86 gap-fill cations: trajectories at 600 K, frames every 10 fs"
+    locations:
+      - gh200:~/projects/pah-data/aliph_cation_mlmd_traj_T600_v1-2026-12-12.tgz   # store copy 2026-12-12: sidecar + SHA256SUMS, sha256 -c OK, chmod 400
+      - gh200:/var/tmp/jjlee-pah/spherex_s1/pack/aliph_cation_mlmd_traj_T600_v1-2026-12-12.tgz   # working copy (NVMe, no backup)
+      - gh200 store only (trajectory package; z2mini mirror.sh should exclude '*_mlmd_traj_*', coordinator 2026-12-12 item 4; not changed from gh200)
+  - file: aliph_cation_mlmd_traj_T900_v1-2026-12-12.tgz
+    sha256: 07d5fd7259f3f36f3f9804c054bdc8cf1c559bdafb6735b99e31fd3667a8a2db
+    size: 10761137412   # 10.76 GB
+    files: 905 + SHA256SUMS (aliph_cation_mlmd_traj_T900_v1/SHA256SUMS inside; README.txt describes the layout)
+    content: "86 gap-fill cations: trajectories at 900 K, frames every 10 fs"
+    locations:
+      - gh200:~/projects/pah-data/aliph_cation_mlmd_traj_T900_v1-2026-12-12.tgz   # store copy 2026-12-12: sidecar + SHA256SUMS, sha256 -c OK, chmod 400
+      - gh200:/var/tmp/jjlee-pah/spherex_s1/pack/aliph_cation_mlmd_traj_T900_v1-2026-12-12.tgz   # working copy (NVMe, no backup)
+      - gh200 store only (trajectory package; z2mini mirror.sh should exclude '*_mlmd_traj_*', coordinator 2026-12-12 item 4; not changed from gh200)
