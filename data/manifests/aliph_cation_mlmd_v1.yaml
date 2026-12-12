@@ -4,7 +4,7 @@ description: >
   SPHEREx Stage 1 Phase 1 86 gap-fill cations: MACE v8 q1 forces; hyb dipole (polar_v7 + (APT_DFT - APT_polar).u, aliph_cation_apt_v1) and polar_v7 dipole; 86 Gate-S0 gap-fill cations, 300/600/900 K x 8 replicas, 2 ps NVT + 64 ps NVE; cation_mlmd_v2 = 27 chiral cations rerun with the mirror-aware correction. Archive split of coordinator 2026-12-12 item 4: a compact spectra package
   (spectra, 2 fs dipoles, minima/refs, band integrals; mirrored to z2mini) and per-T trajectory packages (frames every 10 fs,
   gh200 store only).
-code: d0c7fb5 + working tree of 2026-12-12 on feat-spherex-aliph (d1/aliph_mlmd_pack.{py,sh}; commit pending)
+code: 0c58d5f on feat-spherex-aliph (d1/aliph_mlmd_pack.{py,sh}; the run drivers in d0c7fb5 and earlier)
 produced: 2026-12-07..2026-12-10 on gh200 (d1/cation_hyb_mlmd.sh, d1/apt_hyb_post.py)
 left_out: cation_mlmd_v2/raw/*.npz (2 fs raw runs of the 27-cation rerun, 35 GB, kept on gh200 NVMe by user decision 2026-12-10; their 10 fs hyb copies are in the traj packages)
 record: reports/spherex_s1_phase1/README.md (sections 1, 6, 10); d1/tdep_rules_aliph_v1.md; shared-notes branch note feat-spherex-aliph

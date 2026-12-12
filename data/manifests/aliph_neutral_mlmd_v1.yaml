@@ -4,7 +4,7 @@ description: >
   SPHEREx Stage 1 Phase 1 104 aliphatic neutrals: MACE v8 q0 forces + polar_v7 dipoles; 104 spin-ok methyl / CH2 / CH2+CH neutrals (SPHEREx Stage 1 Phase 1), 300/600/900 K x 8 replicas, 2 ps BAOAB NVT + 64 ps NVE, 0.5 fs step, dipole every 2 fs; 2,493/2,496 replicas intact. Archive split of coordinator 2026-12-12 item 4: a compact spectra package
   (spectra, 2 fs dipoles, minima/refs, band integrals; mirrored to z2mini) and per-T trajectory packages (frames every 10 fs,
   gh200 store only).
-code: d0c7fb5 + working tree of 2026-12-12 on feat-spherex-aliph (d1/aliph_mlmd_pack.{py,sh}; commit pending)
+code: 0c58d5f on feat-spherex-aliph (d1/aliph_mlmd_pack.{py,sh}; the run drivers in d0c7fb5 and earlier)
 produced: 2026-12-10..2026-12-11 on gh200 (GPU 0/1, d1/neutral_aliph_mlmd.sh + d1/neutral_aliph_worker.sh) and RunPod (d1/runpod/; account shared, pods deleted); spectra, bands 2026-12-11..12 on gh200
 left_out: neutral_mlmd_v1/run (2 fs frames, 135 GB; 10 fs-thinned copies in the traj packages; to be deleted only after tdep_rules_aliph_v1 is accepted and with the user's go-ahead), neutral_mlmd_v1/quarantine_ecc_p4 (1.4 GB, outputs of the RunPod pod with GPU ECC errors, rerun elsewhere), queue files
 record: reports/spherex_s1_phase1/README.md (sections 1, 6, 10); d1/tdep_rules_aliph_v1.md; shared-notes branch note feat-spherex-aliph
