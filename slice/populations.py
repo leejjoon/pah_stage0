@@ -41,6 +41,23 @@
 #   neutrals (label own_frac_neutral); the population's own_frac is (1 - f) times that and falls with f by
 #   construction. Further labels: logNc_q0 and logNc_q1 (mean log10 Nc of each charge state). One more variant is
 #   written, harmq: the cations take their harmonic spectra and the neutrals keep tdep.
+# --design v5_ch2_ch3 (SPHEREx Stage 1 Phase 2, SPHEREX_STAGE1_PLAN.md): v3 plus two axes, the aliphatic H fraction
+#   f_aliph = sum w nH_aliph / sum w nH (number weights w, the plan's N_H,sp3 / N_H) in --faliph (0-0.35 by default) and
+#   the superhydrogenation share eta_CH2 = sum w (nH_CH2 + nH_tert) / sum w nH_aliph in 0-1 (species table
+#   slice/species_aliph_v1.csv: carrier arom, CH3 or CH2; CH3 carriers have eta 0, CH2 carriers 1). The v3 weights
+#   (edge targets, N and own fractions) are built on the aromatic species only. Then, per charge state, in every
+#   0.1 dex size bin that holds aliphatic species, a share a of the bin's aromatic number weight is handed to its
+#   aliphatic species (CH2 carriers a fraction e of it, CH3 carriers 1 - e; a bin with one carrier only gives that
+#   carrier all of it), so the size distribution is that of v3. Inside a (bin, carrier) cell the species take
+#   Dirichlet(1) shares x the log-normal density x exp(t_k f_aliph_mol), and (a, e, t_CH3, t_CH2) are solved by
+#   least squares for the two targets, with a small penalty on the tilts t (used only when a alone cannot reach the
+#   target). Both charge states get the same targets, so the mixture meets them. Where the pool cannot (no aliphatic
+#   species above 100 C, few large superH neutrals), the realised values miss: labels f_aliph and eta_CH2 are the
+#   realised ones, *_target the draws, and the printout gives the misses. --n-ctrl populations (300) are pure-aromatic
+#   controls (f_aliph = 0; their other axes are the hypercube's). Extra labels: f_aliph_abs (absorption-weighted,
+#   w Nc), aliph_num_frac (number fraction of aliphatic molecules), eta_CH2 per charge state.
+#   --s3-grid f1,f2,... (Gate S3): --s3-n populations per f_aliph cell instead of the f_aliph axis, the first third with
+#   eta 0, the second eta 1, the last eta uniform; labels cell and eta_set. --n must be cells x --s3-n.
 # --fixed: comma-separated logNc0 centres (as Nc) and one photon energy, e.g. "40,60,90@6": populations on a regular
 #   grid of f (0, 0.1, ..., 1) at fixed size distributions, v1 weights with equal shares (the analytic-endpoint
 #   control, plan 5.9 control 2; endpoint.py).
@@ -73,6 +90,55 @@ def size_bins(lg, is_ch, step=0.05, nmin=8):
     return np.array(edges)
 
 
+def mix_aliph(ws, pl, sq, sal, sbin, scar, sfm, snH, snHal, slg, rng, nb):
+    """v5_ch2_ch3: hand shares of the aromatic number weight of each size bin to the aliphatic structures (see the
+    header). ws: structure weights (aromatic set by v3, each charge state summing to 1). Returns the new ws and labels."""
+    from scipy.optimize import least_squares
+    F, H = pl["fal"], pl["eta"]; ws = ws.copy(); lab = {}; neff = []
+    draw = rng.exponential(size=sal.size); dens = np.exp(-0.5 * ((slg - pl["mu"]) / SIG) ** 2)
+    for c in (0, 1):
+        ar = (~sal) & (sq == c); al = sal & (sq == c)
+        if not ar.any():
+            continue
+        mb = np.bincount(sbin[ar], ws[ar], nb)                                       # aromatic number mass per bin
+        Har = np.bincount(sbin[ar], ws[ar] * snH[ar], nb) / np.where(mb > 0, mb, 1)
+        idx = np.where(al)[0]; cell = sbin[idx] * 2 + scar[idx]
+        has = np.zeros((nb, 2), bool); has[sbin[idx], scar[idx]] = True; has &= (mb > 0)[:, None]
+
+        def shares(t):
+            u = draw[idx] * dens[idx] * np.exp(np.where(scar[idx] == 1, t[1], t[0]) * sfm[idx])
+            Z = np.bincount(cell, u, nb * 2); return u / np.where(Z[cell] > 0, Z[cell], 1)
+
+        def stats(x):
+            a_, e_, t3, t2 = x; sh = shares((t3, t2))
+            A = np.bincount(cell, sh * snHal[idx], nb * 2).reshape(nb, 2); Hh = np.bincount(cell, sh * snH[idx], nb * 2).reshape(nb, 2)
+            any_ = has.any(1); ab = np.where(any_, a_, 0.0)
+            eb = np.where(has[:, 0] & has[:, 1], e_, np.where(has[:, 1], 1.0, 0.0))
+            num = mb * ab * ((1 - eb) * A[:, 0] + eb * A[:, 1]); den = mb * ((1 - ab) * Har + ab * ((1 - eb) * Hh[:, 0] + eb * Hh[:, 1]))
+            f = num.sum() / den.sum(); et = (mb * ab * eb * A[:, 1]).sum() / max(num.sum(), 1e-12)
+            return f, et, ab, eb, sh
+        if F <= 0 or not len(idx):
+            x = np.array([0.0, H, 0.0, 0.0])
+        else:
+            res = lambda x: [stats(x)[0] - F, stats(x)[1] - H, 0.002 * x[2], 0.002 * x[3]]
+            best = None
+            for x0 in ([min(F / 0.25, 1.0), H, 0.0, 0.0], [1.0, H, 5.0, 5.0]):
+                r = least_squares(res, x0, bounds=([0, 0, 0, 0], [1, 1, 40, 40]), xtol=1e-10, ftol=1e-10)
+                if best is None or r.cost < best.cost:
+                    best = r
+            x = best.x
+        f, et, ab, eb, sh = stats(x)
+        wa = ws.copy()
+        ws[ar] = wa[ar] * (1 - ab[sbin[ar]])
+        ws[idx] = mb[sbin[idx]] * ab[sbin[idx]] * np.where(scar[idx] == 1, eb[sbin[idx]], 1 - eb[sbin[idx]]) * sh
+        ws[idx] = np.where(has[sbin[idx], scar[idx]], ws[idx], 0.0)
+        wl = ws[idx][ws[idx] > 0]; wl = wl / wl.sum() if wl.size else wl
+        neff.append(float(np.exp(-(wl * np.log(wl)).sum())) if wl.size else 0.0)
+        lab.update(**{f"f_aliph_q{c}": f, f"eta_CH2_q{c}": et, f"a_q{c}": x[0], f"e_q{c}": x[1], f"tilt3_q{c}": x[2], f"tilt2_q{c}": x[3]})
+    lab["n_eff_al"] = min(neff) if F > 0 else 0.0
+    return ws, lab
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("species"); ap.add_argument("emission"); ap.add_argument("out")
@@ -80,6 +146,8 @@ def main():
     ap.add_argument("--nc", default="35,110"); ap.add_argument("--ev", default="3,12")
     ap.add_argument("--tilt", type=float, default=0.0); ap.add_argument("--design", default="v1"); ap.add_argument("--fixed")
     ap.add_argument("--edge", default="solo:0.22:0.38,trio:0.08:0.28,quartet:0.03:0.10")
+    ap.add_argument("--faliph", default="0,0.15"); ap.add_argument("--n-ctrl", type=int, default=300)
+    ap.add_argument("--s3-grid", default=""); ap.add_argument("--s3-n", type=int, default=150)
     a = ap.parse_args()
     meta = {r["species"]: r for r in csv.DictReader(open(a.species)) if r["status"] == "use"}
     h = h5py.File(a.emission, "r")
@@ -93,6 +161,10 @@ def main():
     adj = {k: np.array([int(m[k]) for m in M]) for k in ("solo", "duo", "trio", "quartet")}
     own = np.array([m["source"] == "own" for m in M]); hasN = np.array([int(m["nN"]) > 0 for m in M])
     charged = bool((q != 0).any())
+    v5 = a.design == "v5_ch2_ch3"
+    car = np.array([m.get("carrier", "arom") for m in M]); isal = car != "arom"
+    nHal = np.array([int(m.get("nH_aliph") or 0) for m in M]); fmol = nHal / np.maximum(nH, 1)
+    nH2 = np.array([int(m.get("nH_CH2") or 0) + int(m.get("nH_tert") or 0) for m in M])
     if a.design == "v3" and "harm" in S and "tdep" in S:                            # Gate B4 step b, case c: only the cations harmonic
         S["harmq"] = np.where((q != 0)[None, :, None], S["harm"], S["tdep"])
     # structures: one per (structure_id, source); partners in other charge states share the structure
@@ -115,13 +187,31 @@ def main():
     else:
         design = a.design
         EDGE = [(x.split(":")[0], float(x.split(":")[1]), float(x.split(":")[2])) for x in a.edge.split(",")]; ne = len(EDGE)
-        d = (4 if a.tilt else 3) if design == "v1" else ne + 8                         # v2 and v3: the same axes
+        d = (4 if a.tilt else 3) if design == "v1" else ne + 8 + (2 if v5 else 0)       # v2 and v3: the same axes; v5 + f_aliph, eta
         u = qmc.LatinHypercube(d=d, seed=a.seed).random(a.n)
         plan = [dict(mu=lo + (hi - lo) * u[k, 0], E=e0 + (e1 - e0) * u[k, 1], f=u[k, 2] if charged else 0.0) for k in range(a.n)]
-    if design in ("v2", "v3"):
+    if v5:
+        fa0, fa1 = [float(x) for x in a.faliph.split(",")]
+        ctrl = set(np.random.default_rng(a.seed + 7).permutation(a.n)[:a.n_ctrl].tolist())
+        for k in range(a.n):
+            plan[k]["fal"] = 0.0 if k in ctrl else fa0 + (fa1 - fa0) * u[k, ne + 8]; plan[k]["eta"] = u[k, ne + 9]
+            plan[k]["ctrl"] = int(k in ctrl)
+        if a.s3_grid:                                                                 # Gate S3 grid: fixed f_aliph cells, eta 0 / 1 / uniform thirds
+            cells = [float(x) for x in a.s3_grid.split(",")]; assert a.n == len(cells) * a.s3_n, "--n must be len(cells) * --s3-n"
+            for k in range(a.n):
+                ci, j = divmod(k, a.s3_n); third = 3 * j // a.s3_n
+                plan[k].update(fal=cells[ci], eta=(0.0, 1.0, u[k, ne + 9])[third], ctrl=0, cell=ci, eta_set=("pure0", "pure1", "uniform")[third])
+        AB = np.arange(1.30, 2.36, 0.1)                                                # aliphatic size bins (log10 Nc)
+        sal = isal[first]; sbin_al = np.clip(np.searchsorted(AB, slg, side="right") - 1, 0, len(AB) - 2)
+        scar = (car[first] == "CH2").astype(int); sfm = fmol[first]; snH = nH[first]; snHal = nHal[first]
+        print(f"v5_ch2_ch3: aliphatic structures per (charge, carrier) "
+              + str({(int(c_), k_): int(((q[first] == c_) & (car[first] == k_)).sum()) for c_ in (0, 1) for k_ in ("CH3", "CH2")})
+              + f"; f_aliph {fa0}-{fa1}, {a.n_ctrl} pure-aromatic controls")
+    if design in ("v2", "v3", "v5_ch2_ch3"):
         SA = np.stack([snc * adj[n_][first] for n_, _, _ in EDGE], 1) / 1e3; SH = snc * nH[first] / 1e3   # Nc n_x, Nc n_H
         sq = q[first]; GR = []
-        for gname, gm in ([("all", np.ones(len(ust), bool))] if design == "v2" else [("neutral", sq == 0), ("cation", sq != 0)]):
+        aro = ~sal if v5 else np.ones(len(ust), bool)
+        for gname, gm in ([("all", np.ones(len(ust), bool))] if design == "v2" else [("neutral", (sq == 0) & aro), ("cation", (sq != 0) & aro)]):
             gi = np.where(gm)[0]
             be = size_bins(slg[gi], scl[gi] == 0); nb = len(be) - 1; sbin = np.clip(np.searchsorted(be, slg[gi], side="right") - 1, 0, nb - 1)
             has = np.array([[((sbin == b) & (scl[gi] == k)).any() for k in range(3)] for b in range(nb)])
@@ -182,7 +272,12 @@ def main():
                 miss += np.abs(wv @ X).max() / len(GR); wg = wv / wv.sum(); ws[g["gi"]] = wg
                 neff.append(float(np.exp(-(wg[wg > 0] * np.log(wg[wg > 0])).sum())))
             row["n_eff"] = min(neff)
-        if design != "v3":
+        if v5:
+            ws, al = mix_aliph(ws, plan[k], q[first], sal, sbin_al, scar, sfm, snH, snHal, slg, rng, len(AB) - 1)
+            row.update(f_aliph_target=plan[k]["fal"], eta_target=plan[k]["eta"], ctrl=plan[k]["ctrl"], **al)
+            if a.s3_grid:
+                row.update(cell=plan[k]["cell"], eta_set=plan[k]["eta_set"])
+        if design not in ("v3", "v5_ch2_ch3"):
             ws = ws / ws.sum()
         w = ws[sidx] * np.where(q == 0, 1 - f, f) if charged else ws[sidx]          # number weight of each species row
         w = w / w.sum(); wa = w * nc; wa = wa / wa.sum()                            # absorbed-photon weights
@@ -199,9 +294,11 @@ def main():
         lm = (w * np.log10(nc)).sum()
         row.update(logNc=lm, sig_logNc=np.sqrt((w * (np.log10(nc) - lm) ** 2).sum()), logNc_abs=(wa * np.log10(nc)).sum(),
                    own_frac=w[own].sum(), N_frac=w[hasN].sum(), irr_num=(w * irr).sum(),
+                   **(dict(f_aliph=(w * nHal).sum() / (w * nH).sum(), f_aliph_abs=(w * nc * nHal).sum() / (w * nc * nH).sum(),
+                           eta_CH2=(w * nH2).sum() / max((w * nHal).sum(), 1e-12), aliph_num_frac=w[isal].sum()) if v5 else {}),
                    **(dict(own_frac_neutral=w[own].sum() / max(w[q == 0].sum(), 1e-12),
                            logNc_q0=(w * np.log10(nc))[q == 0].sum() / max(w[q == 0].sum(), 1e-12),
-                           logNc_q1=(w * np.log10(nc))[q != 0].sum() / max(w[q != 0].sum(), 1e-12)) if design == "v3" else {}),
+                           logNc_q1=(w * np.log10(nc))[q != 0].sum() / max(w[q != 0].sum(), 1e-12)) if design in ("v3", "v5_ch2_ch3") else {}),
                    **{f"{a_}_num": (w * num[a_]).sum() for a_ in adj},
                    **{f"{a_}_frac": (w * nc * adj[a_]).sum() / (w * nc * nH).sum() for a_ in adj})
         lab.append(row)
@@ -214,8 +311,8 @@ def main():
     cols = list(lab[0])
     with open(a.out.replace(".h5", "_labels.csv"), "w", newline="") as fo:
         wr = csv.DictWriter(fo, fieldnames=cols); wr.writeheader()
-        wr.writerows({c: (r[c] if c in ("pop", "cont_type") else f"{r[c]:.6g}") for c in cols} for r in lab)
-    L = {c: np.array([r[c] for r in lab]) for c in cols if c != "cont_type"}
+        wr.writerows({c: (r[c] if c in ("pop", "cont_type", "eta_set", "cell") else f"{r[c]:.6g}") for c in cols} for r in lab)
+    L = {c: np.array([r[c] for r in lab]) for c in cols if c not in ("cont_type", "eta_set")}
     print(f"{a.n} populations (design {design}) from {len(names)} species ({len(ust)} structures, {len(ladder)} sizes, Nc {ladder[0]}-{ladder[-1]}); "
           f"charged rows: {'yes' if charged else 'no (f = 0)'}; variants {list(S)}")
     print(f"  logNc realised {L['logNc'].min():.3f}..{L['logNc'].max():.3f} (requested centre {lo:.3f}..{hi:.3f}); "
@@ -224,7 +321,7 @@ def main():
         cc = lambda x, y: np.corrcoef(L[x], L[y])[0, 1]
         print("  correlation with logNc: " + ", ".join(f"{c} {cc('logNc', c):+.3f}" for c in
               ("E_eV", "irr_num", "solo_frac", "duo_frac", "trio_frac", "quartet_frac", "N_frac", "own_frac") if L[c].std() > 0))
-        if design == "v3":
+        if design in ("v3", "v5_ch2_ch3"):
             cs = [c for c in ("logNc", "E_eV", "solo_frac", "duo_frac", "trio_frac", "quartet_frac", "N_frac", "own_frac_neutral", "own_frac",
                               "cont_level", "cont_par", "logNc_q0", "logNc_q1") if L[c].std() > 0]
             print("  correlation with f_cation: " + ", ".join(f"{c} {cc('f_cation', c):+.3f}" for c in cs))
@@ -235,16 +332,24 @@ def main():
                 if f"cation_emission_share_{v}" in L:
                     print(f"  cation share of 6-15 um emission, {v}: correlation with f {cc('f_cation', f'cation_emission_share_{v}'):+.3f}; "
                           f"at f 0.4-0.6 median {np.median(L[f'cation_emission_share_{v}'][(L['f_cation'] > 0.4) & (L['f_cation'] < 0.6)]):.3f}")
-        if design in ("v2", "v3"):
+        if design in ("v2", "v3", "v5_ch2_ch3"):
             print("  correlation with logNc, per-molecule shares: " + ", ".join(f"{c} {cc('logNc', c + '_num'):+.3f}" for c in adj if L[c + "_num"].std() > 0))
             r = lambda x, y: np.sqrt(np.mean((L[x] - L[y]) ** 2))
             print("  targets met (rms of realised - target): " + ", ".join(f"{n_} {r(n_ + '_frac', n_ + '_target'):.4f}" for n_, _, _ in EDGE)
-                  + f", N {r('N_frac', 'pN'):.4f}, own {r('own_frac_neutral' if design == 'v3' else 'own_frac', 'pOwn'):.4f}; mean largest miss {miss / a.n:.5f}; "
+                  + f", N {r('N_frac', 'pN'):.4f}, own {r('own_frac_neutral' if design != 'v2' else 'own_frac', 'pOwn'):.4f}; mean largest miss {miss / a.n:.5f}; "
                   f"effective number of species per population: median {np.median(L['n_eff']):.0f}, min {L['n_eff'].min():.0f}")
             print("  ranges: " + ", ".join(f"{c} {L[c].min():.3f}..{L[c].max():.3f}" for c in ("solo_frac", "duo_frac", "trio_frac", "quartet_frac", "N_frac", "own_frac"))
                   + f"; continuum types { {t: sum(r_['cont_type'] == t for r_ in lab) for t in CONT_TYPES} }")
             print("  correlation of the edge shares with E and with each other: " + ", ".join(
                 f"{x}-{y} {cc(x, y):+.2f}" for x, y in (("E_eV", "solo_frac"), ("E_eV", "trio_frac"), ("solo_frac", "trio_frac"), ("N_frac", "solo_frac"), ("own_frac", "solo_frac")) if L[x].std() > 0 and L[y].std() > 0))
+    if v5:
+        five = ["f_cation", "logNc", "E_eV", "f_aliph", "eta_CH2"]; nc_ = L["ctrl"] == 0
+        cm = np.corrcoef(np.stack([L[c][nc_] for c in five]))
+        print("  v5 realised |r| (non-control populations): " + "; ".join(f"{five[i]}-{five[j]} {cm[i, j]:+.3f}" for i in range(5) for j in range(i + 1, 5)))
+        mf = np.abs(L["f_aliph"] - L["f_aliph_target"]); me = np.abs(L["eta_CH2"] - L["eta_target"])[nc_ & (L["f_aliph_target"] > 0.01)]
+        print(f"  targets: |f_aliph miss| median {np.median(mf):.4f}, 95 % {np.percentile(mf, 95):.4f}, max {mf.max():.4f}; |eta miss| "
+              f"(f_aliph > 0.01) median {np.median(me):.4f}, 95 % {np.percentile(me, 95):.4f}, max {me.max():.4f}; aliphatic n_eff median "
+              f"{np.median(L['n_eff_al'][nc_]):.1f}, 5 % {np.percentile(L['n_eff_al'][nc_], 5):.1f}")
     for v in ("tdep", "harm"):
         if v in S:
             s = L[f"share112_{v}"]

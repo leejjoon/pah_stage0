@@ -1,0 +1,251 @@
+# SPHEREx Stage 1, Phases 2 and 3: carrier-split cascades, SPHEREx measurement, Gates S2 and S3
+
+Branch `feat-spherex-aliph`, gh200, 2026-12-13. Plan: `SPHEREX_STAGE1_PLAN.md` (shared notes), Phases 2–3, with the
+coordinator guardrails of 2026-12-12 16:37 and 2026-12-13 13:47. Rules: `d1/tdep_rules_aliph_v1.csv` (Phase 1,
+accepted 2026-12-13).
+
+**Results in brief** (first gate run; Gate S3 revised in §3, see there)
+- **Gate S2 fails** at every sampling and S/N, NIRSpec included. With an unbiased (inverse) calibration of 3.4/3.3,
+  pure-aromatic controls have a median f̂_aliph of about −0.02 but a 95th percentile of 0.09–0.12 even without noise
+  (p95 − median ≈ 0.13).
+  - The spread tracks photon energy: r(f̂, E) = 0.5–0.8.
+  - It is the same without the ΔA background (variant `noda`, calibrated on its own training set): p95 − median ≈ 0.13.
+  - ΔA shifts the offset (≈ 0.1 in f_aliph units), not the spread. The spread comes from population diversity: the
+    temperature-dependent 3.3 µm red wing, which one fixed template cannot remove, and molecule-to-molecule 3.4/3.3
+    differences.
+- **Gate S3 fails at SPHEREx resolution, and nearly fails at NIRSpec.** Models are trained once across all f_aliph
+  cells (f_aliph unknown, as on the sky), grouped by population.
+  - Classifying pure CH2 against pure CH3 is feasible: AUC ≥ 0.85 from f_aliph ≈ 0.10 for SPHEREx at S/N ≥ 80, from
+    0.15 for NIRSpec (0.10 with gradient boosting), and from 0.20 at S/N 30–50.
+  - Regressing η_CH2 to RMSE ≤ 0.20 is not reached by linear models in any mode, not even NIRSpec without noise
+    (0.22–0.30; null 0.29). A gradient-boosting model reaches 0.16–0.20 only for f_aliph ≳ 0.2–0.3, at SPHEREx S/N 200
+    or NIRSpec.
+  - At All-Sky S/N (20–50), η_CH2 is not recoverable at R = 35 at any f_aliph up to 0.29.
+- **The asymmetry is small and shrinks with temperature.** The MLMD centroid contrast CH2 − CH3 at R = 35 is +20–26 nm
+  at 300 K and +8–10 nm at 600–900 K, against an instrument FWHM of ≈ 99 nm. For cations at 900 K it reverses
+  (−4 nm). The plan assumed 0.8–1.1 FWHM. The rules reproduce the contrast within about 5–8 nm and mostly
+  underpredict it, so the gates are conservative in that respect.
+
+## 1. Instrument correction to the plan
+
+The 3.3–3.6 µm range lies in **SPHEREx Band 4, 2.42–3.82 µm at R ≈ 35** (17 channels). Band 5 covers 3.82–4.42 µm at
+R ≈ 110. Sources: SPHEREx instrument page; Hui et al. 2026, arXiv 2602.09139. The plan's "Band 3 2.42–3.83 µm at
+R = 41, Band 4 3.83–5.0 µm at R = 35" is wrong. Phase 3 uses R = 35 (Band 4) and R = 110 (Band 5, red anchor only).
+
+## 2. Phase 2
+
+| Step | Code | Output (gh200 `/var/tmp/jjlee-pah/spherex_s1/phase2/`) |
+|---|---|---|
+| Species table | `slice/aliph_pool.py` → `slice/species_aliph_v1.csv` | `gapfill_sticks_v1.npz` |
+| Emission | `slice/emission.py --aliph-rules d1/tdep_rules_aliph_v1.csv --ped-ext 0.35 --grid-max 3950 --gapfill-sticks …` (+ the Stage-0 v5 clean and cation tables) | `emission_spherex_v1.h5` (2,613 species × 7 energies × 6 variants + harm; 3.6 GB) |
+| Populations | `slice/populations.py --design v5_ch2_ch3 --n 3000 --n-ctrl 300 --nc 40,105 --faliph 0,0.15` | `pop_v5_ch2_ch3.h5`, `_labels.csv` |
+| Gate S3 grid | same, `--s3-grid 0.02,0.05,0.10,0.15,0.20,0.25,0.30 --s3-n 150 --n 1050 --nc 40,56 --seed 11` | `pop_s3grid.h5` |
+
+**Species (`species_aliph_v1.csv`, 2,613 used):**
+- the 2,372 aromatic rows of `species_nc_v1.csv`;
+- 90 PAHdb aliphatic rows (Phase 0, verdict ok, C/H only);
+- 151 gap-fill DFT rows (q0: 39 CH3 + 26 CH2; q1: 39 CH3 + 47 CH2).
+
+Aliphatic totals: q0 48 CH3 + 66 CH2, q1 48 CH3 + 79 CH2.
+
+**CPHF-pole screen** (total > 500 km/mol per C, or > 1,500 km/mol of C–H stretch for aromatic species) drops 15
+species. Among them are `C94H26_v4u9427_q1` and `C98H28_v4u566_q1` (I_CH = 459,000 km/mol), which were in the Stage-0
+v5 pool. The C–H cap is not applied to aliphatic species: C96H47+ carries 5,600 km/mol of C–H without a pole.
+
+**Frequency axes (guardrail 2.1):**
+- PAHdb and own sticks, except aromatic cations, have their C–H stretches rescaled by 0.9578/0.9597. Aromatic cations
+  stay as stored, because the D1 rule was fitted on stored sticks.
+- Gap-fill sticks use PAHdb's piecewise scale below 1800 cm⁻¹ and 0.9578 above 2500 cm⁻¹.
+
+**Emission (`--aliph-rules`):**
+- Lines ≥ 2500 cm⁻¹ are routed as in the rules fit (FA = 3025 cm⁻¹) and take per-carrier position, width and strength.
+  Every other line keeps the Stage-0 v5 tables.
+- Choices:
+  - neutral aromatics take the mean of the q0 CH3/CH2 3.3_arom rules;
+  - the 3.3_arom `scale300` is divided out of all C–H bands and ΔA, so the 3.3 µm band keeps the DFT/PAHdb intensity at
+    300 K (as the 6–17 µm bands do) and the 3.4/3.3 ratios stay those of the MLMD;
+  - tabulated g and ΔA are held at their 900 K values above 900 K, and N_C is held within 20–120 C for size terms.
+- ΔA = (d0 + d1·N_C)·φ_P(T) plus a per-species ε ~ N(0, σ(T)). σ is the robust s.d. of the 3.4_b residual:
+  q0 9.9/11.7/25.1, q1 8.7/12.1/21.6 km/mol. ΔA is put on every species, as Gaussian-smoothed boxes
+  (FWHM 38 cm⁻¹) renormalised to their 2750–2990 cm⁻¹ integral (guardrail 2.2), times the Planck factor.
+- Variants:
+  - `noda` (no ΔA);
+  - `hb343` (v = 2 → 1 hot band at −110 cm⁻¹, FWHM 32, strength 2·exp(−hcν/kT));
+  - `mai33` (Stage-0 Mai 3.3 µm rule on the 3.3_arom lines);
+  - `ch2p15` / `ch2m15` (neutral CH2 ×1.15 and CH3 ×0.85, and the reverse).
+
+**Checks:**
+- Without `--aliph-rules`, output is byte-identical to the committed version on 4 test species.
+- An isothermal evaluation of the same parameter code reproduces `rules_aliph_closure_L16.tsv` on the 184 q1 species:
+  3.4_b 1.000; 3.3_b 1.000–1.011, where the extra up to 1.1% at 900 K is the ΔA tail above 2990 cm⁻¹.
+
+**Populations (`v5_ch2_ch3`):**
+- Definitions: f_aliph = Σw·nH_aliph / Σw·nH (number weights, the plan's definition), and
+  η_CH2 = Σw·(nH_CH2 + nH_tert) / Σw·nH_aliph.
+- The v3 weights (edges, N, own) are built on the aromatic species. Each 0.1 dex size bin then hands a share of its
+  aromatic weight to its aliphatic species, so the size distribution is unchanged. The shares and per-carrier tilts
+  are solved per charge for both targets.
+- **The pool caps f_aliph.** No aliphatic species sit above 100 C, and few large superH neutrals exist (pure-CH2 q0
+  reaches ≈ 0.10 at logNc0 = 2.02). The main box is therefore f_aliph ∈ [0, 0.15], not the plan's [0, 0.35].
+  - Main set: |f_aliph miss| 95th percentile 0.0004, max 0.02; realised 5D |r| ≤ 0.027 for every pair.
+  - Aliphatic n_eff: median 40.
+- The Gate S3 grid uses logNc0 ∈ [1.60, 1.75], where higher f_aliph is reachable. Realised cell medians are
+  0.020…0.286, with misses up to 0.11 in the 0.30 cell.
+- The edge-target labels absorb the aliphatic species, so realised solo/trio fractions miss their targets (rms 0.04–0.09).
+  They remain nuisance labels.
+
+## 3. Phase 3
+
+`slice/measure_spherex.py` (output under `phase2/feat_*.csv`; template `template_v1.json`).
+
+**Instrument and scene:**
+- Gaussian channel response of FWHM λ/R.
+- Sampling modes:
+  - `single`: 17 + 17 channel centres;
+  - `dither`: 4× samples, per-sample noise ×2;
+  - `nirspec`: R = 2700, Nyquist sampled, 2.87–4.20 µm.
+- Continuum from the v3 labels: stellar + 800 K dust, power law, or modified blackbody, at cont_level × the 3.3 µm
+  peak.
+- 3.05 µm ice screen: τ = 0 for half the populations, U(0, 0.5) for the rest.
+- S/N per channel at the 3.3 µm peak: 20/30/50/80/200, plus noise-free.
+
+**Extractors:**
+- **Slin:** PCHIP anchors; the 3.29 µm wing is removed with the median r/I33 template of the noise-free training
+  controls. Gives Slin_34, λ̄_3.4 and A_3.4.
+- **Sfit:** quadratic continuum × ice + 3.29/3.40/3.51 µm Gaussians. Gives W_3.51 and λ_3.3.
+
+`slice/spherex_gates.py` produces `results/gate_s2.tsv`, `gate_s3.tsv`, `gate_s3_thresholds.json`, `s2_estimator.json`,
+`gates_summary.txt` and `gate_s3_map.png`. The ground-truth check is `d1/mlmd_r35_check.py` → `results/mlmd_r35_check.tsv`.
+
+### Gate S2 (pure-aromatic controls, held-out 30%)
+
+The f_aliph estimators are calibrated on the training split before the gate was read. PySR comes in Phase 4.
+
+| Estimator | Behaviour on the 84 controls |
+|---|---|
+| Forward OLS (3.4/3.3, or multi-feature) | Biased +0.03 (noise-free) to +0.06 (S/N 30): regression toward the mean f_aliph |
+| Inverse (3.4/3.3 = a + b·f, inverted) | Median ≈ 0 (−0.02…+0.01), but the spread fails |
+
+Inverse-calibration controls, median / p95:
+
+| | noise-free | S/N 30 | S/N 200 |
+|---|---|---|---|
+| single (R = 35) | −0.021 / 0.121 | +0.001 / 0.182 | −0.017 / 0.128 |
+| nirspec | −0.024 / 0.109 | −0.024 / 0.111 | −0.022 / 0.111 |
+| single, `noda` | −0.115 / 0.020 | | |
+
+- The false positives track photon energy: f̂ is −0.08 at E < 6 eV and +0.08 at E > 9 eV; r(f̂, E) = 0.6–0.9. They do
+  not depend on charge.
+- Adding λ_3.3 as an excitation proxy barely helps.
+- `hb343` and `mai33` add +0.01–0.03.
+- **The cause is ΔA.** Without it the controls are clean, and the noda intercept shift (−0.12) shows that ΔA alone is
+  worth f_aliph ≈ 0.1 on average.
+- **ΔA is not the cause of the spread.** Calibrated on its own training split (`inv_self`), `noda` gives p95 − median
+  0.13 (noise-free) and 0.18 (S/N 30), the same as tdep. ΔA's effect is an offset of ≈ 0.1 in f_aliph units, which any
+  calibration absorbs.
+- **For Phase 4:** an f_aliph formula needs an excitation term, e.g. 3.3/11.2, the 6–9 µm bands (MIRI, WISE W3) or the
+  3.3 µm profile itself. With 3.4/3.3 alone the false-positive p95 stays near 0.1, whatever the S/N.
+- **Caveat:** the neutral ΔA was fitted on aliphatic neutrals with the cation window shape φ, because there is no
+  aromatic-only neutral MLMD. At 900 K the neutral ΔA per C is 2.3× the cation value. This moves the zero point of
+  f_aliph, not the spread.
+
+### Gate S3 (CH2 vs CH3 asymmetry, 1,050 grid populations × 2 noise draws)
+
+**How it is scored.** One model per (variant, mode, S/N), trained across all seven f_aliph cells and scored per cell,
+5-fold GroupKFold by population (both noise draws of a population stay in one fold).
+- Features: A34, λ̄34, W351 and λ33, plus the measured Slin and Sfit 3.4/3.3 (observables; across cells they cannot
+  stand in for η).
+- RMSE(η) is from a linear regression on the uniform third. AUC compares the pure-CH2 and pure-CH3 thirds, by
+  logistic regression.
+- Two references:
+  - shape only, without the 3.4/3.3 ratios;
+  - "fixed-f", a per-cell model with the ratios. This is an upper bound: when f is known, 3.4/3.3 itself carries η
+    through the carriers' different C–H intensities per H.
+- A first version trained per cell with the ratios (the fixed-f case) and let noise draws cross folds; it overstated
+  the R = 35 results and is superseded.
+- Realised f_aliph per cell (CH3 / CH2 / uniform thirds): 0.02 … 0.15 on target. In the high cells the pure-CH2 third
+  falls short: 0.184 at 0.20, 0.219 at 0.25, 0.246 at 0.30.
+
+Variant tdep, pooled model, RMSE / AUC per realised f_aliph cell. Pass needs RMSE ≤ 0.20 and AUC ≥ 0.85.
+
+| Mode | S/N | f 0.05 | f 0.10 | f 0.15 | f 0.20 | f 0.29 | Threshold |
+|---|---|---|---|---|---|---|---|
+| single | noise-free | 0.26/0.88 | 0.17/0.99 | 0.18/0.99 | 0.17/1.00 | 0.15/1.00 | 0.10 |
+| single | 30 | 0.30/0.64 | 0.30/0.75 | 0.30/0.78 | 0.25/0.88 | 0.30/0.89 | none |
+| single | 80 | 0.29/0.71 | 0.29/0.89 | 0.26/0.90 | 0.25/0.95 | 0.26/0.99 | none |
+| single | 200 | 0.27/0.81 | 0.24/0.97 | 0.23/0.99 | 0.21/1.00 | 0.19/1.00 | 0.29 (marginal; bootstrap fails) |
+| dither | 200 | 0.26/0.88 | 0.23/0.97 | 0.26/0.98 | 0.24/0.98 | 0.26/0.99 | none |
+| nirspec | noise-free | 0.32/0.56 | 0.28/0.72 | 0.25/0.96 | 0.22/0.98 | 0.23/1.00 | none |
+| nirspec | 80 | 0.30/0.57 | 0.30/0.73 | 0.26/0.95 | 0.23/0.98 | 0.23/0.99 | none |
+
+- **Shape-only is no better.** Without the ratios the model is the same or worse: RMSE 0.20–0.30 everywhere; AUC ≥ 0.85
+  from f ≈ 0.15 (NIRSpec) or 0.10–0.20 (R = 35, S/N ≥ 80).
+- **Fixed-f upper bound:** NIRSpec reaches RMSE 0.12–0.19 from f = 0.10–0.15. So the information is there when f is
+  known, but a model pooled across f does not recover it linearly.
+- **Gradient boosting** (pooled, all features, scratch check, not in the tables), RMSE / AUC:
+  - single noise-free: 0.15–0.20 / ≥ 0.98 from f 0.15;
+  - single S/N 80: ≥ 0.27 / 0.91–0.98;
+  - single S/N 200: 0.16 at f 0.29, 0.21–0.23 at f 0.15–0.25;
+  - NIRSpec S/N 80: 0.17–0.19 / 1.00 from f 0.20.
+
+  Nonlinear models help, but even then η regression passes only at f ≳ 0.2–0.3.
+- **NIRSpec beats R = 35 only marginally in the pooled tests.** The Slin extractor and its fixed-shape wing template
+  limit both resolutions alike. A better 3.3 µm wing model is the obvious lever for Phase 4.
+- **Dithering:** under this noise model (4× the samples at 2× the per-sample noise), dithering adds nothing. That is a
+  property of the assumed noise model, not a measured result.
+- **Robustness** (the tdep pooled shape model applied to each variant; largest shift of mean η̂ − η over cells at
+  S/N 80–200, measured against the same model on tdep in the same cell; `results/variant_shift_net.tsv`, written by
+  `make_figures.py`; single / NIRSpec):
+
+  | Variant | single | NIRSpec |
+  |---|---|---|
+  | `noda` (ΔA treatment; the largest systematic) | −0.10 | +0.14 |
+  | `mai33` | +0.07 | −0.03 |
+  | `ch2p15` / `ch2m15` | +0.02 / −0.02 | +0.03 / −0.04 |
+  | `hb343` (3.43 µm hot band) | −0.02 | −0.02 |
+
+  Only ΔA comes near the 0.20 RMSE target. Correction (2026-12-13): an earlier version of this table took
+  `cross_bias` from `gate_s3.tsv` as it stands (0.21 / 0.18, 0.15 / 0.09, 0.12–0.13 / 0.07–0.09, 0.11 / 0.08). That
+  column is the raw mean η̂ − η, which includes the model's own per-cell bias on tdep (regression toward the mean,
+  −0.09 to +0.07); every variant shares it (`figures/fig_variants.png`).
+
+### MLMD ground truth at R = 35 (guardrail 2.3)
+
+Isothermal absorption, raw moments on 3.36–3.60 µm (no wing removal), for 104 q0 + 85 q1 S1 + 99 D1 spectra.
+Rules − MLMD, median per (charge, carrier, T):
+- **λ̄_3.4:** −8 to +4 nm. The CH2 cations at 900 K are the worst case: −5 nm at R = 35, −11 nm at R = 2700.
+- **A_3.4:** −0.05 to +0.01.
+
+CH2 − CH3 contrast at R = 35:
+
+| | 300 K | 600 K | 900 K |
+|---|---|---|---|
+| q0 MLMD / rules | +20.4 / +12.8 nm | +9.2 / +11.7 nm | +10.0 / +10.3 nm |
+| q1 MLMD / rules | +25.7 / +18.0 nm | +7.9 / +3.3 nm | −3.8 / −4.8 nm |
+
+- The rules underpredict the cold contrast by about 30–40%, so the gates are conservative there.
+- The contrast is a tenth to a quarter of the R = 35 FWHM, not the plan's ≈ 1 FWHM.
+
+## 4. Open items
+
+- **Gate S2** needs either a pure-aromatic neutral MLMD to pin the q0 ΔA, or Phase 4 formulas with an excitation proxy
+  from outside the 3.3–3.6 µm window.
+- **f_aliph box:** [0, 0.15] for the decorrelated set, limited by the pool. The plan's 0.35 is reachable only for small
+  sizes or cations.
+- **Not done here:**
+  - MIRI 6.85/7.25 µm bend rules (none fitted; the 6–17 µm bands are on the Stage-0 tables);
+  - h3 skewness;
+  - gas-line masks (the synthetic spectra have no lines);
+  - Phases 4–5 (z2mini).
+
+## Figures
+
+`make_figures.py` (container C: `python reports/spherex_s1_phase23/make_figures.py <phase2 dir> reports/spherex_s1_phase23/figures`)
+writes, next to `results/gate_s3_map.png`:
+
+- `figures/fig_spectra.png`: median spectra of pure-aromatic, pure-CH3 and pure-CH2 populations, native and at R = 35.
+- `figures/fig_measure.png`: the Slin extractor on one population at S/N 30 (continuum, wing template, 3.4 µm signal).
+- `figures/fig_s2.png`: Gate S2 control f̂ against S/N, against excitation energy, and its spread per variant.
+- `figures/fig_root.png`: MLMD 3.3–3.6 µm centroids at R = 35 by carrier and T against the instrument FWHM.
+- `figures/fig_s3_scatter.png`: Gate S3 predicted against true η_CH2 (single and NIRSpec at S/N 80, noise-free).
+- `figures/fig_variants.png`: variant shifts in η̂ against the tdep model's own bias.
