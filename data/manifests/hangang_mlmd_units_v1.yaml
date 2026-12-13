@@ -1,0 +1,25 @@
+# Data manifest (CLAUDE.md, "Closing out a compute campaign and archiving")
+dataset: hangang_mlmd_units_v1
+description: >
+  Raw D1 MLMD units from the KISTI Hangang runs (new300_v1, new600_v1, new900_v1 and the smaller runs in "other"):
+  per unit dipole.npy, state.npz, meta.json, DONE. The same files as gh200:~/projects/hangang_appdata/d1/runs/ (2,309
+  files, byte-compared with the myhub tars on 2026-11-25). Not in the gh200 data store (CLAUDE.md, "Shared data store").
+  No Mai et al. C90H24_618 / C144H30_641 files (tar listings checked 2026-12-13).
+files:
+  - file: hangang_mlmd_units_new300_v1.tar
+    sha256: 872aed3300d95b5ebfe7121df5d423752c02168209a23233f64fca6eb3fa21f9
+    size: 9483735040
+  - file: hangang_mlmd_units_new600_v1.tar
+    sha256: dcf29335fe179e03e5a5b932077bc723bd2ad4a0981dc39da44ddb4986d90734
+    size: 8274001920
+  - file: hangang_mlmd_units_new900_v1.tar
+    sha256: 24a3e76f8d2e24ad987efc6f12bb7cc851e6d51680371fe2a447f6741d36dfcc
+    size: 7520870400
+  - file: hangang_mlmd_units_other_v1.tar
+    sha256: b700e0de65bcfba4e5a3711599b37d88069566aa5f2f19a22517b131c4802e6f
+    size: 4155473920
+locations:
+  - minio:pah/hangang_units/<file>   # off-site copy 2026-12-14 (d1/minio_put.py; download + sha256 verified, ALL_VERIFIED)
+  - gh200:~/projects/hangang_appdata/d1/export/<file>   # sha256 from that directory's SHA256SUMS; <file>.sha256 sidecars added 2026-12-13
+  - myhub.ksc.re.kr/pah-data (deprecated; may go down)
+record: shared notes, feat-spherex-aliph branch note, 2026-12-14

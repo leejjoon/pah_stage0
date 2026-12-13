@@ -1,0 +1,434 @@
+{
+ "tdep|single|0": {
+  "point": null,
+  "robust_84pct": null
+ },
+ "tdep|single|20": {
+  "point": null,
+  "robust_84pct": null
+ },
+ "tdep|single|30": {
+  "point": null,
+  "robust_84pct": null
+ },
+ "tdep|single|50": {
+  "point": null,
+  "robust_84pct": null
+ },
+ "tdep|single|80": {
+  "point": null,
+  "robust_84pct": null
+ },
+ "tdep|single|200": {
+  "point": null,
+  "robust_84pct": null
+ },
+ "tdep|dither|0": {
+  "point": null,
+  "robust_84pct": null
+ },
+ "tdep|dither|20": {
+  "point": null,
+  "robust_84pct": null
+ },
+ "tdep|dither|30": {
+  "point": null,
+  "robust_84pct": null
+ },
+ "tdep|dither|50": {
+  "point": null,
+  "robust_84pct": null
+ },
+ "tdep|dither|80": {
+  "point": null,
+  "robust_84pct": null
+ },
+ "tdep|dither|200": {
+  "point": null,
+  "robust_84pct": null
+ },
+ "tdep|nirspec|0": {
+  "point": null,
+  "robust_84pct": null
+ },
+ "tdep|nirspec|20": {
+  "point": null,
+  "robust_84pct": null
+ },
+ "tdep|nirspec|30": {
+  "point": null,
+  "robust_84pct": null
+ },
+ "tdep|nirspec|50": {
+  "point": null,
+  "robust_84pct": null
+ },
+ "tdep|nirspec|80": {
+  "point": null,
+  "robust_84pct": null
+ },
+ "tdep|nirspec|200": {
+  "point": null,
+  "robust_84pct": null
+ },
+ "hb343|single|0": {
+  "point": null,
+  "robust_84pct": null
+ },
+ "hb343|single|20": {
+  "point": null,
+  "robust_84pct": null
+ },
+ "hb343|single|30": {
+  "point": null,
+  "robust_84pct": null
+ },
+ "hb343|single|50": {
+  "point": null,
+  "robust_84pct": null
+ },
+ "hb343|single|80": {
+  "point": null,
+  "robust_84pct": null
+ },
+ "hb343|single|200": {
+  "point": null,
+  "robust_84pct": null
+ },
+ "hb343|dither|0": {
+  "point": null,
+  "robust_84pct": null
+ },
+ "hb343|dither|20": {
+  "point": null,
+  "robust_84pct": null
+ },
+ "hb343|dither|30": {
+  "point": null,
+  "robust_84pct": null
+ },
+ "hb343|dither|50": {
+  "point": null,
+  "robust_84pct": null
+ },
+ "hb343|dither|80": {
+  "point": null,
+  "robust_84pct": null
+ },
+ "hb343|dither|200": {
+  "point": null,
+  "robust_84pct": null
+ },
+ "hb343|nirspec|0": {
+  "point": null,
+  "robust_84pct": null
+ },
+ "hb343|nirspec|20": {
+  "point": null,
+  "robust_84pct": null
+ },
+ "hb343|nirspec|30": {
+  "point": null,
+  "robust_84pct": null
+ },
+ "hb343|nirspec|50": {
+  "point": null,
+  "robust_84pct": null
+ },
+ "hb343|nirspec|80": {
+  "point": null,
+  "robust_84pct": null
+ },
+ "hb343|nirspec|200": {
+  "point": null,
+  "robust_84pct": null
+ },
+ "noda|single|0": {
+  "point": null,
+  "robust_84pct": null
+ },
+ "noda|single|20": {
+  "point": null,
+  "robust_84pct": null
+ },
+ "noda|single|30": {
+  "point": null,
+  "robust_84pct": null
+ },
+ "noda|single|50": {
+  "point": null,
+  "robust_84pct": null
+ },
+ "noda|single|80": {
+  "point": null,
+  "robust_84pct": null
+ },
+ "noda|single|200": {
+  "point": null,
+  "robust_84pct": null
+ },
+ "noda|dither|0": {
+  "point": null,
+  "robust_84pct": null
+ },
+ "noda|dither|20": {
+  "point": null,
+  "robust_84pct": null
+ },
+ "noda|dither|30": {
+  "point": null,
+  "robust_84pct": null
+ },
+ "noda|dither|50": {
+  "point": null,
+  "robust_84pct": null
+ },
+ "noda|dither|80": {
+  "point": null,
+  "robust_84pct": null
+ },
+ "noda|dither|200": {
+  "point": null,
+  "robust_84pct": null
+ },
+ "noda|nirspec|0": {
+  "point": null,
+  "robust_84pct": null
+ },
+ "noda|nirspec|20": {
+  "point": null,
+  "robust_84pct": null
+ },
+ "noda|nirspec|30": {
+  "point": null,
+  "robust_84pct": null
+ },
+ "noda|nirspec|50": {
+  "point": null,
+  "robust_84pct": null
+ },
+ "noda|nirspec|80": {
+  "point": null,
+  "robust_84pct": null
+ },
+ "noda|nirspec|200": {
+  "point": null,
+  "robust_84pct": null
+ },
+ "mai33|single|0": {
+  "point": null,
+  "robust_84pct": null
+ },
+ "mai33|single|20": {
+  "point": null,
+  "robust_84pct": null
+ },
+ "mai33|single|30": {
+  "point": null,
+  "robust_84pct": null
+ },
+ "mai33|single|50": {
+  "point": null,
+  "robust_84pct": null
+ },
+ "mai33|single|80": {
+  "point": null,
+  "robust_84pct": null
+ },
+ "mai33|single|200": {
+  "point": null,
+  "robust_84pct": null
+ },
+ "mai33|dither|0": {
+  "point": null,
+  "robust_84pct": null
+ },
+ "mai33|dither|20": {
+  "point": null,
+  "robust_84pct": null
+ },
+ "mai33|dither|30": {
+  "point": null,
+  "robust_84pct": null
+ },
+ "mai33|dither|50": {
+  "point": null,
+  "robust_84pct": null
+ },
+ "mai33|dither|80": {
+  "point": null,
+  "robust_84pct": null
+ },
+ "mai33|dither|200": {
+  "point": null,
+  "robust_84pct": null
+ },
+ "mai33|nirspec|0": {
+  "point": null,
+  "robust_84pct": null
+ },
+ "mai33|nirspec|20": {
+  "point": null,
+  "robust_84pct": null
+ },
+ "mai33|nirspec|30": {
+  "point": null,
+  "robust_84pct": null
+ },
+ "mai33|nirspec|50": {
+  "point": null,
+  "robust_84pct": null
+ },
+ "mai33|nirspec|80": {
+  "point": null,
+  "robust_84pct": null
+ },
+ "mai33|nirspec|200": {
+  "point": null,
+  "robust_84pct": null
+ },
+ "ch2p15|single|0": {
+  "point": null,
+  "robust_84pct": null
+ },
+ "ch2p15|single|20": {
+  "point": null,
+  "robust_84pct": null
+ },
+ "ch2p15|single|30": {
+  "point": null,
+  "robust_84pct": null
+ },
+ "ch2p15|single|50": {
+  "point": null,
+  "robust_84pct": null
+ },
+ "ch2p15|single|80": {
+  "point": null,
+  "robust_84pct": null
+ },
+ "ch2p15|single|200": {
+  "point": null,
+  "robust_84pct": null
+ },
+ "ch2p15|dither|0": {
+  "point": null,
+  "robust_84pct": null
+ },
+ "ch2p15|dither|20": {
+  "point": null,
+  "robust_84pct": null
+ },
+ "ch2p15|dither|30": {
+  "point": null,
+  "robust_84pct": null
+ },
+ "ch2p15|dither|50": {
+  "point": null,
+  "robust_84pct": null
+ },
+ "ch2p15|dither|80": {
+  "point": null,
+  "robust_84pct": null
+ },
+ "ch2p15|dither|200": {
+  "point": null,
+  "robust_84pct": null
+ },
+ "ch2p15|nirspec|0": {
+  "point": null,
+  "robust_84pct": null
+ },
+ "ch2p15|nirspec|20": {
+  "point": null,
+  "robust_84pct": null
+ },
+ "ch2p15|nirspec|30": {
+  "point": null,
+  "robust_84pct": null
+ },
+ "ch2p15|nirspec|50": {
+  "point": null,
+  "robust_84pct": null
+ },
+ "ch2p15|nirspec|80": {
+  "point": null,
+  "robust_84pct": null
+ },
+ "ch2p15|nirspec|200": {
+  "point": null,
+  "robust_84pct": null
+ },
+ "ch2m15|single|0": {
+  "point": null,
+  "robust_84pct": null
+ },
+ "ch2m15|single|20": {
+  "point": null,
+  "robust_84pct": null
+ },
+ "ch2m15|single|30": {
+  "point": null,
+  "robust_84pct": null
+ },
+ "ch2m15|single|50": {
+  "point": null,
+  "robust_84pct": null
+ },
+ "ch2m15|single|80": {
+  "point": null,
+  "robust_84pct": null
+ },
+ "ch2m15|single|200": {
+  "point": null,
+  "robust_84pct": null
+ },
+ "ch2m15|dither|0": {
+  "point": null,
+  "robust_84pct": null
+ },
+ "ch2m15|dither|20": {
+  "point": null,
+  "robust_84pct": null
+ },
+ "ch2m15|dither|30": {
+  "point": null,
+  "robust_84pct": null
+ },
+ "ch2m15|dither|50": {
+  "point": null,
+  "robust_84pct": null
+ },
+ "ch2m15|dither|80": {
+  "point": null,
+  "robust_84pct": null
+ },
+ "ch2m15|dither|200": {
+  "point": null,
+  "robust_84pct": null
+ },
+ "ch2m15|nirspec|0": {
+  "point": null,
+  "robust_84pct": null
+ },
+ "ch2m15|nirspec|20": {
+  "point": null,
+  "robust_84pct": null
+ },
+ "ch2m15|nirspec|30": {
+  "point": null,
+  "robust_84pct": null
+ },
+ "ch2m15|nirspec|50": {
+  "point": null,
+  "robust_84pct": null
+ },
+ "ch2m15|nirspec|80": {
+  "point": null,
+  "robust_84pct": null
+ },
+ "ch2m15|nirspec|200": {
+  "point": null,
+  "robust_84pct": null
+ }
+}

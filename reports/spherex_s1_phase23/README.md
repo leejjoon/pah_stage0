@@ -4,7 +4,9 @@ Branch `feat-spherex-aliph`, gh200, 2026-12-13. Plan: `SPHEREX_STAGE1_PLAN.md` (
 coordinator guardrails of 2026-12-12 16:37 and 2026-12-13 13:47. Rules: `d1/tdep_rules_aliph_v1.csv` (Phase 1,
 accepted 2026-12-13).
 
-**Results in brief** (first gate run; Gate S3 revised in §3, see there)
+**Results in brief** (first gate run; Gate S3 revised in §3, see there). **Version 2b (2026-12-14, coordinator
+review): see §5. It changes the S2 and S3 numbers below. Both gates still fail against the plan's thresholds;
+NIRSpec now reaches η RMSE ≤ 0.20 in the f_aliph 0.15–0.20 cells (robustly only at 0.20, S/N ≥ 80), not above.**
 - **Gate S2 fails** at every sampling and S/N, NIRSpec included. With an unbiased (inverse) calibration of 3.4/3.3,
   pure-aromatic controls have a median f̂_aliph of about −0.02 but a 95th percentile of 0.09–0.12 even without noise
   (p95 − median ≈ 0.13).
@@ -237,6 +239,105 @@ CH2 − CH3 contrast at R = 35:
   - h3 skewness;
   - gas-line masks (the synthetic spectra have no lines);
   - Phases 4–5 (z2mini).
+
+## 5. Version 2b (2026-12-14): coordinator fixes to the extractors and scoring
+
+The coordinator's review of `e8295af` (shared notes, `pah_coordinator` note, 2026-12-14 00:08 KST) asked for three
+fixes before the tables go to z2mini for Phases 4–5. They are in `slice/measure_spherex.py` (v2b is the default;
+`--v1` reproduces version 1 exactly, checked on 21,000 rows; `--voigt-r35` gives the first v2 run; `--no-ice`,
+`--no-anchors`, `--no-voigt` switch the parts off) and `slice/spherex_gates.py` (third argument `_v2b`). Outputs:
+`feat_*_v2b.csv`, `template_v2b.json` in `gh200:/var/tmp/jjlee-pah/spherex_s1/phase2/`, gate results in
+`results_v2b/`, and the package `spherex_s1_phase23_v1-2026-12-14b.tgz` (manifest
+`data/manifests/spherex_s1_phase23_v1.yaml`). The first v2 package (`-2026-12-14`, results in `results_v2/`) is
+superseded.
+
+**Fix 1: moments clipped, f_aliph = 0.02 cell dropped.** When Slin_34 ≈ 0, λ̄34 and A34 are 0/0: version 1 had λ̄34
+from −162 to +115 µm and A34 from −1,296 to +660, which flattened the pooled linear and logistic fits. λ̄34 (and
+`_raw`) is clipped to [3.30, 3.65] µm and A34 to [−0.5, 1.5] in the tables themselves, so Phase 4 sees the clipped
+values; an undefined moment is set to the lower bound. Gate S3 drops the f_target < 0.03 cell (the plan's cut) from
+training and scoring. On the version 1 tables this alone raises NIRSpec's AUC at f = 0.10 from 0.69–0.73 to
+0.94–0.99, and gives NIRSpec η RMSE 0.19–0.24 at f ≥ 0.15 (the coordinator reported 0.17–0.20).
+
+**Fix 2: ice, anchors, Sfit.** Sfit runs first; Slin then works on the samples divided by exp(−τ_fit φ) (the
+3.08–3.15 µm anchor sits at φ = 0.88; the version 1 template had τ = 0). An anchor with fewer than nfac² samples
+takes the nfac² nearest (dither: 4 samples at 2× noise, single's anchor noise). For NIRSpec, Sfit's 3.29 µm band is
+a Voigt (Lorentzian FWHM free in 0.015–0.080 µm); centre free in 3.25–3.33 µm.
+
+Ablation (300 / 1,050 populations, variant tdep; `--no-*` switches):
+
+| Configuration | SPHEREx S/N 80: AUC at f 0.10 | SPHEREx S/N 200: RMSE f 0.15 / 0.20 | NIRSpec S/N 80: RMSE f 0.15 / 0.20 | S2 p95 + c33, w33: single noise-free / S/N 30 |
+|---|---|---|---|---|
+| version 1 + fix 1 | 0.89 | 0.21 / 0.21 | 0.22 / 0.19 | — |
+| v2 (Voigt at every R) | 0.78 | 0.27 / 0.21 | 0.20 / 0.18 | 0.028 / 0.185 |
+| v2 without ice division | 0.77 | 0.28 / 0.22 | 0.19 / 0.18 | 0.054 / 0.243 |
+| v2 without Voigt | 0.89 | 0.22 / 0.21 | 0.24 / 0.20 | 0.029 / 0.188 |
+| **v2b** (Voigt for NIRSpec only) | 0.89 | 0.22 / 0.21 | 0.20 / 0.18 | 0.029 / 0.189 |
+
+- The Voigt is what hurt R = 35: its Lorentzian width is unconstrained there (10–17 % of fits at a bound) and it
+  changes W351 (single-feature AUC at f 0.10, S/N 80: 0.77 → 0.67). At NIRSpec it helps.
+- The ice division helps S2 and costs S3 nothing. It makes control 3.4/3.3 independent of the ice depth
+  (r 0.73–0.81 → 0.10–0.17) at the price of ≈ 30 % more 3.4/3.3 noise at R = 35 (the τ_fit error is ≈ 0.10 at S/N 30).
+- The anchor change only affects dither (whose 3.4/3.3 noise now equals single's).
+
+**Fix 3: new observables.** c33, w33 (flux-weighted centroid and RMS width of the 3.20–3.36 µm residual) and mid-IR
+band integrals I62, I77, I86, I112, I127 (Stage-0 windows, PCHIP local continuum) and IW3 (top-hat 7.6–16.4 µm). The
+mid-IR columns are the PAH emission alone: no continuum, no noise, no instrument. On the sky W3 is
+continuum-dominated, so Mode 2 here is an optimistic bound. All integrals are in eV per absorbed photon.
+
+### Gate S2, v2b
+
+Inverse calibrations rl = a + b f + c·z, inverted; z = (c33, w33) "c33", (c33, log Slin_33/IW3) "Mode 2",
+(c33, log Slin_33/I112, log I77/I112) "Mode 3". 95th percentile of f̂_aliph on the held-out pure-aromatic controls,
+variant tdep (all medians within ±0.015):
+
+| Sampling | estimator | noise-free | S/N 30 | S/N 80 | S/N 200 |
+|---|---|---|---|---|---|
+| single | 3.4/3.3 only | 0.105 | 0.201 | 0.129 | 0.110 |
+| single | + c33, w33 | 0.029 | 0.189 | 0.119 | 0.052 |
+| single | Mode 2 (+ W3) | 0.052 | 0.168 | 0.112 | 0.074 |
+| single | Mode 3 (+ MIRI) | 0.039 | 0.157 | 0.104 | 0.059 |
+| NIRSpec | 3.4/3.3 only | 0.100 | 0.103 | 0.094 | 0.101 |
+| NIRSpec | + c33, w33 | 0.041 | 0.056 | 0.045 | 0.042 |
+| NIRSpec | Mode 2 | 0.060 | 0.070 | 0.060 | 0.062 |
+| NIRSpec | Mode 3 | 0.056 | 0.067 | 0.057 | 0.059 |
+
+r(f̂, E) without noise falls from +0.91 (3.4/3.3 only) to −0.03 (+ c33, w33) at R = 35. The 3.3 µm band shape removes
+most of the excitation bias (p95 ÷ 2–4). Gate S2 (p95 < 0.02 at S/N 30) still fails everywhere; at R = 35 and
+S/N ≤ 80 the noise dominates.
+
+### Gate S3, v2b
+
+Pooled linear model (shape + 3.4/3.3, as §3), RMSE(η_CH2) / AUC(CH2 vs CH3) per realised f_aliph cell, variant tdep:
+
+| Sampling | S/N | f 0.05 | 0.10 | 0.15 | 0.20 | 0.25 | 0.30 |
+|---|---|---|---|---|---|---|---|
+| single | 30 | 0.29/0.64 | 0.30/0.73 | 0.31/0.80 | 0.26/0.85 | 0.28/0.86 | 0.29/0.87 |
+| single | 80 | 0.30/0.69 | 0.29/0.89 | 0.27/0.91 | 0.25/0.96 | 0.26/0.99 | 0.27/0.99 |
+| single | 200 | 0.28/0.80 | 0.25/0.97 | 0.22/0.99 | 0.21/1.00 | 0.23/1.00 | 0.21/1.00 |
+| NIRSpec | 30 | 0.29/0.82 | 0.24/0.98 | 0.20/1.00 | 0.20/0.99 | 0.23/0.99 | 0.23/0.99 |
+| NIRSpec | 80 | 0.28/0.90 | 0.25/1.00 | 0.19/1.00 | 0.18/1.00 | 0.22/0.99 | 0.22/1.00 |
+| NIRSpec | 200 | 0.28/0.92 | 0.22/0.99 | 0.19/1.00 | 0.18/1.00 | 0.21/0.99 | 0.22/1.00 |
+
+- **NIRSpec:** CH2 vs CH3 AUC ≥ 0.98 from f = 0.10 at every S/N ≥ 30. η RMSE ≤ 0.20 only in the f 0.15–0.20 cells;
+  with the population bootstrap (84th percentile) it holds at f = 0.20 for S/N ≥ 80 (0.19) and is borderline at
+  f = 0.15 (0.20–0.205); the f 0.25–0.30 cells fail (0.21–0.23). The gate's threshold (every higher cell passes) is
+  not met. Version 1 had AUC 0.69–0.73 at f = 0.10 and RMSE ≥ 0.23.
+- **SPHEREx R = 35:** AUC ≥ 0.85 from f = 0.10 at S/N 80 (0.89) and 200 (0.97), from f = 0.20 at S/N 30; η RMSE
+  ≥ 0.21 everywhere.
+- **Rule variants** (`cross_bias_net`, relative to the same model on tdep, S/N 80–200, single / NIRSpec): noda −0.13 /
+  −0.17; mai33 +0.07 / −0.05; hb343 +0.02 / −0.05; ch2p15 +0.03 / +0.01; ch2m15 −0.02 / −0.01. Part of the noda shift
+  comes from near-zero 3.4 µm signals: without ΔA the tdep wing template leaves little, and 9–11 % of noda rows sit at
+  a moment clip bound against 3–4 % for tdep. The ΔA systematic (0.13–0.17) is close to the 0.20 target, larger than
+  the −0.10 / +0.14 that motivated skipping the pure-aromatic neutral MLMD; that decision may need revisiting.
+
+### Reframed results (coordinator decision 3)
+
+1. f_aliph: 3.4/3.3 alone carries an excitation bias (p95 ≈ 0.10, r(f̂, E) ≈ +0.9); the 3.3 µm band shape (c33, w33)
+   cuts it to p95 0.03–0.05 without noise and at NIRSpec. W3 or MIRI ratios help less than c33 on the PAH-only bands
+   used here.
+2. CH2 vs CH3, two tiers: classification at SPHEREx R = 35 for bright targets (AUC ≥ 0.85 from f ≈ 0.10 at S/N ≥ 80);
+   η_CH2 regression only at NIRSpec, and only at f_aliph 0.15–0.20 (RMSE 0.18–0.20; robust at 0.20, S/N ≥ 80).
+3. ΔA is the largest rule systematic for η (0.13–0.17).
 
 ## Figures
 

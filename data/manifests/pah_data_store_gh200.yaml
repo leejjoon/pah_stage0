@@ -254,3 +254,23 @@ packages:
     size: 10761137412
     origin: local
     content: "SPHEREx Stage 1 Phase 1 (feat-spherex-aliph) cation MLMD, trajectories, frames every 10 fs; manifest data/manifests/aliph_cation_mlmd_v1.yaml"
+  - file: spherex_s1_phase23_v1-2026-12-14.tgz
+    sha256: bea3c0f6168e4a0f76fb9d1ac52f0ec54547e704ce3e6abf9b0ce48e341c1fce
+    size: 40557665
+    origin: local
+    content: "SPHEREx Stage 1 Phases 2-3 (feat-spherex-aliph) v2 feature tables; superseded by spherex_s1_phase23_v1-2026-12-14b.tgz; manifest data/manifests/spherex_s1_phase23_v1.yaml"
+  - file: spherex_s1_phase23_v1-2026-12-14b.tgz
+    sha256: 369173e1392d477b88e757f9dc84972200957b943ce7f3fd5ad665b239ac727a
+    size: 39897858
+    origin: local
+    content: "SPHEREx Stage 1 Phases 2-3 (feat-spherex-aliph) v2b feature tables, labels, template and gate results for Phases 4-5 on z2mini (current); manifest data/manifests/spherex_s1_phase23_v1.yaml"
+# Off-site copies on the user's MinIO server (user request 2026-12-13; d1/minio_put.py put + verify: every object
+# downloaded again and its sha256 compared with the store sidecar, ALL_VERIFIED 2026-12-14). Endpoint and keys: ~/.env
+# (MINIO_*), not recorded here. The z2mini mirror excludes *_mlmd_traj_*, so these were store-only before.
+minio_copies:
+  - minio:pah/store_traj/cation_mlmd_traj_T300_v1-2026-11-26.tgz
+  - minio:pah/store_traj/cation_mlmd_traj_T600_v1-2026-11-26.tgz
+  - minio:pah/store_traj/cation_mlmd_traj_T900_v1-2026-11-26.tgz
+  - minio:pah/store_traj/aliph_cation_mlmd_traj_T300_v1-2026-12-12.tgz
+  - minio:pah/store_traj/aliph_cation_mlmd_traj_T600_v1-2026-12-12.tgz
+  - minio:pah/store_traj/aliph_cation_mlmd_traj_T900_v1-2026-12-12.tgz

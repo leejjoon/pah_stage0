@@ -1,5 +1,10 @@
 # Gates S2 and S3 of SPHEREx Stage 1 Phase 3 (SPHEREX_STAGE1_PLAN.md) from slice/measure_spherex.py tables.
-#   python slice/spherex_gates.py <phase2 dir> <out dir>
+#   python slice/spherex_gates.py <phase2 dir> <out dir> [feature suffix, e.g. _v2]
+# Version 2 (2026-12-14; suffix _v2 = slice/measure_spherex.py v2 tables): S2 adds the excitation-corrected inverse
+#   calibrations rl = a + b f + c . z with z = (c33, w33) "inv_c33", (c33, log Slin_33/IW3) "inv_m2" (+ WISE W3),
+#   (c33, log Slin_33/I112, log I77/I112) "inv_m3" (+ MIRI); S3 drops the f_aliph = 0.02 cell (f_target < 0.03, plan:
+#   eta is undefined at f -> 0) from training and scoring, and writes cross_bias_net (variant shift relative to the same
+#   pooled model on tdep in the same cell; cross_bias includes that model's own bias).
 # Inputs in <phase2 dir>: pop_v5_ch2_ch3_labels.csv, feat_main_tdep.csv, feat_main_var.csv, pop_s3grid_labels.csv,
 # feat_s3_all.csv.
 # f_aliph estimator (frozen before the gate is read; PySR comes in Phase 4): per (mode, S/N), ordinary least squares on
@@ -31,7 +36,8 @@ from sklearn.model_selection import GroupKFold, cross_val_predict
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
-P, OUT = sys.argv[1], sys.argv[2]; os.makedirs(OUT, exist_ok=True)
+P, OUT = sys.argv[1], sys.argv[2]; os.makedirs(OUT, exist_ok=True); SUF = sys.argv[3] if len(sys.argv) > 3 else ""
+V2 = SUF.startswith("_v2"); FMIN = 0.03 if V2 else -1.0
 fl = lambda x: float(x) if x not in ("", "nan") else np.nan
 SNRS = (0.0, 20.0, 30.0, 50.0, 80.0, 200.0); MODES = ("single", "dither", "nirspec")
 ETAF = ["A34", "lam34", "W351", "lam33", "rl", "rf"]
@@ -43,7 +49,11 @@ def load(path, labels):
     for r in csv.DictReader(open(path)):
         d = {k: (v if k in ("variant", "mode", "split") else fl(v)) for k, v in r.items()}
         lb = L[int(d["pop"])]
-        d["rl"] = d["Slin_34"] / d["Slin_33"]; d["rraw"] = d["Slin_34_raw"] / d["Slin_33"]; d["rf"] = d["Sfit_34"] / d["Sfit_33"] if d["Sfit_33"] > 0 else np.nan
+        d["rl"] = d["Slin_34"] / d["Slin_33"]
+        if "IW3" in d:
+            lg = lambda a, b: float(np.log10(a / b)) if a > 0 and b > 0 else np.nan
+            d["l33w3"] = lg(d["Slin_33"], d["IW3"]); d["l33112"] = lg(d["Slin_33"], d["I112"]); d["l77112"] = lg(d["I77"], d["I112"])
+        d["rraw"] = d["Slin_34_raw"] / d["Slin_33"]; d["rf"] = d["Sfit_34"] / d["Sfit_33"] if d["Sfit_33"] > 0 else np.nan
         d.update(f_aliph=fl(lb["f_aliph"]), eta=fl(lb["eta_CH2"]), f_target=fl(lb["f_aliph_target"]),
                  cell=lb.get("cell", ""), eta_set=lb.get("eta_set", ""), E=fl(lb["E_eV"]))
         rows.append(d)
@@ -56,7 +66,7 @@ def Xs(rows, cols):
 
 log = []
 Pr = lambda *a: (print(*a, flush=True), log.append(" ".join(str(x) for x in a)))
-main = load(f"{P}/feat_main_tdep.csv", f"{P}/pop_v5_ch2_ch3_labels.csv") + load(f"{P}/feat_main_var.csv", f"{P}/pop_v5_ch2_ch3_labels.csv")
+main = load(f"{P}/feat_main_tdep{SUF}.csv", f"{P}/pop_v5_ch2_ch3_labels.csv") + load(f"{P}/feat_main_var{SUF}.csv", f"{P}/pop_v5_ch2_ch3_labels.csv")
 G = defaultdict(list)
 for r in main:
     G[(r["variant"], r["mode"], r["snr"], r["split"])].append(r)
@@ -67,14 +77,18 @@ coef = {}; s2 = []
 for m in MODES:
     for snr in SNRS:
         tr = [r for r in G[("tdep", m, snr, "train")] if all(np.isfinite([r[c] for c in EST["multi"]]))]
-        for en, cols in list(EST.items()) + [("inv", ["rl"]), ("inv_lam33", ["rl", "lam33"]), ("inv_self", ["rl"])]:
+        INV = [("inv", ["rl"]), ("inv_lam33", ["rl", "lam33"]), ("inv_self", ["rl"])]
+        if V2:
+            INV += [("inv_c33", ["rl", "c33", "w33"]), ("inv_m2", ["rl", "c33", "l33w3"]), ("inv_m3", ["rl", "c33", "l33112", "l77112"])]
+            tr = [r for r in tr if all(np.isfinite([r[c] for c in ("c33", "w33", "l33w3", "l33112", "l77112")]))]
+        for en, cols in list(EST.items()) + INV:
             y = np.array([r["f_aliph"] for r in tr])
             if en == "inv_self":
                 pass                                                                  # calibrated per variant below
             elif en.startswith("inv"):                                                # classical calibration: rl = a + b f (+ c lam33), inverted
                 Z = np.column_stack([y] + [[r[c] for r in tr] for c in cols[1:]]); cal = LinearRegression().fit(Z, [r["rl"] for r in tr])
                 mdl = type("Inv", (), {"predict": staticmethod(lambda X, cal=cal: (X[:, 0] - cal.intercept_ - (X[:, 1:] @ cal.coef_[1:] if X.shape[1] > 1 else 0)) / cal.coef_[0])})
-                coef[f"{m}|{snr:g}|{en}"] = dict(cols=cols, calib="rl = a + b f" + (" + c lam33" if len(cols) > 1 else ""), coef=cal.coef_.tolist(), intercept=float(cal.intercept_))
+                coef[f"{m}|{snr:g}|{en}"] = dict(cols=cols, calib="rl = a + b f" + "".join(f" + c_{c} {c}" for c in cols[1:]), coef=cal.coef_.tolist(), intercept=float(cal.intercept_))
             else:
                 X = Xs(tr, cols); mdl = LinearRegression().fit(X, y); coef[f"{m}|{snr:g}|{en}"] = dict(cols=cols, coef=mdl.coef_.tolist(), intercept=float(mdl.intercept_))
             for v in ("tdep", "hb343", "noda", "mai33"):
@@ -97,7 +111,7 @@ with open(f"{OUT}/gate_s2.tsv", "w") as fo:
         fo.write("\t".join(f"{r[c]:.5g}" if isinstance(r[c], float) else str(r[c]) for c in k) + "\n")
 Pr("Gate S2 (held-out pure-aromatic controls; f_hat median / p95; pass |median| < 0.005 and p95 < 0.02 at S/N 30):")
 for r in s2:
-    if r["snr"] in (0.0, 30.0, 80.0, 200.0) and (r["estimator"] in ("inv", "inv_lam33", "inv_self") or r["variant"] == "tdep"):
+    if r["snr"] in (0.0, 30.0, 80.0, 200.0) and (r["estimator"].startswith("inv") or r["variant"] == "tdep"):
         ok = abs(r["bias_median"]) < 0.005 and r["p95"] < 0.02
         Pr(f"  {r['mode']:7s} S/N {r['snr']:>3.0f} {r['estimator']:5s} {r['variant']:6s} n={r['n_ctrl']:3d}: median {r['bias_median']:+.4f}, "
            f"p95 {r['p95']:.4f} (p95 - median {r['spread']:.4f}), p05 {r['p05']:+.4f}, r(f_hat, E) {r['r_E']:+.2f}; f_aliph RMSE on aliphatic held-out {r['rmse_all']:.4f}"
@@ -116,10 +130,11 @@ for m in MODES:
         Pr(f"  {m:7s} S/N {snr:>3.0f}: RMSE {eta_main[-1][2]:.3f} (null {eta_main[-1][3]:.3f}, n {len(ho)})")
 
 # ------------------------------------------------------------------ Gate S3
-s3rows = load(f"{P}/feat_s3_all.csv", f"{P}/pop_s3grid_labels.csv")
+s3rows = load(f"{P}/feat_s3_all{SUF}.csv", f"{P}/pop_s3grid_labels.csv")
 S = defaultdict(list)
 for r in s3rows:
     S[(r["variant"], r["mode"], r["snr"], int(r["cell"]))].append(r)
+s3rows = [r for r in s3rows if r["f_target"] >= FMIN]
 cells = sorted({int(r["cell"]) for r in s3rows})
 fcell = {c: np.median([r["f_aliph"] for r in s3rows if int(r["cell"]) == c and r["variant"] == "tdep"]) for c in cells}
 ftgt = {c: np.median([r["f_target"] for r in s3rows if int(r["cell"]) == c]) for c in cells}
@@ -173,6 +188,9 @@ for out in res:                                                                 
     uni = [r for r in S[(out["variant"], out["mode"], out["snr"], out["cell"])] if r["eta_set"] == "uniform" and all(np.isfinite([r[k] for k in ETAF]))]
     pe = np.clip(pooled[(out["mode"], out["snr"])][1].predict(Xs(uni, SHAPE)), 0, 1); ye = np.array([r["eta"] for r in uni])
     out["cross_bias"] = float(np.mean(pe - ye)) if out["variant"] != "tdep" else 0.0
+    ut = [r for r in S[("tdep", out["mode"], out["snr"], out["cell"])] if r["eta_set"] == "uniform" and all(np.isfinite([r[k] for k in ETAF]))]
+    pt = np.clip(pooled[(out["mode"], out["snr"])][1].predict(Xs(ut, SHAPE)), 0, 1)
+    out["cross_bias_net"] = out["cross_bias"] - float(np.mean(pt - np.array([r["eta"] for r in ut]))) if out["variant"] != "tdep" else 0.0
 with open(f"{OUT}/gate_s3.tsv", "w") as fo:
     k = list(res[0]); fo.write("\t".join(k) + "\n")
     for r in res:

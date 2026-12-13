@@ -25,6 +25,7 @@ packages:
     content: "86 gap-fill cations: trajectories at 300 K, frames every 10 fs"
     locations:
       - gh200:~/projects/pah-data/aliph_cation_mlmd_traj_T300_v1-2026-12-12.tgz   # store copy 2026-12-12: sidecar + SHA256SUMS, sha256 -c OK, chmod 400
+      - minio:pah/store_traj/aliph_cation_mlmd_traj_T300_v1-2026-12-12.tgz   # off-site copy 2026-12-14 (d1/minio_put.py; download + sha256 verified)
       - gh200:/var/tmp/jjlee-pah/spherex_s1/pack/aliph_cation_mlmd_traj_T300_v1-2026-12-12.tgz   # working copy (NVMe, no backup)
       - gh200 store only (trajectory package; z2mini mirror.sh should exclude '*_mlmd_traj_*', coordinator 2026-12-12 item 4; not changed from gh200)
   - file: aliph_cation_mlmd_traj_T600_v1-2026-12-12.tgz
@@ -34,6 +35,7 @@ packages:
     content: "86 gap-fill cations: trajectories at 600 K, frames every 10 fs"
     locations:
       - gh200:~/projects/pah-data/aliph_cation_mlmd_traj_T600_v1-2026-12-12.tgz   # store copy 2026-12-12: sidecar + SHA256SUMS, sha256 -c OK, chmod 400
+      - minio:pah/store_traj/aliph_cation_mlmd_traj_T600_v1-2026-12-12.tgz   # off-site copy 2026-12-14 (d1/minio_put.py; download + sha256 verified)
       - gh200:/var/tmp/jjlee-pah/spherex_s1/pack/aliph_cation_mlmd_traj_T600_v1-2026-12-12.tgz   # working copy (NVMe, no backup)
       - gh200 store only (trajectory package; z2mini mirror.sh should exclude '*_mlmd_traj_*', coordinator 2026-12-12 item 4; not changed from gh200)
   - file: aliph_cation_mlmd_traj_T900_v1-2026-12-12.tgz
@@ -43,6 +45,7 @@ packages:
     content: "86 gap-fill cations: trajectories at 900 K, frames every 10 fs"
     locations:
       - gh200:~/projects/pah-data/aliph_cation_mlmd_traj_T900_v1-2026-12-12.tgz   # store copy 2026-12-12: sidecar + SHA256SUMS, sha256 -c OK, chmod 400
+      - minio:pah/store_traj/aliph_cation_mlmd_traj_T900_v1-2026-12-12.tgz   # off-site copy 2026-12-14 (d1/minio_put.py; download + sha256 verified)
       - gh200:/var/tmp/jjlee-pah/spherex_s1/pack/aliph_cation_mlmd_traj_T900_v1-2026-12-12.tgz   # working copy (NVMe, no backup)
       - gh200 store only (trajectory package; z2mini mirror.sh should exclude '*_mlmd_traj_*', coordinator 2026-12-12 item 4; not changed from gh200)
 # 2 fs raw frames, archived to the user's MinIO server on 2026-12-13 (user request; d1/aliph_raw2fs_minio.sh + d1/minio_put.py,

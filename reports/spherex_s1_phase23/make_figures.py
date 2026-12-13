@@ -16,6 +16,7 @@ import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "slice"))
 import measure_spherex as ms
+ms.V1 = True                                         # these figures use the version 1 tables and template_v1.json
 
 P, OUT = sys.argv[1], sys.argv[2]; os.makedirs(OUT, exist_ok=True)
 RES = os.path.join(os.path.dirname(__file__), "results")
