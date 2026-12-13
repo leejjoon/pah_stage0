@@ -45,3 +45,29 @@ packages:
       - gh200:~/projects/pah-data/aliph_cation_mlmd_traj_T900_v1-2026-12-12.tgz   # store copy 2026-12-12: sidecar + SHA256SUMS, sha256 -c OK, chmod 400
       - gh200:/var/tmp/jjlee-pah/spherex_s1/pack/aliph_cation_mlmd_traj_T900_v1-2026-12-12.tgz   # working copy (NVMe, no backup)
       - gh200 store only (trajectory package; z2mini mirror.sh should exclude '*_mlmd_traj_*', coordinator 2026-12-12 item 4; not changed from gh200)
+# 2 fs raw frames, archived to the user's MinIO server on 2026-12-13 (user request; d1/aliph_raw2fs_minio.sh + d1/minio_put.py,
+# code: working tree on feat-spherex-aliph after cc75486, commit pending). Uploaded with x-amz-meta-sha256 and a .sha256 sidecar
+# object; verified by downloading every object again and comparing sha256 (ALL_VERIFIED 2026-12-13). Endpoint and keys: ~/.env
+# (MINIO_*), not recorded here. tar + zstd -3; inner SHA256SUMS + README.txt per package.
+raw2fs_packages:
+  - file: aliph_cation_mlmd_raw2fs_T300_v1-2026-12-13.tar.zst
+    sha256: 0d87ee991e64c67ad358442095c786713fb1a42537e0046a471de806506230a8
+    size: 11180543417
+    content: "27 chiral cations (cation_mlmd_v2 rerun) x 8 replicas, 300 K: raw npz, frames every 2 fs + 2 fs dipole, timing json"
+    locations:
+      - minio:pah/aliph_mlmd_raw2fs/aliph_cation_mlmd_raw2fs_T300_v1-2026-12-13.tar.zst   # verified 2026-12-13 (download + sha256)
+      - gh200:/var/tmp/jjlee-pah/spherex_s1/pack/raw2fs/aliph_cation_mlmd_raw2fs_T300_v1-2026-12-13.tar.zst   # working copy (NVMe, no backup)
+  - file: aliph_cation_mlmd_raw2fs_T600_v1-2026-12-13.tar.zst
+    sha256: c58ae0f72a8fa86d68ef93d5122ed21e4bd63c0fc52cd4d04cde97dbe15f1bfd
+    size: 11175169350
+    content: "27 chiral cations (cation_mlmd_v2 rerun) x 8 replicas, 600 K: raw npz, frames every 2 fs + 2 fs dipole, timing json"
+    locations:
+      - minio:pah/aliph_mlmd_raw2fs/aliph_cation_mlmd_raw2fs_T600_v1-2026-12-13.tar.zst   # verified 2026-12-13 (download + sha256)
+      - gh200:/var/tmp/jjlee-pah/spherex_s1/pack/raw2fs/aliph_cation_mlmd_raw2fs_T600_v1-2026-12-13.tar.zst   # working copy (NVMe, no backup)
+  - file: aliph_cation_mlmd_raw2fs_T900_v1-2026-12-13.tar.zst
+    sha256: 8b6f0e7f92169b75856d9841472084cbd50a0226c8c3146739cccbb9e3ea23d4
+    size: 11178624602
+    content: "27 chiral cations (cation_mlmd_v2 rerun) x 8 replicas, 900 K: raw npz, frames every 2 fs + 2 fs dipole, timing json"
+    locations:
+      - minio:pah/aliph_mlmd_raw2fs/aliph_cation_mlmd_raw2fs_T900_v1-2026-12-13.tar.zst   # verified 2026-12-13 (download + sha256)
+      - gh200:/var/tmp/jjlee-pah/spherex_s1/pack/raw2fs/aliph_cation_mlmd_raw2fs_T900_v1-2026-12-13.tar.zst   # working copy (NVMe, no backup)

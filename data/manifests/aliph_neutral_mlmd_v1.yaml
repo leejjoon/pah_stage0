@@ -45,3 +45,29 @@ packages:
       - gh200:~/projects/pah-data/aliph_neutral_mlmd_traj_T900_v1-2026-12-12.tgz   # store copy 2026-12-12: sidecar + SHA256SUMS, sha256 -c OK, chmod 400
       - gh200:/var/tmp/jjlee-pah/spherex_s1/pack/aliph_neutral_mlmd_traj_T900_v1-2026-12-12.tgz   # working copy (NVMe, no backup)
       - gh200 store only (trajectory package; z2mini mirror.sh should exclude '*_mlmd_traj_*', coordinator 2026-12-12 item 4; not changed from gh200)
+# 2 fs raw frames, archived to the user's MinIO server on 2026-12-13 (user request; d1/aliph_raw2fs_minio.sh + d1/minio_put.py,
+# code: working tree on feat-spherex-aliph after cc75486, commit pending). Uploaded with x-amz-meta-sha256 and a .sha256 sidecar
+# object; verified by downloading every object again and comparing sha256 (ALL_VERIFIED 2026-12-13). Endpoint and keys: ~/.env
+# (MINIO_*), not recorded here. tar + zstd -3; inner SHA256SUMS + README.txt per package.
+raw2fs_packages:
+  - file: aliph_neutral_mlmd_raw2fs_T300_v1-2026-12-13.tar.zst
+    sha256: ab876c59bd1467ba3bea65b8ccad515120f972b04d1c886c5b88ca72cc831fb0
+    size: 44348460240
+    content: "104 neutrals x 8 replicas, 300 K: raw npz, frames every 2 fs + 2 fs dipole, timing json"
+    locations:
+      - minio:pah/aliph_mlmd_raw2fs/aliph_neutral_mlmd_raw2fs_T300_v1-2026-12-13.tar.zst   # verified 2026-12-13 (download + sha256)
+      - gh200:/var/tmp/jjlee-pah/spherex_s1/pack/raw2fs/aliph_neutral_mlmd_raw2fs_T300_v1-2026-12-13.tar.zst   # working copy (NVMe, no backup)
+  - file: aliph_neutral_mlmd_raw2fs_T600_v1-2026-12-13.tar.zst
+    sha256: 687ef6a5b4af0e21d01f7e7be2589d6de3561275abb95ff3577d8b8e5142c990
+    size: 44326758396
+    content: "104 neutrals x 8 replicas, 600 K: raw npz, frames every 2 fs + 2 fs dipole, timing json"
+    locations:
+      - minio:pah/aliph_mlmd_raw2fs/aliph_neutral_mlmd_raw2fs_T600_v1-2026-12-13.tar.zst   # verified 2026-12-13 (download + sha256)
+      - gh200:/var/tmp/jjlee-pah/spherex_s1/pack/raw2fs/aliph_neutral_mlmd_raw2fs_T600_v1-2026-12-13.tar.zst   # working copy (NVMe, no backup)
+  - file: aliph_neutral_mlmd_raw2fs_T900_v1-2026-12-13.tar.zst
+    sha256: 570fe138fca70c7e9fe03d051fc207c7816cec9c4c1619bc727593ff480bb725
+    size: 44339036792
+    content: "104 neutrals x 8 replicas, 900 K: raw npz, frames every 2 fs + 2 fs dipole, timing json"
+    locations:
+      - minio:pah/aliph_mlmd_raw2fs/aliph_neutral_mlmd_raw2fs_T900_v1-2026-12-13.tar.zst   # verified 2026-12-13 (download + sha256)
+      - gh200:/var/tmp/jjlee-pah/spherex_s1/pack/raw2fs/aliph_neutral_mlmd_raw2fs_T900_v1-2026-12-13.tar.zst   # working copy (NVMe, no backup)
