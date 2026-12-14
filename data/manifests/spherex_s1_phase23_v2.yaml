@@ -1,0 +1,23 @@
+# Data manifest (CLAUDE.md, "Closing out a compute campaign and archiving")
+dataset: spherex_s1_phase23_v2
+description: >
+  SPHEREx Stage 1 Phases 2-3 rerun on d1/tdep_rules_aliph_v2.csv (two-stage rules: q0 dA pinned on 28 aromatic-neutral
+  MLMD; coordinator 2026-12-14 11:18 KST) with the v2b extractors, for Phases 4-5 (PySR, Orion Bar) on z2mini: feature
+  tables of the 3,000 main populations (tdep + 7 rule variants, incl. the new da_p25 / da_m25 = dA x 1.25 / x 0.75) and
+  of the 1,050 Gate S3 populations, labels, the rebuilt wing template, Gate S2 / S3 results and the rule tables used.
+  Supersedes spherex_s1_phase23_v1-2026-12-14b (version 1 rules) for Phases 4-5.
+sha256: 5ab687d6dbf94d904d38958f3018e489c595ac6de9adc6ebfe08ff2b25ecd88d   # spherex_s1_phase23_v2-2026-12-14.tgz
+size: 51.0 MB (174 MB unpacked)
+files: spherex_s1_phase23_v2-2026-12-14/SHA256SUMS inside the tarball (15 files); README.txt gives contents and variants
+left_out: emission_spherex_v2.h5 (3.6 GB), pop_v5_ch2_ch3.h5, pop_s3grid.h5 (kept in gh200:/var/tmp/jjlee-pah/spherex_s1/phase2_v2/,
+  rebuildable from the code)
+code: 0907c67 on feat-spherex-aliph (slice/emission.py, populations.py, measure_spherex.py v2b, spherex_gates.py;
+  d1/tdep_rules_aliph_v2.csv); figures by reports/spherex_s1_phase23/make_figures.py at the commit that adds this manifest
+produced: 2026-12-14 on gh200 (container C), /var/tmp/jjlee-pah/spherex_s1/phase2_v2/run_v2.sh, then
+  python slice/spherex_gates.py <phase2_v2 dir> reports/spherex_s1_phase23/results_v2rules _v2b
+settings: SPHEREx Band 4/5 (R 35 / 110, 17 + 17 channels), single and 4x dither; NIRSpec R 2700; S/N 0, 20, 30, 50, 80, 200
+locations:
+  - gh200:~/projects/pah-data/spherex_s1_phase23_v2-2026-12-14.tgz   # sidecar + SHA256SUMS, sha256 -c OK (63 entries), chmod 400
+  - gh200:/var/tmp/jjlee-pah/spherex_s1/pack/   # working copy (NVMe, no backup)
+  - z2mini:~/projects/pah-data-mirror/   # pending: z2mini pulls with its mirror.sh
+record: reports/spherex_s1_phase23/README.md §6

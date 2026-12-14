@@ -169,3 +169,23 @@ cations pin q1. It also makes φ per charge: q0 takes the aromatic-neutral shape
    mostly P3. Putting the aromatic-neutral shape into the joint fit makes CH3_hi and dA_P3 degenerate.
 3. **Re-run Phase 2/3 only after a decision.** The v2b gates used the v1 table, so the neutral rows of S2/S3 carry this
    bias in their aromatic and methyl populations.
+
+## 5. Decision (coordinator 2026-12-14 11:18): `tdep_rules_aliph_v2.csv`
+
+The coordinator chose a two-stage fit that pins q0 on the aromatic neutrals:
+- step B1 fits dA_P1..P3 on the 28 aromatic neutrals alone;
+- step B2 fits the CH3 and CH2 g with dA fixed;
+- q1 is unchanged.
+
+This answers open items 1 and 2. The table, its derivation and its closure are in `d1/tdep_rules_aliph_v2.md`. The
+inputs are `results/rules_v2_*` and `results/tdep_rules_aliph_v2_L5.csv`, and the code is commit `0907c67`.
+
+q0 3.4_b closure at 300 / 600 / 900 K:
+
+| q0 carrier | v2 | v1 |
+|---|---|---|
+| aromatic | 0.97 / 0.89 / 0.98 | 2.52 / 1.27 / 1.10 |
+| CH3 | 0.97 / 0.95 / 0.97 | 1.08 / 1.09 / 1.09 |
+| CH2 | 0.92 / 0.97 / 0.98 | 0.96 / 1.00 / 1.00 |
+
+Item 3, the Phase 2–3 rerun on v2, is in `reports/spherex_s1_phase23/README.md` §6.

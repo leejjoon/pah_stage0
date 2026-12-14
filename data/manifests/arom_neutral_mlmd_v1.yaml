@@ -6,7 +6,7 @@ description: >
   64 ps NVE, 0.5 fs step, dipole every 2 fs, frames every 10 fs; 672/672 replicas intact. Pins the neutral 3.4 um
   residual background dA (reports/spherex_s1_arom_neutral/README.md). One package: trajectories (10 fs frames),
   v8 harmonic refs, 2 fs dipoles, Rule B1 spectra (L16, L5), band integrals, QA table, logs, pod checksums.
-code: working tree on feat-spherex-aliph after da1241c (d1/neutral_arom_select.py, d1/mlmd_polar.py with checkpoints, d1/neutral_aliph_worker.sh, d1/runpod/runpod_ctl_arom{,_h100}.sh, d1/neutral_arom_dA.py, d1/aliph_rules_fit.py --arom-neutral); commit pending
+code: 0907c67 on feat-spherex-aliph (d1/neutral_arom_select.py, d1/mlmd_polar.py with checkpoints, d1/neutral_aliph_worker.sh, d1/runpod/runpod_ctl_arom{,_h100}.sh, d1/neutral_arom_dA.py, d1/aliph_rules_fit.py --arom-neutral)
 produced: >
   2026-12-13..14. gh200 GPU0/1 (8 largest species; d1/neutral_aliph_mlmd.sh --frames-fs 10), RunPod L40S pods arom-p0..p7
   (20 species) and RunPod H100 pods arom-p8..p11 (C100H26_7494, C94H24_3211, C84H24_6508, C78H22_6581, moved from a shared

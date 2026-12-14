@@ -1,5 +1,8 @@
 # Figures for the SPHEREx Stage 1 Phases 2-3 failure report (reports/spherex_s1_phase23/README.md).
-#   apptainer exec <C_cpu.sif> python reports/spherex_s1_phase23/make_figures.py <phase2 dir> <out dir>
+#   apptainer exec <C_cpu.sif> python reports/spherex_s1_phase23/make_figures.py <phase2 dir> <out dir> [<suffix> <results dir>]
+#   Without a suffix: the version 1 tables (feat_*.csv, template_v1.json, measure_spherex V1) and results/. With e.g.
+#   "_v2b results_v2rules": feat_*_v2b.csv, template_v2b.json, the v2b extractors and that results dir (gate outputs of
+#   spherex_gates.py; variant_shift_net.tsv is written there). mlmd_r35_check.tsv is always read from results/.
 # Reads the Phase 2 populations and measurement tables, results/ of this report; writes fig_*.png:
 #   fig_spectra      median 3.0-3.7 um spectra of pure-aromatic, pure-CH3 and pure-CH2 populations, native and at R = 35
 #   fig_measure      the two extractors on one population at S/N 30 (single pointing)
@@ -16,17 +19,18 @@ import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "slice"))
 import measure_spherex as ms
-ms.V1 = True                                         # these figures use the version 1 tables and template_v1.json
-
 P, OUT = sys.argv[1], sys.argv[2]; os.makedirs(OUT, exist_ok=True)
-RES = os.path.join(os.path.dirname(__file__), "results")
+SUF = sys.argv[3] if len(sys.argv) > 3 else ""
+ms.V1 = not SUF                                      # version 1 tables and template_v1.json unless a suffix is given
+RES0 = os.path.join(os.path.dirname(__file__), "results")
+RES = os.path.join(os.path.dirname(__file__), sys.argv[4]) if len(sys.argv) > 4 else RES0
 GREY, BLUE, ORANGE, GREEN, PURPLE, RED = "#8a8f98", "#2a6fdb", "#d9822b", "#2f9e66", "#8e5cc7", "#c94a4a"
 MODEC = {"single": BLUE, "dither": GREEN, "nirspec": ORANGE}
 plt.rcParams.update({"font.size": 9.5, "axes.spines.top": False, "axes.spines.right": False, "axes.grid": True,
                      "grid.color": "#e6e6e6", "grid.linewidth": 0.6, "legend.frameon": False})
 fl = lambda x: float(x) if x not in ("", "nan") else np.nan
 ms.setup(["single", "dither", "nirspec"])
-T = json.load(open(f"{P}/template_v1.json")); ms.TEMPL.update({m: np.array(T[m]) for m in T})
+T = json.load(open(f"{P}/template{SUF or '_v1'}.json")); ms.TEMPL.update({m: np.array(T[m]) for m in T})
 FW35 = 3.45 / 35.0
 
 
@@ -132,7 +136,7 @@ ax[0].set_xticks(xpos); ax[0].set_xticklabels(["noise-\nfree"] + [str(s) for s i
 ax[0].set_ylabel("f̂_aliph on pure-aromatic controls"); ax[0].set_title("(a) false aliphatic fraction vs S/N (inverse calibration)")
 ax[0].legend(fontsize=7.5, ncol=2, loc="lower right", bbox_to_anchor=(1, 0.14))
 rows = []
-for r in csv.DictReader(open(f"{P}/feat_main_tdep.csv")):
+for r in csv.DictReader(open(f"{P}/feat_main_tdep{SUF}.csv")):
     if r["mode"] == "single" and r["snr"] == "0" and r["split"] == "held":
         rows.append(r)
 lab = {int(r["pop"]): r for r in Lm}
@@ -143,7 +147,9 @@ ax[1].axhline(0, color="#555", lw=0.7); ax[1].axhspan(-0.02, 0.02, color=RED, al
 ax[1].set_xlabel("mean absorbed photon energy E (eV)"); ax[1].set_ylabel("f̂_aliph (true value 0)")
 ax[1].set_title(f"(b) controls, single, noise-free: r(f̂, E) = {np.corrcoef(fh, E)[0, 1]:+.2f}")
 plt.colorbar(sc, ax=ax[1], fraction=0.05, label="log10 Nc")
-for v, col in (("tdep", BLUE), ("noda", GREY), ("hb343", ORANGE), ("mai33", PURPLE)):
+for v, col in (("tdep", BLUE), ("noda", GREY), ("hb343", ORANGE), ("mai33", PURPLE), ("da_p25", "#1b7f8c"), ("da_m25", "#7fc4cc")):
+    if not any(r["variant"] == v for r in s2):
+        continue
     rr = sorted([r for r in s2 if r["mode"] == "single" and r["estimator"] == "inv_self" and r["variant"] == v], key=lambda r: snrs.index(int(r["snr"])))
     ax[2].plot(xpos, [r["spread"] for r in rr], "-o", color=col, ms=5, label=v + (" (no ΔA)" if v == "noda" else ""))
 ax[2].axhline(0.02, color=RED, lw=1.2); ax[2].text(5.05, 0.026, "spread allowed by the gate", color=RED, fontsize=8.5, ha="right")
@@ -153,7 +159,7 @@ ax[2].legend(fontsize=8.5); ax[2].set_ylim(0, None)
 fig.tight_layout(); save(fig, "fig_s2")
 
 # ---------------------------------------------------------------- fig_root
-mr = [r for r in csv.DictReader(open(f"{RES}/mlmd_r35_check.tsv"), delimiter="\t") if r["R"] == "35"]
+mr = [r for r in csv.DictReader(open(f"{RES0}/mlmd_r35_check.tsv"), delimiter="\t") if r["R"] == "35"]
 fig, ax = plt.subplots(1, 2, figsize=(13, 4.2), sharey=True)
 for j, q in enumerate(("0", "1")):
     a = ax[j]
@@ -186,7 +192,7 @@ from sklearn.preprocessing import StandardScaler
 ETAF = ["A34", "lam34", "W351", "lam33", "rl", "rf"]
 labs = {int(r["pop"]): r for r in Ls}
 fs = []
-for r in csv.DictReader(open(f"{P}/feat_s3_all.csv")):
+for r in csv.DictReader(open(f"{P}/feat_s3_all{SUF}.csv")):
     if r["variant"] != "tdep" or r["snr"] not in ("80", "0") or r["mode"] not in ("single", "nirspec"):
         continue
     lb = labs[int(r["pop"])]
@@ -216,11 +222,12 @@ save(fig, "fig_s3_scatter")
 
 # ---------------------------------------------------------------- fig_variants
 s3 = [{k: (v if k in ("variant", "mode") else fl(v)) for k, v in r.items()} for r in csv.DictReader(open(f"{RES}/gate_s3.tsv"), delimiter="\t")]
-VC = {"noda": GREY, "mai33": PURPLE, "ch2m15": GREEN, "ch2p15": ORANGE, "hb343": RED}
-VL = {"noda": "noda (no ΔA background)", "mai33": "mai33 (Mai+ 3.3 µm)", "ch2m15": "ch2m15 (CH2 strength −15 %)", "ch2p15": "ch2p15 (CH2 strength +15 %)", "hb343": "hb343 (3.43 µm hot band)"}
+VC = {"noda": GREY, "mai33": PURPLE, "ch2m15": GREEN, "ch2p15": ORANGE, "hb343": RED, "da_p25": "#1b7f8c", "da_m25": "#7fc4cc"}
+VL = {"noda": "noda (no ΔA background)", "mai33": "mai33 (Mai+ 3.3 µm)", "ch2m15": "ch2m15 (CH2 strength −15 %)", "ch2p15": "ch2p15 (CH2 strength +15 %)", "hb343": "hb343 (3.43 µm hot band)",
+      "da_p25": "da_p25 (ΔA × 1.25)", "da_m25": "da_m25 (ΔA × 0.75)"}
 SHAPE = ["A34", "lam34", "W351", "lam33"]
 uni = {}
-for r in csv.DictReader(open(f"{P}/feat_s3_all.csv")):
+for r in csv.DictReader(open(f"{P}/feat_s3_all{SUF}.csv")):
     lb = labs[int(r["pop"])]
     if r["snr"] == "80" and r["mode"] in ("single", "nirspec") and lb["eta_set"] == "uniform":
         x = [fl(r[c]) for c in SHAPE]
@@ -234,7 +241,7 @@ for m in ("single", "nirspec"):
 fig, ax = plt.subplots(1, 2, figsize=(12, 4.0), sharey=True)
 for j, m in enumerate(("single", "nirspec")):
     ax[j].plot(*zip(*selfb[m]), "-", color="#222", lw=2.2, label="tdep itself (the model's own bias)")
-    for v in VC:
+    for v in [v for v in VC if any(r["variant"] == v for r in s3)]:
         rr = sorted([r for r in s3 if r["variant"] == v and r["mode"] == m and r["snr"] == 80.0], key=lambda r: r["cell"])
         ax[j].plot([r["f_real"] for r in rr], [r["cross_bias"] for r in rr], "-o", color=VC[v], ms=4.5, label=VL[v])
     ax[j].axhline(0, color="#555", lw=0.7); ax[j].axhspan(-0.2, 0.2, color=GREY, alpha=0.08, lw=0)
@@ -244,7 +251,7 @@ fig.tight_layout(); save(fig, "fig_variants")
 
 # ---------------------------------------------------------------- variant shifts net of the model's own bias
 U = {}
-for r in csv.DictReader(open(f"{P}/feat_s3_all.csv")):
+for r in csv.DictReader(open(f"{P}/feat_s3_all{SUF}.csv")):
     lb = labs[int(r["pop"])]
     if lb["eta_set"] == "uniform":
         x = [fl(r[c]) for c in SHAPE]
@@ -252,7 +259,7 @@ for r in csv.DictReader(open(f"{P}/feat_s3_all.csv")):
             U.setdefault((r["variant"], r["mode"], r["snr"]), []).append((x, fl(lb["eta_CH2"]), int(lb["cell"])))
 with open(f"{RES}/variant_shift_net.tsv", "w") as fo:
     fo.write("variant\tmode\tsnr\tnet_shift\traw_cross_bias\n")
-    for v in ("noda", "hb343", "mai33", "ch2p15", "ch2m15"):
+    for v in [v for v in ("noda", "hb343", "mai33", "ch2p15", "ch2m15", "da_p25", "da_m25") if any(r["variant"] == v for r in s3)]:
         for m in ("single", "dither", "nirspec"):
             for snr in ("0", "20", "30", "50", "80", "200"):
                 X, y, c = (np.array(z) for z in zip(*U[("tdep", m, snr)])); mdl = make_pipeline(StandardScaler(), LinearRegression()).fit(X, y)

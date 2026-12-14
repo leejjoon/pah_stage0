@@ -1,0 +1,538 @@
+Gate S2 (held-out pure-aromatic controls; f_hat median / p95; pass |median| < 0.005 and p95 < 0.02 at S/N 30):
+  single  S/N   0 multi tdep   n= 84: median +0.0295, p95 0.0742 (p95 - median 0.0447), p05 -0.0139, r(f_hat, E) +0.89; f_aliph RMSE on aliphatic held-out 0.0317
+  single  S/N   0 ratio tdep   n= 84: median +0.0357, p95 0.0851 (p95 - median 0.0494), p05 -0.0051, r(f_hat, E) +0.92; f_aliph RMSE on aliphatic held-out 0.0342
+  single  S/N   0 inv   tdep   n= 84: median -0.0108, p95 0.1115 (p95 - median 0.1224), p05 -0.1120, r(f_hat, E) +0.92; f_aliph RMSE on aliphatic held-out 0.0575
+  single  S/N   0 inv   hb343  n= 84: median -0.0059, p95 0.1335 (p95 - median 0.1394), p05 -0.1115, r(f_hat, E) +0.91; f_aliph RMSE on aliphatic held-out 0.0630
+  single  S/N   0 inv   noda   n= 84: median -0.0818, p95 0.0010 (p95 - median 0.0828), p05 -0.1437, r(f_hat, E) +0.88; f_aliph RMSE on aliphatic held-out 0.0831
+  single  S/N   0 inv   mai33  n= 84: median +0.0061, p95 0.1929 (p95 - median 0.1869), p05 -0.1326, r(f_hat, E) +0.84; f_aliph RMSE on aliphatic held-out 0.0921
+  single  S/N   0 inv   da_p25 n= 84: median +0.0059, p95 0.1351 (p95 - median 0.1292), p05 -0.1040, r(f_hat, E) +0.92; f_aliph RMSE on aliphatic held-out 0.0640
+  single  S/N   0 inv   da_m25 n= 84: median -0.0282, p95 0.0840 (p95 - median 0.1122), p05 -0.1202, r(f_hat, E) +0.91; f_aliph RMSE on aliphatic held-out 0.0560
+  single  S/N   0 inv_lam33 tdep   n= 84: median -0.0104, p95 0.0991 (p95 - median 0.1095), p05 -0.0892, r(f_hat, E) +0.90; f_aliph RMSE on aliphatic held-out 0.0517
+  single  S/N   0 inv_lam33 hb343  n= 84: median -0.0017, p95 0.1306 (p95 - median 0.1323), p05 -0.0884, r(f_hat, E) +0.91; f_aliph RMSE on aliphatic held-out 0.0590
+  single  S/N   0 inv_lam33 noda   n= 84: median -0.0978, p95 -0.0285 (p95 - median 0.0694), p05 -0.1511, r(f_hat, E) +0.69; f_aliph RMSE on aliphatic held-out 0.0976
+  single  S/N   0 inv_lam33 mai33  n= 84: median +0.0246, p95 0.1879 (p95 - median 0.1633), p05 -0.0618, r(f_hat, E) +0.77; f_aliph RMSE on aliphatic held-out 0.0804
+  single  S/N   0 inv_lam33 da_p25 n= 84: median +0.0096, p95 0.1301 (p95 - median 0.1205), p05 -0.0795, r(f_hat, E) +0.92; f_aliph RMSE on aliphatic held-out 0.0597
+  single  S/N   0 inv_lam33 da_m25 n= 84: median -0.0303, p95 0.0656 (p95 - median 0.0958), p05 -0.1008, r(f_hat, E) +0.88; f_aliph RMSE on aliphatic held-out 0.0525
+  single  S/N   0 inv_self tdep   n= 84: median -0.0108, p95 0.1115 (p95 - median 0.1224), p05 -0.1120, r(f_hat, E) +0.92; f_aliph RMSE on aliphatic held-out 0.0575
+  single  S/N   0 inv_self hb343  n= 84: median -0.0138, p95 0.1266 (p95 - median 0.1404), p05 -0.1201, r(f_hat, E) +0.91; f_aliph RMSE on aliphatic held-out 0.0633
+  single  S/N   0 inv_self noda   n= 84: median -0.0073, p95 0.0738 (p95 - median 0.0811), p05 -0.0680, r(f_hat, E) +0.88; f_aliph RMSE on aliphatic held-out 0.0364
+  single  S/N   0 inv_self mai33  n= 84: median -0.0164, p95 0.1641 (p95 - median 0.1805), p05 -0.1503, r(f_hat, E) +0.84; f_aliph RMSE on aliphatic held-out 0.0861
+  single  S/N   0 inv_self da_p25 n= 84: median -0.0117, p95 0.1183 (p95 - median 0.1300), p05 -0.1223, r(f_hat, E) +0.92; f_aliph RMSE on aliphatic held-out 0.0627
+  single  S/N   0 inv_self da_m25 n= 84: median -0.0103, p95 0.1013 (p95 - median 0.1116), p05 -0.1017, r(f_hat, E) +0.91; f_aliph RMSE on aliphatic held-out 0.0522
+  single  S/N   0 inv_c33 tdep   n= 84: median +0.0011, p95 0.0309 (p95 - median 0.0298), p05 -0.0239, r(f_hat, E) +0.14; f_aliph RMSE on aliphatic held-out 0.0208
+  single  S/N   0 inv_c33 hb343  n= 84: median +0.0051, p95 0.0507 (p95 - median 0.0456), p05 -0.0215, r(f_hat, E) +0.38; f_aliph RMSE on aliphatic held-out 0.0237
+  single  S/N   0 inv_c33 noda   n= 84: median -0.0319, p95 0.0053 (p95 - median 0.0372), p05 -0.0533, r(f_hat, E) -0.51; f_aliph RMSE on aliphatic held-out 0.0422
+  single  S/N   0 inv_c33 mai33  n= 84: median +0.0094, p95 0.0742 (p95 - median 0.0648), p05 -0.0205, r(f_hat, E) -0.01; f_aliph RMSE on aliphatic held-out 0.0358
+  single  S/N   0 inv_c33 da_p25 n= 84: median +0.0085, p95 0.0416 (p95 - median 0.0331), p05 -0.0185, r(f_hat, E) +0.29; f_aliph RMSE on aliphatic held-out 0.0232
+  single  S/N   0 inv_c33 da_m25 n= 84: median -0.0069, p95 0.0169 (p95 - median 0.0238), p05 -0.0292, r(f_hat, E) -0.04; f_aliph RMSE on aliphatic held-out 0.0225
+  single  S/N   0 inv_m2 tdep   n= 84: median +0.0004, p95 0.0597 (p95 - median 0.0593), p05 -0.0542, r(f_hat, E) +0.56; f_aliph RMSE on aliphatic held-out 0.0317
+  single  S/N   0 inv_m2 hb343  n= 84: median +0.0064, p95 0.0795 (p95 - median 0.0731), p05 -0.0522, r(f_hat, E) +0.67; f_aliph RMSE on aliphatic held-out 0.0362
+  single  S/N   0 inv_m2 noda   n= 84: median -0.0601, p95 -0.0106 (p95 - median 0.0495), p05 -0.1049, r(f_hat, E) +0.00; f_aliph RMSE on aliphatic held-out 0.0711
+  single  S/N   0 inv_m2 mai33  n= 84: median +0.0271, p95 0.1249 (p95 - median 0.0977), p05 -0.0386, r(f_hat, E) +0.33; f_aliph RMSE on aliphatic held-out 0.0534
+  single  S/N   0 inv_m2 da_p25 n= 84: median +0.0144, p95 0.0830 (p95 - median 0.0686), p05 -0.0451, r(f_hat, E) +0.64; f_aliph RMSE on aliphatic held-out 0.0365
+  single  S/N   0 inv_m2 da_m25 n= 84: median -0.0133, p95 0.0345 (p95 - median 0.0479), p05 -0.0670, r(f_hat, E) +0.45; f_aliph RMSE on aliphatic held-out 0.0341
+  single  S/N   0 inv_m3 tdep   n= 84: median +0.0021, p95 0.0414 (p95 - median 0.0393), p05 -0.0387, r(f_hat, E) +0.44; f_aliph RMSE on aliphatic held-out 0.0250
+  single  S/N   0 inv_m3 hb343  n= 84: median +0.0064, p95 0.0622 (p95 - median 0.0558), p05 -0.0360, r(f_hat, E) +0.59; f_aliph RMSE on aliphatic held-out 0.0286
+  single  S/N   0 inv_m3 noda   n= 84: median -0.0625, p95 -0.0156 (p95 - median 0.0469), p05 -0.0976, r(f_hat, E) -0.34; f_aliph RMSE on aliphatic held-out 0.0705
+  single  S/N   0 inv_m3 mai33  n= 84: median +0.0266, p95 0.1159 (p95 - median 0.0894), p05 -0.0246, r(f_hat, E) +0.31; f_aliph RMSE on aliphatic held-out 0.0507
+  single  S/N   0 inv_m3 da_p25 n= 84: median +0.0136, p95 0.0585 (p95 - median 0.0449), p05 -0.0284, r(f_hat, E) +0.57; f_aliph RMSE on aliphatic held-out 0.0297
+  single  S/N   0 inv_m3 da_m25 n= 84: median -0.0115, p95 0.0239 (p95 - median 0.0353), p05 -0.0468, r(f_hat, E) +0.26; f_aliph RMSE on aliphatic held-out 0.0294
+  single  S/N  30 multi tdep   n=252: median +0.0589, p95 0.0828 (p95 - median 0.0239), p05 +0.0392, r(f_hat, E) +0.66; f_aliph RMSE on aliphatic held-out 0.0407  FAIL
+  single  S/N  30 ratio tdep   n=252: median +0.0634, p95 0.0763 (p95 - median 0.0130), p05 +0.0500, r(f_hat, E) +0.46; f_aliph RMSE on aliphatic held-out 0.0414  FAIL
+  single  S/N  30 inv   tdep   n=252: median +0.0053, p95 0.2167 (p95 - median 0.2114), p05 -0.2128, r(f_hat, E) +0.46; f_aliph RMSE on aliphatic held-out 0.1379  FAIL
+  single  S/N  30 inv   hb343  n= 84: median +0.0114, p95 0.2317 (p95 - median 0.2202), p05 -0.2347, r(f_hat, E) +0.58; f_aliph RMSE on aliphatic held-out 0.1470  FAIL
+  single  S/N  30 inv   noda   n= 84: median -0.0752, p95 0.1387 (p95 - median 0.2139), p05 -0.2823, r(f_hat, E) +0.23; f_aliph RMSE on aliphatic held-out 0.1506  FAIL
+  single  S/N  30 inv   mai33  n= 84: median +0.0468, p95 0.3265 (p95 - median 0.2797), p05 -0.2549, r(f_hat, E) +0.49; f_aliph RMSE on aliphatic held-out 0.1587  FAIL
+  single  S/N  30 inv   da_p25 n= 84: median +0.0056, p95 0.2284 (p95 - median 0.2228), p05 -0.2346, r(f_hat, E) +0.40; f_aliph RMSE on aliphatic held-out 0.1378  FAIL
+  single  S/N  30 inv   da_m25 n= 84: median +0.0034, p95 0.2234 (p95 - median 0.2200), p05 -0.2967, r(f_hat, E) +0.40; f_aliph RMSE on aliphatic held-out 0.1477  FAIL
+  single  S/N  30 inv_lam33 tdep   n=252: median +0.0015, p95 0.2242 (p95 - median 0.2227), p05 -0.2171, r(f_hat, E) +0.44; f_aliph RMSE on aliphatic held-out 0.1422  FAIL
+  single  S/N  30 inv_lam33 hb343  n= 84: median +0.0171, p95 0.2267 (p95 - median 0.2096), p05 -0.2350, r(f_hat, E) +0.56; f_aliph RMSE on aliphatic held-out 0.1518  FAIL
+  single  S/N  30 inv_lam33 noda   n= 84: median -0.0706, p95 0.1366 (p95 - median 0.2073), p05 -0.2886, r(f_hat, E) +0.21; f_aliph RMSE on aliphatic held-out 0.1557  FAIL
+  single  S/N  30 inv_lam33 mai33  n= 84: median +0.0533, p95 0.3397 (p95 - median 0.2864), p05 -0.2536, r(f_hat, E) +0.48; f_aliph RMSE on aliphatic held-out 0.1627  FAIL
+  single  S/N  30 inv_lam33 da_p25 n= 84: median +0.0116, p95 0.2406 (p95 - median 0.2291), p05 -0.2415, r(f_hat, E) +0.39; f_aliph RMSE on aliphatic held-out 0.1420  FAIL
+  single  S/N  30 inv_lam33 da_m25 n= 84: median +0.0070, p95 0.2433 (p95 - median 0.2363), p05 -0.2963, r(f_hat, E) +0.37; f_aliph RMSE on aliphatic held-out 0.1536  FAIL
+  single  S/N  30 inv_self tdep   n=252: median +0.0053, p95 0.2167 (p95 - median 0.2114), p05 -0.2128, r(f_hat, E) +0.46; f_aliph RMSE on aliphatic held-out 0.1379  FAIL
+  single  S/N  30 inv_self hb343  n= 84: median -0.0042, p95 0.2127 (p95 - median 0.2170), p05 -0.2467, r(f_hat, E) +0.58; f_aliph RMSE on aliphatic held-out 0.1452  FAIL
+  single  S/N  30 inv_self noda   n= 84: median -0.0007, p95 0.2048 (p95 - median 0.2054), p05 -0.1996, r(f_hat, E) +0.23; f_aliph RMSE on aliphatic held-out 0.1287  FAIL
+  single  S/N  30 inv_self mai33  n= 84: median +0.0138, p95 0.3144 (p95 - median 0.3006), p05 -0.3103, r(f_hat, E) +0.49; f_aliph RMSE on aliphatic held-out 0.1673  FAIL
+  single  S/N  30 inv_self da_p25 n= 84: median -0.0190, p95 0.2053 (p95 - median 0.2243), p05 -0.2608, r(f_hat, E) +0.40; f_aliph RMSE on aliphatic held-out 0.1385  FAIL
+  single  S/N  30 inv_self da_m25 n= 84: median +0.0153, p95 0.2443 (p95 - median 0.2291), p05 -0.2972, r(f_hat, E) +0.40; f_aliph RMSE on aliphatic held-out 0.1534  FAIL
+  single  S/N  30 inv_c33 tdep   n=252: median +0.0177, p95 0.1877 (p95 - median 0.1700), p05 -0.1577, r(f_hat, E) +0.14; f_aliph RMSE on aliphatic held-out 0.1287  FAIL
+  single  S/N  30 inv_c33 hb343  n= 84: median +0.0148, p95 0.2228 (p95 - median 0.2080), p05 -0.1414, r(f_hat, E) +0.38; f_aliph RMSE on aliphatic held-out 0.1356  FAIL
+  single  S/N  30 inv_c33 noda   n= 84: median -0.0246, p95 0.1430 (p95 - median 0.1676), p05 -0.1807, r(f_hat, E) -0.07; f_aliph RMSE on aliphatic held-out 0.1344  FAIL
+  single  S/N  30 inv_c33 mai33  n= 84: median +0.0240, p95 0.2819 (p95 - median 0.2579), p05 -0.1852, r(f_hat, E) +0.17; f_aliph RMSE on aliphatic held-out 0.1429  FAIL
+  single  S/N  30 inv_c33 da_p25 n= 84: median +0.0124, p95 0.1694 (p95 - median 0.1570), p05 -0.2221, r(f_hat, E) +0.07; f_aliph RMSE on aliphatic held-out 0.1256  FAIL
+  single  S/N  30 inv_c33 da_m25 n= 84: median +0.0021, p95 0.1782 (p95 - median 0.1760), p05 -0.1888, r(f_hat, E) +0.19; f_aliph RMSE on aliphatic held-out 0.1704  FAIL
+  single  S/N  30 inv_m2 tdep   n=252: median +0.0185, p95 0.1730 (p95 - median 0.1545), p05 -0.1678, r(f_hat, E) +0.10; f_aliph RMSE on aliphatic held-out 0.1155  FAIL
+  single  S/N  30 inv_m2 hb343  n= 84: median +0.0092, p95 0.1752 (p95 - median 0.1660), p05 -0.1494, r(f_hat, E) +0.29; f_aliph RMSE on aliphatic held-out 0.1201  FAIL
+  single  S/N  30 inv_m2 noda   n= 84: median -0.0675, p95 0.1017 (p95 - median 0.1692), p05 -0.2559, r(f_hat, E) -0.16; f_aliph RMSE on aliphatic held-out 0.1373  FAIL
+  single  S/N  30 inv_m2 mai33  n= 84: median +0.0321, p95 0.2591 (p95 - median 0.2270), p05 -0.1842, r(f_hat, E) +0.26; f_aliph RMSE on aliphatic held-out 0.1230  FAIL
+  single  S/N  30 inv_m2 da_p25 n= 84: median +0.0268, p95 0.1751 (p95 - median 0.1483), p05 -0.1857, r(f_hat, E) +0.03; f_aliph RMSE on aliphatic held-out 0.1128  FAIL
+  single  S/N  30 inv_m2 da_m25 n= 84: median +0.0115, p95 0.1872 (p95 - median 0.1757), p05 -0.2416, r(f_hat, E) +0.12; f_aliph RMSE on aliphatic held-out 0.1269  FAIL
+  single  S/N  30 inv_m3 tdep   n=252: median +0.0191, p95 0.1740 (p95 - median 0.1549), p05 -0.1547, r(f_hat, E) -0.02; f_aliph RMSE on aliphatic held-out 0.1099  FAIL
+  single  S/N  30 inv_m3 hb343  n= 84: median +0.0207, p95 0.1564 (p95 - median 0.1357), p05 -0.1335, r(f_hat, E) +0.18; f_aliph RMSE on aliphatic held-out 0.1119  FAIL
+  single  S/N  30 inv_m3 noda   n= 84: median -0.0648, p95 0.1023 (p95 - median 0.1671), p05 -0.2342, r(f_hat, E) -0.27; f_aliph RMSE on aliphatic held-out 0.1320  FAIL
+  single  S/N  30 inv_m3 mai33  n= 84: median +0.0358, p95 0.2838 (p95 - median 0.2480), p05 -0.1623, r(f_hat, E) +0.16; f_aliph RMSE on aliphatic held-out 0.1203  FAIL
+  single  S/N  30 inv_m3 da_p25 n= 84: median +0.0266, p95 0.1639 (p95 - median 0.1374), p05 -0.1756, r(f_hat, E) -0.09; f_aliph RMSE on aliphatic held-out 0.1059  FAIL
+  single  S/N  30 inv_m3 da_m25 n= 84: median +0.0200, p95 0.1661 (p95 - median 0.1461), p05 -0.2192, r(f_hat, E) +0.02; f_aliph RMSE on aliphatic held-out 0.1216  FAIL
+  single  S/N  80 multi tdep   n=252: median +0.0484, p95 0.0849 (p95 - median 0.0365), p05 +0.0141, r(f_hat, E) +0.76; f_aliph RMSE on aliphatic held-out 0.0375
+  single  S/N  80 ratio tdep   n=252: median +0.0486, p95 0.0841 (p95 - median 0.0355), p05 +0.0137, r(f_hat, E) +0.77; f_aliph RMSE on aliphatic held-out 0.0375
+  single  S/N  80 inv   tdep   n=252: median -0.0016, p95 0.1299 (p95 - median 0.1316), p05 -0.1311, r(f_hat, E) +0.77; f_aliph RMSE on aliphatic held-out 0.0764
+  single  S/N  80 inv   hb343  n= 84: median -0.0094, p95 0.1728 (p95 - median 0.1822), p05 -0.1536, r(f_hat, E) +0.78; f_aliph RMSE on aliphatic held-out 0.0807
+  single  S/N  80 inv   noda   n= 84: median -0.0831, p95 0.0130 (p95 - median 0.0961), p05 -0.1829, r(f_hat, E) +0.68; f_aliph RMSE on aliphatic held-out 0.0982
+  single  S/N  80 inv   mai33  n= 84: median +0.0171, p95 0.1939 (p95 - median 0.1768), p05 -0.1376, r(f_hat, E) +0.72; f_aliph RMSE on aliphatic held-out 0.1069
+  single  S/N  80 inv   da_p25 n= 84: median +0.0125, p95 0.1622 (p95 - median 0.1497), p05 -0.1370, r(f_hat, E) +0.79; f_aliph RMSE on aliphatic held-out 0.0821
+  single  S/N  80 inv   da_m25 n= 84: median -0.0337, p95 0.1159 (p95 - median 0.1496), p05 -0.1424, r(f_hat, E) +0.72; f_aliph RMSE on aliphatic held-out 0.0734
+  single  S/N  80 inv_lam33 tdep   n=252: median +0.0031, p95 0.1534 (p95 - median 0.1504), p05 -0.1310, r(f_hat, E) +0.70; f_aliph RMSE on aliphatic held-out 0.0836
+  single  S/N  80 inv_lam33 hb343  n= 84: median -0.0117, p95 0.1879 (p95 - median 0.1996), p05 -0.1641, r(f_hat, E) +0.74; f_aliph RMSE on aliphatic held-out 0.0885
+  single  S/N  80 inv_lam33 noda   n= 84: median -0.0866, p95 0.0073 (p95 - median 0.0939), p05 -0.1916, r(f_hat, E) +0.58; f_aliph RMSE on aliphatic held-out 0.1125
+  single  S/N  80 inv_lam33 mai33  n= 84: median +0.0453, p95 0.2120 (p95 - median 0.1667), p05 -0.1056, r(f_hat, E) +0.66; f_aliph RMSE on aliphatic held-out 0.1092
+  single  S/N  80 inv_lam33 da_p25 n= 84: median +0.0228, p95 0.1633 (p95 - median 0.1404), p05 -0.1444, r(f_hat, E) +0.73; f_aliph RMSE on aliphatic held-out 0.0895
+  single  S/N  80 inv_lam33 da_m25 n= 84: median -0.0339, p95 0.1228 (p95 - median 0.1567), p05 -0.1390, r(f_hat, E) +0.64; f_aliph RMSE on aliphatic held-out 0.0814
+  single  S/N  80 inv_self tdep   n=252: median -0.0016, p95 0.1299 (p95 - median 0.1316), p05 -0.1311, r(f_hat, E) +0.77; f_aliph RMSE on aliphatic held-out 0.0764
+  single  S/N  80 inv_self hb343  n= 84: median -0.0143, p95 0.1584 (p95 - median 0.1728), p05 -0.1511, r(f_hat, E) +0.78; f_aliph RMSE on aliphatic held-out 0.0764
+  single  S/N  80 inv_self noda   n= 84: median -0.0067, p95 0.0886 (p95 - median 0.0953), p05 -0.1057, r(f_hat, E) +0.68; f_aliph RMSE on aliphatic held-out 0.0643
+  single  S/N  80 inv_self mai33  n= 84: median -0.0064, p95 0.1618 (p95 - median 0.1682), p05 -0.1535, r(f_hat, E) +0.72; f_aliph RMSE on aliphatic held-out 0.0986
+  single  S/N  80 inv_self da_p25 n= 84: median -0.0055, p95 0.1431 (p95 - median 0.1487), p05 -0.1540, r(f_hat, E) +0.79; f_aliph RMSE on aliphatic held-out 0.0801
+  single  S/N  80 inv_self da_m25 n= 84: median -0.0189, p95 0.1329 (p95 - median 0.1517), p05 -0.1291, r(f_hat, E) +0.72; f_aliph RMSE on aliphatic held-out 0.0725
+  single  S/N  80 inv_c33 tdep   n=252: median +0.0117, p95 0.1116 (p95 - median 0.0999), p05 -0.0744, r(f_hat, E) -0.15; f_aliph RMSE on aliphatic held-out 0.0602
+  single  S/N  80 inv_c33 hb343  n= 84: median +0.0093, p95 0.0901 (p95 - median 0.0808), p05 -0.0824, r(f_hat, E) +0.12; f_aliph RMSE on aliphatic held-out 0.0609
+  single  S/N  80 inv_c33 noda   n= 84: median -0.0092, p95 0.1044 (p95 - median 0.1136), p05 -0.0881, r(f_hat, E) -0.44; f_aliph RMSE on aliphatic held-out 0.0644
+  single  S/N  80 inv_c33 mai33  n= 84: median +0.0133, p95 0.1072 (p95 - median 0.0938), p05 -0.0854, r(f_hat, E) -0.23; f_aliph RMSE on aliphatic held-out 0.0650
+  single  S/N  80 inv_c33 da_p25 n= 84: median +0.0221, p95 0.1176 (p95 - median 0.0955), p05 -0.0796, r(f_hat, E) -0.01; f_aliph RMSE on aliphatic held-out 0.0624
+  single  S/N  80 inv_c33 da_m25 n= 84: median +0.0081, p95 0.0929 (p95 - median 0.0848), p05 -0.0908, r(f_hat, E) -0.15; f_aliph RMSE on aliphatic held-out 0.0598
+  single  S/N  80 inv_m2 tdep   n=252: median +0.0087, p95 0.1164 (p95 - median 0.1077), p05 -0.0878, r(f_hat, E) +0.32; f_aliph RMSE on aliphatic held-out 0.0623
+  single  S/N  80 inv_m2 hb343  n= 84: median +0.0112, p95 0.1229 (p95 - median 0.1116), p05 -0.1034, r(f_hat, E) +0.45; f_aliph RMSE on aliphatic held-out 0.0653
+  single  S/N  80 inv_m2 noda   n= 84: median -0.0716, p95 0.0210 (p95 - median 0.0926), p05 -0.1470, r(f_hat, E) -0.04; f_aliph RMSE on aliphatic held-out 0.0937
+  single  S/N  80 inv_m2 mai33  n= 84: median +0.0409, p95 0.1488 (p95 - median 0.1078), p05 -0.0724, r(f_hat, E) +0.32; f_aliph RMSE on aliphatic held-out 0.0751
+  single  S/N  80 inv_m2 da_p25 n= 84: median +0.0317, p95 0.0950 (p95 - median 0.0633), p05 -0.1192, r(f_hat, E) +0.40; f_aliph RMSE on aliphatic held-out 0.0665
+  single  S/N  80 inv_m2 da_m25 n= 84: median -0.0085, p95 0.0805 (p95 - median 0.0890), p05 -0.0974, r(f_hat, E) +0.23; f_aliph RMSE on aliphatic held-out 0.0631
+  single  S/N  80 inv_m3 tdep   n=252: median +0.0120, p95 0.1041 (p95 - median 0.0922), p05 -0.0749, r(f_hat, E) +0.16; f_aliph RMSE on aliphatic held-out 0.0568
+  single  S/N  80 inv_m3 hb343  n= 84: median +0.0108, p95 0.1090 (p95 - median 0.0982), p05 -0.0828, r(f_hat, E) +0.33; f_aliph RMSE on aliphatic held-out 0.0599
+  single  S/N  80 inv_m3 noda   n= 84: median -0.0650, p95 0.0206 (p95 - median 0.0855), p05 -0.1269, r(f_hat, E) -0.27; f_aliph RMSE on aliphatic held-out 0.0907
+  single  S/N  80 inv_m3 mai33  n= 84: median +0.0382, p95 0.1431 (p95 - median 0.1049), p05 -0.0644, r(f_hat, E) +0.18; f_aliph RMSE on aliphatic held-out 0.0736
+  single  S/N  80 inv_m3 da_p25 n= 84: median +0.0336, p95 0.0974 (p95 - median 0.0638), p05 -0.0945, r(f_hat, E) +0.28; f_aliph RMSE on aliphatic held-out 0.0603
+  single  S/N  80 inv_m3 da_m25 n= 84: median -0.0127, p95 0.0689 (p95 - median 0.0816), p05 -0.0865, r(f_hat, E) +0.05; f_aliph RMSE on aliphatic held-out 0.0591
+  single  S/N 200 multi tdep   n=252: median +0.0346, p95 0.0815 (p95 - median 0.0469), p05 -0.0018, r(f_hat, E) +0.82; f_aliph RMSE on aliphatic held-out 0.0342
+  single  S/N 200 ratio tdep   n=252: median +0.0384, p95 0.0856 (p95 - median 0.0473), p05 +0.0027, r(f_hat, E) +0.87; f_aliph RMSE on aliphatic held-out 0.0352
+  single  S/N 200 inv   tdep   n=252: median -0.0103, p95 0.1170 (p95 - median 0.1273), p05 -0.1064, r(f_hat, E) +0.87; f_aliph RMSE on aliphatic held-out 0.0622
+  single  S/N 200 inv   hb343  n= 84: median -0.0132, p95 0.1342 (p95 - median 0.1474), p05 -0.1232, r(f_hat, E) +0.89; f_aliph RMSE on aliphatic held-out 0.0679
+  single  S/N 200 inv   noda   n= 84: median -0.0905, p95 0.0093 (p95 - median 0.0998), p05 -0.1519, r(f_hat, E) +0.77; f_aliph RMSE on aliphatic held-out 0.0879
+  single  S/N 200 inv   mai33  n= 84: median -0.0034, p95 0.2137 (p95 - median 0.2171), p05 -0.1255, r(f_hat, E) +0.83; f_aliph RMSE on aliphatic held-out 0.0946
+  single  S/N 200 inv   da_p25 n= 84: median +0.0003, p95 0.1389 (p95 - median 0.1386), p05 -0.0990, r(f_hat, E) +0.91; f_aliph RMSE on aliphatic held-out 0.0680
+  single  S/N 200 inv   da_m25 n= 84: median -0.0271, p95 0.0911 (p95 - median 0.1182), p05 -0.1180, r(f_hat, E) +0.85; f_aliph RMSE on aliphatic held-out 0.0598
+  single  S/N 200 inv_lam33 tdep   n=252: median -0.0069, p95 0.1070 (p95 - median 0.1139), p05 -0.0998, r(f_hat, E) +0.81; f_aliph RMSE on aliphatic held-out 0.0609
+  single  S/N 200 inv_lam33 hb343  n= 84: median -0.0053, p95 0.1709 (p95 - median 0.1762), p05 -0.1153, r(f_hat, E) +0.85; f_aliph RMSE on aliphatic held-out 0.0703
+  single  S/N 200 inv_lam33 noda   n= 84: median -0.0923, p95 -0.0138 (p95 - median 0.0785), p05 -0.1583, r(f_hat, E) +0.52; f_aliph RMSE on aliphatic held-out 0.1038
+  single  S/N 200 inv_lam33 mai33  n= 84: median +0.0277, p95 0.2225 (p95 - median 0.1948), p05 -0.0736, r(f_hat, E) +0.77; f_aliph RMSE on aliphatic held-out 0.0864
+  single  S/N 200 inv_lam33 da_p25 n= 84: median +0.0080, p95 0.1480 (p95 - median 0.1400), p05 -0.0858, r(f_hat, E) +0.85; f_aliph RMSE on aliphatic held-out 0.0711
+  single  S/N 200 inv_lam33 da_m25 n= 84: median -0.0169, p95 0.0671 (p95 - median 0.0840), p05 -0.1030, r(f_hat, E) +0.75; f_aliph RMSE on aliphatic held-out 0.0633
+  single  S/N 200 inv_self tdep   n=252: median -0.0103, p95 0.1170 (p95 - median 0.1273), p05 -0.1064, r(f_hat, E) +0.87; f_aliph RMSE on aliphatic held-out 0.0622
+  single  S/N 200 inv_self hb343  n= 84: median -0.0208, p95 0.1267 (p95 - median 0.1475), p05 -0.1309, r(f_hat, E) +0.89; f_aliph RMSE on aliphatic held-out 0.0679
+  single  S/N 200 inv_self noda   n= 84: median -0.0161, p95 0.0824 (p95 - median 0.0985), p05 -0.0767, r(f_hat, E) +0.77; f_aliph RMSE on aliphatic held-out 0.0429
+  single  S/N 200 inv_self mai33  n= 84: median -0.0248, p95 0.1831 (p95 - median 0.2079), p05 -0.1416, r(f_hat, E) +0.83; f_aliph RMSE on aliphatic held-out 0.0877
+  single  S/N 200 inv_self da_p25 n= 84: median -0.0168, p95 0.1218 (p95 - median 0.1386), p05 -0.1161, r(f_hat, E) +0.91; f_aliph RMSE on aliphatic held-out 0.0664
+  single  S/N 200 inv_self da_m25 n= 84: median -0.0089, p95 0.1082 (p95 - median 0.1171), p05 -0.0990, r(f_hat, E) +0.85; f_aliph RMSE on aliphatic held-out 0.0559
+  single  S/N 200 inv_c33 tdep   n=252: median +0.0018, p95 0.0499 (p95 - median 0.0480), p05 -0.0382, r(f_hat, E) -0.09; f_aliph RMSE on aliphatic held-out 0.0315
+  single  S/N 200 inv_c33 hb343  n= 84: median +0.0024, p95 0.0606 (p95 - median 0.0582), p05 -0.0371, r(f_hat, E) +0.25; f_aliph RMSE on aliphatic held-out 0.0333
+  single  S/N 200 inv_c33 noda   n= 84: median -0.0252, p95 0.0207 (p95 - median 0.0458), p05 -0.0678, r(f_hat, E) -0.55; f_aliph RMSE on aliphatic held-out 0.0454
+  single  S/N 200 inv_c33 mai33  n= 84: median +0.0070, p95 0.0869 (p95 - median 0.0798), p05 -0.0317, r(f_hat, E) -0.06; f_aliph RMSE on aliphatic held-out 0.0408
+  single  S/N 200 inv_c33 da_p25 n= 84: median +0.0079, p95 0.0601 (p95 - median 0.0521), p05 -0.0458, r(f_hat, E) +0.17; f_aliph RMSE on aliphatic held-out 0.0329
+  single  S/N 200 inv_c33 da_m25 n= 84: median -0.0026, p95 0.0483 (p95 - median 0.0509), p05 -0.0433, r(f_hat, E) -0.23; f_aliph RMSE on aliphatic held-out 0.0321
+  single  S/N 200 inv_m2 tdep   n=252: median -0.0001, p95 0.0750 (p95 - median 0.0751), p05 -0.0701, r(f_hat, E) +0.42; f_aliph RMSE on aliphatic held-out 0.0418
+  single  S/N 200 inv_m2 hb343  n= 84: median -0.0040, p95 0.1084 (p95 - median 0.1124), p05 -0.0611, r(f_hat, E) +0.60; f_aliph RMSE on aliphatic held-out 0.0460
+  single  S/N 200 inv_m2 noda   n= 84: median -0.0701, p95 -0.0018 (p95 - median 0.0683), p05 -0.1260, r(f_hat, E) -0.12; f_aliph RMSE on aliphatic held-out 0.0796
+  single  S/N 200 inv_m2 mai33  n= 84: median +0.0277, p95 0.1498 (p95 - median 0.1222), p05 -0.0451, r(f_hat, E) +0.44; f_aliph RMSE on aliphatic held-out 0.0585
+  single  S/N 200 inv_m2 da_p25 n= 84: median +0.0163, p95 0.0941 (p95 - median 0.0778), p05 -0.0662, r(f_hat, E) +0.55; f_aliph RMSE on aliphatic held-out 0.0482
+  single  S/N 200 inv_m2 da_m25 n= 84: median -0.0071, p95 0.0542 (p95 - median 0.0613), p05 -0.0781, r(f_hat, E) +0.28; f_aliph RMSE on aliphatic held-out 0.0436
+  single  S/N 200 inv_m3 tdep   n=252: median +0.0028, p95 0.0607 (p95 - median 0.0579), p05 -0.0534, r(f_hat, E) +0.27; f_aliph RMSE on aliphatic held-out 0.0353
+  single  S/N 200 inv_m3 hb343  n= 84: median +0.0023, p95 0.0849 (p95 - median 0.0827), p05 -0.0467, r(f_hat, E) +0.50; f_aliph RMSE on aliphatic held-out 0.0379
+  single  S/N 200 inv_m3 noda   n= 84: median -0.0659, p95 -0.0002 (p95 - median 0.0657), p05 -0.1171, r(f_hat, E) -0.37; f_aliph RMSE on aliphatic held-out 0.0776
+  single  S/N 200 inv_m3 mai33  n= 84: median +0.0256, p95 0.1339 (p95 - median 0.1084), p05 -0.0333, r(f_hat, E) +0.38; f_aliph RMSE on aliphatic held-out 0.0566
+  single  S/N 200 inv_m3 da_p25 n= 84: median +0.0163, p95 0.0803 (p95 - median 0.0640), p05 -0.0499, r(f_hat, E) +0.46; f_aliph RMSE on aliphatic held-out 0.0407
+  single  S/N 200 inv_m3 da_m25 n= 84: median -0.0070, p95 0.0470 (p95 - median 0.0540), p05 -0.0608, r(f_hat, E) +0.06; f_aliph RMSE on aliphatic held-out 0.0383
+  dither  S/N   0 multi tdep   n= 84: median +0.0150, p95 0.0433 (p95 - median 0.0283), p05 -0.0089, r(f_hat, E) +0.63; f_aliph RMSE on aliphatic held-out 0.0192
+  dither  S/N   0 ratio tdep   n= 84: median +0.0340, p95 0.0819 (p95 - median 0.0479), p05 -0.0047, r(f_hat, E) +0.90; f_aliph RMSE on aliphatic held-out 0.0336
+  dither  S/N   0 inv   tdep   n= 84: median -0.0111, p95 0.1019 (p95 - median 0.1131), p05 -0.1025, r(f_hat, E) +0.90; f_aliph RMSE on aliphatic held-out 0.0551
+  dither  S/N   0 inv   hb343  n= 84: median -0.0058, p95 0.1237 (p95 - median 0.1295), p05 -0.1020, r(f_hat, E) +0.90; f_aliph RMSE on aliphatic held-out 0.0605
+  dither  S/N   0 inv   noda   n= 84: median -0.0751, p95 -0.0006 (p95 - median 0.0745), p05 -0.1334, r(f_hat, E) +0.85; f_aliph RMSE on aliphatic held-out 0.0802
+  dither  S/N   0 inv   mai33  n= 84: median +0.0043, p95 0.1804 (p95 - median 0.1761), p05 -0.1268, r(f_hat, E) +0.83; f_aliph RMSE on aliphatic held-out 0.0887
+  dither  S/N   0 inv   da_p25 n= 84: median +0.0057, p95 0.1280 (p95 - median 0.1223), p05 -0.0969, r(f_hat, E) +0.91; f_aliph RMSE on aliphatic held-out 0.0615
+  dither  S/N   0 inv   da_m25 n= 84: median -0.0276, p95 0.0784 (p95 - median 0.1060), p05 -0.1099, r(f_hat, E) +0.90; f_aliph RMSE on aliphatic held-out 0.0537
+  dither  S/N   0 inv_lam33 tdep   n= 84: median +0.0034, p95 0.0363 (p95 - median 0.0329), p05 -0.0334, r(f_hat, E) +0.51; f_aliph RMSE on aliphatic held-out 0.0228
+  dither  S/N   0 inv_lam33 hb343  n= 84: median +0.0101, p95 0.0596 (p95 - median 0.0495), p05 -0.0294, r(f_hat, E) +0.67; f_aliph RMSE on aliphatic held-out 0.0268
+  dither  S/N   0 inv_lam33 noda   n= 84: median -0.0649, p95 -0.0161 (p95 - median 0.0488), p05 -0.0896, r(f_hat, E) -0.45; f_aliph RMSE on aliphatic held-out 0.0743
+  dither  S/N   0 inv_lam33 mai33  n= 84: median +0.0265, p95 0.0870 (p95 - median 0.0605), p05 -0.0217, r(f_hat, E) +0.44; f_aliph RMSE on aliphatic held-out 0.0423
+  dither  S/N   0 inv_lam33 da_p25 n= 84: median +0.0173, p95 0.0559 (p95 - median 0.0387), p05 -0.0217, r(f_hat, E) +0.65; f_aliph RMSE on aliphatic held-out 0.0279
+  dither  S/N   0 inv_lam33 da_m25 n= 84: median -0.0108, p95 0.0161 (p95 - median 0.0269), p05 -0.0467, r(f_hat, E) +0.29; f_aliph RMSE on aliphatic held-out 0.0287
+  dither  S/N   0 inv_self tdep   n= 84: median -0.0111, p95 0.1019 (p95 - median 0.1131), p05 -0.1025, r(f_hat, E) +0.90; f_aliph RMSE on aliphatic held-out 0.0551
+  dither  S/N   0 inv_self hb343  n= 84: median -0.0132, p95 0.1164 (p95 - median 0.1296), p05 -0.1093, r(f_hat, E) +0.90; f_aliph RMSE on aliphatic held-out 0.0603
+  dither  S/N   0 inv_self noda   n= 84: median -0.0069, p95 0.0694 (p95 - median 0.0763), p05 -0.0666, r(f_hat, E) +0.85; f_aliph RMSE on aliphatic held-out 0.0372
+  dither  S/N   0 inv_self mai33  n= 84: median -0.0162, p95 0.1526 (p95 - median 0.1688), p05 -0.1418, r(f_hat, E) +0.83; f_aliph RMSE on aliphatic held-out 0.0823
+  dither  S/N   0 inv_self da_p25 n= 84: median -0.0107, p95 0.1112 (p95 - median 0.1219), p05 -0.1129, r(f_hat, E) +0.91; f_aliph RMSE on aliphatic held-out 0.0596
+  dither  S/N   0 inv_self da_m25 n= 84: median -0.0109, p95 0.0955 (p95 - median 0.1064), p05 -0.0936, r(f_hat, E) +0.90; f_aliph RMSE on aliphatic held-out 0.0505
+  dither  S/N   0 inv_c33 tdep   n= 84: median +0.0021, p95 0.0353 (p95 - median 0.0332), p05 -0.0305, r(f_hat, E) +0.28; f_aliph RMSE on aliphatic held-out 0.0239
+  dither  S/N   0 inv_c33 hb343  n= 84: median +0.0085, p95 0.0587 (p95 - median 0.0502), p05 -0.0275, r(f_hat, E) +0.48; f_aliph RMSE on aliphatic held-out 0.0273
+  dither  S/N   0 inv_c33 noda   n= 84: median -0.0543, p95 0.0009 (p95 - median 0.0552), p05 -0.0787, r(f_hat, E) -0.60; f_aliph RMSE on aliphatic held-out 0.0662
+  dither  S/N   0 inv_c33 mai33  n= 84: median +0.0251, p95 0.1018 (p95 - median 0.0767), p05 -0.0226, r(f_hat, E) +0.26; f_aliph RMSE on aliphatic held-out 0.0457
+  dither  S/N   0 inv_c33 da_p25 n= 84: median +0.0156, p95 0.0508 (p95 - median 0.0352), p05 -0.0206, r(f_hat, E) +0.47; f_aliph RMSE on aliphatic held-out 0.0283
+  dither  S/N   0 inv_c33 da_m25 n= 84: median -0.0119, p95 0.0197 (p95 - median 0.0316), p05 -0.0417, r(f_hat, E) +0.03; f_aliph RMSE on aliphatic held-out 0.0282
+  dither  S/N   0 inv_m2 tdep   n= 84: median +0.0025, p95 0.0470 (p95 - median 0.0444), p05 -0.0384, r(f_hat, E) +0.48; f_aliph RMSE on aliphatic held-out 0.0267
+  dither  S/N   0 inv_m2 hb343  n= 84: median +0.0089, p95 0.0643 (p95 - median 0.0554), p05 -0.0369, r(f_hat, E) +0.64; f_aliph RMSE on aliphatic held-out 0.0301
+  dither  S/N   0 inv_m2 noda   n= 84: median -0.0586, p95 -0.0116 (p95 - median 0.0471), p05 -0.0967, r(f_hat, E) -0.37; f_aliph RMSE on aliphatic held-out 0.0723
+  dither  S/N   0 inv_m2 mai33  n= 84: median +0.0296, p95 0.0942 (p95 - median 0.0647), p05 -0.0249, r(f_hat, E) +0.37; f_aliph RMSE on aliphatic held-out 0.0471
+  dither  S/N   0 inv_m2 da_p25 n= 84: median +0.0165, p95 0.0701 (p95 - median 0.0536), p05 -0.0305, r(f_hat, E) +0.62; f_aliph RMSE on aliphatic held-out 0.0313
+  dither  S/N   0 inv_m2 da_m25 n= 84: median -0.0117, p95 0.0275 (p95 - median 0.0392), p05 -0.0495, r(f_hat, E) +0.29; f_aliph RMSE on aliphatic held-out 0.0311
+  dither  S/N   0 inv_m3 tdep   n= 84: median +0.0029, p95 0.0448 (p95 - median 0.0419), p05 -0.0365, r(f_hat, E) +0.45; f_aliph RMSE on aliphatic held-out 0.0258
+  dither  S/N   0 inv_m3 hb343  n= 84: median +0.0077, p95 0.0601 (p95 - median 0.0524), p05 -0.0345, r(f_hat, E) +0.62; f_aliph RMSE on aliphatic held-out 0.0290
+  dither  S/N   0 inv_m3 noda   n= 84: median -0.0585, p95 -0.0114 (p95 - median 0.0471), p05 -0.0944, r(f_hat, E) -0.43; f_aliph RMSE on aliphatic held-out 0.0721
+  dither  S/N   0 inv_m3 mai33  n= 84: median +0.0293, p95 0.0946 (p95 - median 0.0652), p05 -0.0249, r(f_hat, E) +0.39; f_aliph RMSE on aliphatic held-out 0.0462
+  dither  S/N   0 inv_m3 da_p25 n= 84: median +0.0154, p95 0.0642 (p95 - median 0.0488), p05 -0.0279, r(f_hat, E) +0.60; f_aliph RMSE on aliphatic held-out 0.0304
+  dither  S/N   0 inv_m3 da_m25 n= 84: median -0.0101, p95 0.0269 (p95 - median 0.0369), p05 -0.0484, r(f_hat, E) +0.25; f_aliph RMSE on aliphatic held-out 0.0305
+  dither  S/N  30 multi tdep   n=252: median +0.0581, p95 0.0830 (p95 - median 0.0249), p05 +0.0403, r(f_hat, E) +0.45; f_aliph RMSE on aliphatic held-out 0.0407  FAIL
+  dither  S/N  30 ratio tdep   n=252: median +0.0606, p95 0.0822 (p95 - median 0.0216), p05 +0.0419, r(f_hat, E) +0.30; f_aliph RMSE on aliphatic held-out 0.0411  FAIL
+  dither  S/N  30 inv   tdep   n=252: median -0.0057, p95 0.2329 (p95 - median 0.2386), p05 -0.2115, r(f_hat, E) +0.30; f_aliph RMSE on aliphatic held-out 0.1434  FAIL
+  dither  S/N  30 inv   hb343  n= 84: median +0.0101, p95 0.1701 (p95 - median 0.1600), p05 -0.3076, r(f_hat, E) +0.40; f_aliph RMSE on aliphatic held-out 0.1431  FAIL
+  dither  S/N  30 inv   noda   n= 84: median -0.0843, p95 0.1241 (p95 - median 0.2084), p05 -0.3060, r(f_hat, E) +0.14; f_aliph RMSE on aliphatic held-out 0.1571  FAIL
+  dither  S/N  30 inv   mai33  n= 84: median +0.0518, p95 0.2839 (p95 - median 0.2321), p05 -0.2032, r(f_hat, E) +0.51; f_aliph RMSE on aliphatic held-out 0.1544  FAIL
+  dither  S/N  30 inv   da_p25 n= 84: median +0.0440, p95 0.2503 (p95 - median 0.2063), p05 -0.2213, r(f_hat, E) +0.36; f_aliph RMSE on aliphatic held-out 0.1519  FAIL
+  dither  S/N  30 inv   da_m25 n= 84: median -0.0350, p95 0.1652 (p95 - median 0.2001), p05 -0.2943, r(f_hat, E) +0.34; f_aliph RMSE on aliphatic held-out 0.1421  FAIL
+  dither  S/N  30 inv_lam33 tdep   n=252: median +0.0010, p95 0.2577 (p95 - median 0.2567), p05 -0.2172, r(f_hat, E) +0.13; f_aliph RMSE on aliphatic held-out 0.1502  FAIL
+  dither  S/N  30 inv_lam33 hb343  n= 84: median +0.0134, p95 0.1849 (p95 - median 0.1715), p05 -0.3277, r(f_hat, E) +0.26; f_aliph RMSE on aliphatic held-out 0.1502  FAIL
+  dither  S/N  30 inv_lam33 noda   n= 84: median -0.0535, p95 0.1659 (p95 - median 0.2194), p05 -0.2972, r(f_hat, E) -0.04; f_aliph RMSE on aliphatic held-out 0.1653  FAIL
+  dither  S/N  30 inv_lam33 mai33  n= 84: median +0.0673, p95 0.3079 (p95 - median 0.2406), p05 -0.2212, r(f_hat, E) +0.37; f_aliph RMSE on aliphatic held-out 0.1516  FAIL
+  dither  S/N  30 inv_lam33 da_p25 n= 84: median +0.0482, p95 0.2887 (p95 - median 0.2405), p05 -0.2295, r(f_hat, E) +0.17; f_aliph RMSE on aliphatic held-out 0.1568  FAIL
+  dither  S/N  30 inv_lam33 da_m25 n= 84: median -0.0449, p95 0.1805 (p95 - median 0.2254), p05 -0.3121, r(f_hat, E) +0.16; f_aliph RMSE on aliphatic held-out 0.1494  FAIL
+  dither  S/N  30 inv_self tdep   n=252: median -0.0057, p95 0.2329 (p95 - median 0.2386), p05 -0.2115, r(f_hat, E) +0.30; f_aliph RMSE on aliphatic held-out 0.1434  FAIL
+  dither  S/N  30 inv_self hb343  n= 84: median +0.0034, p95 0.1680 (p95 - median 0.1645), p05 -0.3232, r(f_hat, E) +0.40; f_aliph RMSE on aliphatic held-out 0.1471  FAIL
+  dither  S/N  30 inv_self noda   n= 84: median -0.0159, p95 0.1997 (p95 - median 0.2156), p05 -0.2452, r(f_hat, E) +0.14; f_aliph RMSE on aliphatic held-out 0.1421  FAIL
+  dither  S/N  30 inv_self mai33  n= 84: median +0.0285, p95 0.2490 (p95 - median 0.2205), p05 -0.2138, r(f_hat, E) +0.51; f_aliph RMSE on aliphatic held-out 0.1457  FAIL
+  dither  S/N  30 inv_self da_p25 n= 84: median +0.0188, p95 0.2617 (p95 - median 0.2429), p05 -0.2935, r(f_hat, E) +0.36; f_aliph RMSE on aliphatic held-out 0.1785  FAIL
+  dither  S/N  30 inv_self da_m25 n= 84: median -0.0094, p95 0.1812 (p95 - median 0.1906), p05 -0.2564, r(f_hat, E) +0.34; f_aliph RMSE on aliphatic held-out 0.1342  FAIL
+  dither  S/N  30 inv_c33 tdep   n=252: median -0.0014, p95 0.2590 (p95 - median 0.2604), p05 -0.2092, r(f_hat, E) -0.00; f_aliph RMSE on aliphatic held-out 0.1514  FAIL
+  dither  S/N  30 inv_c33 hb343  n= 84: median +0.0103, p95 0.1616 (p95 - median 0.1513), p05 -0.3286, r(f_hat, E) +0.13; f_aliph RMSE on aliphatic held-out 0.1494  FAIL
+  dither  S/N  30 inv_c33 noda   n= 84: median -0.0444, p95 0.1840 (p95 - median 0.2284), p05 -0.2494, r(f_hat, E) -0.11; f_aliph RMSE on aliphatic held-out 0.1635  FAIL
+  dither  S/N  30 inv_c33 mai33  n= 84: median +0.0673, p95 0.2739 (p95 - median 0.2066), p05 -0.1740, r(f_hat, E) +0.21; f_aliph RMSE on aliphatic held-out 0.1495  FAIL
+  dither  S/N  30 inv_c33 da_p25 n= 84: median +0.0418, p95 0.2788 (p95 - median 0.2370), p05 -0.2193, r(f_hat, E) -0.01; f_aliph RMSE on aliphatic held-out 0.1561  FAIL
+  dither  S/N  30 inv_c33 da_m25 n= 84: median +0.0057, p95 0.1820 (p95 - median 0.1763), p05 -0.3006, r(f_hat, E) +0.05; f_aliph RMSE on aliphatic held-out 0.1533  FAIL
+  dither  S/N  30 inv_m2 tdep   n=252: median +0.0139, p95 0.2274 (p95 - median 0.2135), p05 -0.1868, r(f_hat, E) -0.06; f_aliph RMSE on aliphatic held-out 0.1344  FAIL
+  dither  S/N  30 inv_m2 hb343  n= 84: median +0.0189, p95 0.1456 (p95 - median 0.1267), p05 -0.2646, r(f_hat, E) +0.10; f_aliph RMSE on aliphatic held-out 0.1318  FAIL
+  dither  S/N  30 inv_m2 noda   n= 84: median -0.0534, p95 0.1255 (p95 - median 0.1789), p05 -0.2480, r(f_hat, E) -0.24; f_aliph RMSE on aliphatic held-out 0.1537  FAIL
+  dither  S/N  30 inv_m2 mai33  n= 84: median +0.0817, p95 0.2514 (p95 - median 0.1697), p05 -0.1801, r(f_hat, E) +0.21; f_aliph RMSE on aliphatic held-out 0.1331  FAIL
+  dither  S/N  30 inv_m2 da_p25 n= 84: median +0.0484, p95 0.2714 (p95 - median 0.2229), p05 -0.1979, r(f_hat, E) +0.01; f_aliph RMSE on aliphatic held-out 0.1380  FAIL
+  dither  S/N  30 inv_m2 da_m25 n= 84: median -0.0162, p95 0.1434 (p95 - median 0.1597), p05 -0.2847, r(f_hat, E) +0.01; f_aliph RMSE on aliphatic held-out 0.1324  FAIL
+  dither  S/N  30 inv_m3 tdep   n=252: median +0.0069, p95 0.2236 (p95 - median 0.2167), p05 -0.1804, r(f_hat, E) -0.13; f_aliph RMSE on aliphatic held-out 0.1292  FAIL
+  dither  S/N  30 inv_m3 hb343  n= 84: median +0.0183, p95 0.1450 (p95 - median 0.1266), p05 -0.2571, r(f_hat, E) +0.03; f_aliph RMSE on aliphatic held-out 0.1264  FAIL
+  dither  S/N  30 inv_m3 noda   n= 84: median -0.0499, p95 0.1188 (p95 - median 0.1688), p05 -0.2400, r(f_hat, E) -0.31; f_aliph RMSE on aliphatic held-out 0.1487  FAIL
+  dither  S/N  30 inv_m3 mai33  n= 84: median +0.0800, p95 0.2415 (p95 - median 0.1615), p05 -0.1888, r(f_hat, E) +0.13; f_aliph RMSE on aliphatic held-out 0.1304  FAIL
+  dither  S/N  30 inv_m3 da_p25 n= 84: median +0.0459, p95 0.2624 (p95 - median 0.2165), p05 -0.1853, r(f_hat, E) -0.06; f_aliph RMSE on aliphatic held-out 0.1324  FAIL
+  dither  S/N  30 inv_m3 da_m25 n= 84: median -0.0103, p95 0.1309 (p95 - median 0.1412), p05 -0.2734, r(f_hat, E) -0.05; f_aliph RMSE on aliphatic held-out 0.1273  FAIL
+  dither  S/N  80 multi tdep   n=252: median +0.0403, p95 0.0887 (p95 - median 0.0484), p05 +0.0108, r(f_hat, E) +0.50; f_aliph RMSE on aliphatic held-out 0.0348
+  dither  S/N  80 ratio tdep   n=252: median +0.0435, p95 0.0860 (p95 - median 0.0425), p05 +0.0089, r(f_hat, E) +0.70; f_aliph RMSE on aliphatic held-out 0.0370
+  dither  S/N  80 inv   tdep   n=252: median -0.0187, p95 0.1354 (p95 - median 0.1541), p05 -0.1442, r(f_hat, E) +0.70; f_aliph RMSE on aliphatic held-out 0.0756
+  dither  S/N  80 inv   hb343  n= 84: median -0.0073, p95 0.1256 (p95 - median 0.1329), p05 -0.1246, r(f_hat, E) +0.76; f_aliph RMSE on aliphatic held-out 0.0766
+  dither  S/N  80 inv   noda   n= 84: median -0.0964, p95 0.0412 (p95 - median 0.1376), p05 -0.1856, r(f_hat, E) +0.46; f_aliph RMSE on aliphatic held-out 0.0979
+  dither  S/N  80 inv   mai33  n= 84: median -0.0001, p95 0.2117 (p95 - median 0.2118), p05 -0.1452, r(f_hat, E) +0.72; f_aliph RMSE on aliphatic held-out 0.1023
+  dither  S/N  80 inv   da_p25 n= 84: median +0.0099, p95 0.1484 (p95 - median 0.1385), p05 -0.1017, r(f_hat, E) +0.74; f_aliph RMSE on aliphatic held-out 0.0800
+  dither  S/N  80 inv   da_m25 n= 84: median -0.0501, p95 0.1222 (p95 - median 0.1723), p05 -0.1549, r(f_hat, E) +0.75; f_aliph RMSE on aliphatic held-out 0.0738
+  dither  S/N  80 inv_lam33 tdep   n=252: median -0.0048, p95 0.1204 (p95 - median 0.1252), p05 -0.1052, r(f_hat, E) +0.27; f_aliph RMSE on aliphatic held-out 0.0664
+  dither  S/N  80 inv_lam33 hb343  n= 84: median +0.0089, p95 0.0939 (p95 - median 0.0849), p05 -0.1157, r(f_hat, E) +0.39; f_aliph RMSE on aliphatic held-out 0.0673
+  dither  S/N  80 inv_lam33 noda   n= 84: median -0.0782, p95 0.0427 (p95 - median 0.1209), p05 -0.1942, r(f_hat, E) -0.12; f_aliph RMSE on aliphatic held-out 0.0996
+  dither  S/N  80 inv_lam33 mai33  n= 84: median +0.0228, p95 0.1658 (p95 - median 0.1431), p05 -0.0853, r(f_hat, E) +0.40; f_aliph RMSE on aliphatic held-out 0.0783
+  dither  S/N  80 inv_lam33 da_p25 n= 84: median +0.0106, p95 0.1210 (p95 - median 0.1104), p05 -0.0817, r(f_hat, E) +0.32; f_aliph RMSE on aliphatic held-out 0.0678
+  dither  S/N  80 inv_lam33 da_m25 n= 84: median -0.0349, p95 0.0930 (p95 - median 0.1278), p05 -0.1051, r(f_hat, E) +0.41; f_aliph RMSE on aliphatic held-out 0.0687
+  dither  S/N  80 inv_self tdep   n=252: median -0.0187, p95 0.1354 (p95 - median 0.1541), p05 -0.1442, r(f_hat, E) +0.70; f_aliph RMSE on aliphatic held-out 0.0756
+  dither  S/N  80 inv_self hb343  n= 84: median -0.0137, p95 0.1173 (p95 - median 0.1310), p05 -0.1293, r(f_hat, E) +0.76; f_aliph RMSE on aliphatic held-out 0.0755
+  dither  S/N  80 inv_self noda   n= 84: median -0.0222, p95 0.1149 (p95 - median 0.1371), p05 -0.1111, r(f_hat, E) +0.46; f_aliph RMSE on aliphatic held-out 0.0638
+  dither  S/N  80 inv_self mai33  n= 84: median -0.0168, p95 0.1762 (p95 - median 0.1930), p05 -0.1490, r(f_hat, E) +0.72; f_aliph RMSE on aliphatic held-out 0.0905
+  dither  S/N  80 inv_self da_p25 n= 84: median -0.0052, p95 0.1312 (p95 - median 0.1363), p05 -0.1151, r(f_hat, E) +0.74; f_aliph RMSE on aliphatic held-out 0.0771
+  dither  S/N  80 inv_self da_m25 n= 84: median -0.0357, p95 0.1440 (p95 - median 0.1797), p05 -0.1450, r(f_hat, E) +0.75; f_aliph RMSE on aliphatic held-out 0.0745
+  dither  S/N  80 inv_c33 tdep   n=252: median -0.0004, p95 0.1032 (p95 - median 0.1036), p05 -0.0983, r(f_hat, E) +0.10; f_aliph RMSE on aliphatic held-out 0.0643
+  dither  S/N  80 inv_c33 hb343  n= 84: median +0.0176, p95 0.0983 (p95 - median 0.0807), p05 -0.1099, r(f_hat, E) +0.22; f_aliph RMSE on aliphatic held-out 0.0653
+  dither  S/N  80 inv_c33 noda   n= 84: median -0.0554, p95 0.0725 (p95 - median 0.1279), p05 -0.1657, r(f_hat, E) -0.28; f_aliph RMSE on aliphatic held-out 0.0911
+  dither  S/N  80 inv_c33 mai33  n= 84: median +0.0239, p95 0.1620 (p95 - median 0.1382), p05 -0.0902, r(f_hat, E) +0.22; f_aliph RMSE on aliphatic held-out 0.0765
+  dither  S/N  80 inv_c33 da_p25 n= 84: median +0.0144, p95 0.1133 (p95 - median 0.0989), p05 -0.0844, r(f_hat, E) +0.17; f_aliph RMSE on aliphatic held-out 0.0652
+  dither  S/N  80 inv_c33 da_m25 n= 84: median -0.0268, p95 0.0874 (p95 - median 0.1142), p05 -0.0920, r(f_hat, E) +0.23; f_aliph RMSE on aliphatic held-out 0.0658
+  dither  S/N  80 inv_m2 tdep   n=252: median -0.0030, p95 0.1027 (p95 - median 0.1057), p05 -0.1018, r(f_hat, E) +0.21; f_aliph RMSE on aliphatic held-out 0.0629
+  dither  S/N  80 inv_m2 hb343  n= 84: median +0.0126, p95 0.0960 (p95 - median 0.0834), p05 -0.1222, r(f_hat, E) +0.31; f_aliph RMSE on aliphatic held-out 0.0645
+  dither  S/N  80 inv_m2 noda   n= 84: median -0.0738, p95 0.0396 (p95 - median 0.1134), p05 -0.1798, r(f_hat, E) -0.22; f_aliph RMSE on aliphatic held-out 0.0955
+  dither  S/N  80 inv_m2 mai33  n= 84: median +0.0208, p95 0.1517 (p95 - median 0.1309), p05 -0.0773, r(f_hat, E) +0.39; f_aliph RMSE on aliphatic held-out 0.0747
+  dither  S/N  80 inv_m2 da_p25 n= 84: median +0.0145, p95 0.1123 (p95 - median 0.0978), p05 -0.0774, r(f_hat, E) +0.27; f_aliph RMSE on aliphatic held-out 0.0647
+  dither  S/N  80 inv_m2 da_m25 n= 84: median -0.0262, p95 0.0802 (p95 - median 0.1065), p05 -0.1071, r(f_hat, E) +0.34; f_aliph RMSE on aliphatic held-out 0.0639
+  dither  S/N  80 inv_m3 tdep   n=252: median -0.0013, p95 0.0940 (p95 - median 0.0953), p05 -0.0895, r(f_hat, E) +0.12; f_aliph RMSE on aliphatic held-out 0.0594
+  dither  S/N  80 inv_m3 hb343  n= 84: median +0.0119, p95 0.0831 (p95 - median 0.0712), p05 -0.1129, r(f_hat, E) +0.24; f_aliph RMSE on aliphatic held-out 0.0604
+  dither  S/N  80 inv_m3 noda   n= 84: median -0.0703, p95 0.0303 (p95 - median 0.1006), p05 -0.1676, r(f_hat, E) -0.31; f_aliph RMSE on aliphatic held-out 0.0934
+  dither  S/N  80 inv_m3 mai33  n= 84: median +0.0198, p95 0.1471 (p95 - median 0.1273), p05 -0.0664, r(f_hat, E) +0.33; f_aliph RMSE on aliphatic held-out 0.0728
+  dither  S/N  80 inv_m3 da_p25 n= 84: median +0.0165, p95 0.0993 (p95 - median 0.0828), p05 -0.0770, r(f_hat, E) +0.18; f_aliph RMSE on aliphatic held-out 0.0609
+  dither  S/N  80 inv_m3 da_m25 n= 84: median -0.0240, p95 0.0817 (p95 - median 0.1057), p05 -0.0980, r(f_hat, E) +0.25; f_aliph RMSE on aliphatic held-out 0.0607
+  dither  S/N 200 multi tdep   n=252: median +0.0235, p95 0.0599 (p95 - median 0.0364), p05 -0.0078, r(f_hat, E) +0.51; f_aliph RMSE on aliphatic held-out 0.0258
+  dither  S/N 200 ratio tdep   n=252: median +0.0371, p95 0.0855 (p95 - median 0.0484), p05 -0.0043, r(f_hat, E) +0.86; f_aliph RMSE on aliphatic held-out 0.0346
+  dither  S/N 200 inv   tdep   n=252: median -0.0102, p95 0.1143 (p95 - median 0.1245), p05 -0.1166, r(f_hat, E) +0.86; f_aliph RMSE on aliphatic held-out 0.0590
+  dither  S/N 200 inv   hb343  n= 84: median -0.0024, p95 0.1185 (p95 - median 0.1209), p05 -0.1010, r(f_hat, E) +0.89; f_aliph RMSE on aliphatic held-out 0.0648
+  dither  S/N 200 inv   noda   n= 84: median -0.0799, p95 0.0033 (p95 - median 0.0831), p05 -0.1554, r(f_hat, E) +0.77; f_aliph RMSE on aliphatic held-out 0.0844
+  dither  S/N 200 inv   mai33  n= 84: median +0.0041, p95 0.1698 (p95 - median 0.1657), p05 -0.1278, r(f_hat, E) +0.82; f_aliph RMSE on aliphatic held-out 0.0917
+  dither  S/N 200 inv   da_p25 n= 84: median +0.0085, p95 0.1324 (p95 - median 0.1239), p05 -0.0974, r(f_hat, E) +0.89; f_aliph RMSE on aliphatic held-out 0.0636
+  dither  S/N 200 inv   da_m25 n= 84: median -0.0335, p95 0.0834 (p95 - median 0.1169), p05 -0.1102, r(f_hat, E) +0.86; f_aliph RMSE on aliphatic held-out 0.0568
+  dither  S/N 200 inv_lam33 tdep   n=252: median +0.0001, p95 0.0537 (p95 - median 0.0536), p05 -0.0532, r(f_hat, E) +0.36; f_aliph RMSE on aliphatic held-out 0.0341
+  dither  S/N 200 inv_lam33 hb343  n= 84: median +0.0098, p95 0.0600 (p95 - median 0.0502), p05 -0.0442, r(f_hat, E) +0.57; f_aliph RMSE on aliphatic held-out 0.0390
+  dither  S/N 200 inv_lam33 noda   n= 84: median -0.0638, p95 -0.0149 (p95 - median 0.0489), p05 -0.1283, r(f_hat, E) -0.30; f_aliph RMSE on aliphatic held-out 0.0800
+  dither  S/N 200 inv_lam33 mai33  n= 84: median +0.0287, p95 0.1000 (p95 - median 0.0713), p05 -0.0420, r(f_hat, E) +0.43; f_aliph RMSE on aliphatic held-out 0.0497
+  dither  S/N 200 inv_lam33 da_p25 n= 84: median +0.0152, p95 0.0704 (p95 - median 0.0552), p05 -0.0366, r(f_hat, E) +0.58; f_aliph RMSE on aliphatic held-out 0.0375
+  dither  S/N 200 inv_lam33 da_m25 n= 84: median -0.0159, p95 0.0355 (p95 - median 0.0515), p05 -0.0634, r(f_hat, E) +0.21; f_aliph RMSE on aliphatic held-out 0.0376
+  dither  S/N 200 inv_self tdep   n=252: median -0.0102, p95 0.1143 (p95 - median 0.1245), p05 -0.1166, r(f_hat, E) +0.86; f_aliph RMSE on aliphatic held-out 0.0590
+  dither  S/N 200 inv_self hb343  n= 84: median -0.0095, p95 0.1108 (p95 - median 0.1203), p05 -0.1076, r(f_hat, E) +0.89; f_aliph RMSE on aliphatic held-out 0.0642
+  dither  S/N 200 inv_self noda   n= 84: median -0.0114, p95 0.0734 (p95 - median 0.0848), p05 -0.0884, r(f_hat, E) +0.77; f_aliph RMSE on aliphatic held-out 0.0432
+  dither  S/N 200 inv_self mai33  n= 84: median -0.0171, p95 0.1432 (p95 - median 0.1603), p05 -0.1446, r(f_hat, E) +0.82; f_aliph RMSE on aliphatic held-out 0.0859
+  dither  S/N 200 inv_self da_p25 n= 84: median -0.0062, p95 0.1161 (p95 - median 0.1223), p05 -0.1108, r(f_hat, E) +0.89; f_aliph RMSE on aliphatic held-out 0.0613
+  dither  S/N 200 inv_self da_m25 n= 84: median -0.0158, p95 0.0996 (p95 - median 0.1154), p05 -0.0916, r(f_hat, E) +0.86; f_aliph RMSE on aliphatic held-out 0.0530
+  dither  S/N 200 inv_c33 tdep   n=252: median +0.0043, p95 0.0498 (p95 - median 0.0456), p05 -0.0531, r(f_hat, E) +0.18; f_aliph RMSE on aliphatic held-out 0.0340
+  dither  S/N 200 inv_c33 hb343  n= 84: median +0.0088, p95 0.0594 (p95 - median 0.0505), p05 -0.0471, r(f_hat, E) +0.29; f_aliph RMSE on aliphatic held-out 0.0382
+  dither  S/N 200 inv_c33 noda   n= 84: median -0.0535, p95 0.0045 (p95 - median 0.0579), p05 -0.1205, r(f_hat, E) -0.45; f_aliph RMSE on aliphatic held-out 0.0717
+  dither  S/N 200 inv_c33 mai33  n= 84: median +0.0263, p95 0.0999 (p95 - median 0.0735), p05 -0.0371, r(f_hat, E) +0.23; f_aliph RMSE on aliphatic held-out 0.0521
+  dither  S/N 200 inv_c33 da_p25 n= 84: median +0.0165, p95 0.0719 (p95 - median 0.0554), p05 -0.0337, r(f_hat, E) +0.42; f_aliph RMSE on aliphatic held-out 0.0368
+  dither  S/N 200 inv_c33 da_m25 n= 84: median -0.0084, p95 0.0377 (p95 - median 0.0461), p05 -0.0642, r(f_hat, E) +0.01; f_aliph RMSE on aliphatic held-out 0.0363
+  dither  S/N 200 inv_m2 tdep   n=252: median +0.0039, p95 0.0595 (p95 - median 0.0556), p05 -0.0574, r(f_hat, E) +0.36; f_aliph RMSE on aliphatic held-out 0.0371
+  dither  S/N 200 inv_m2 hb343  n= 84: median +0.0099, p95 0.0604 (p95 - median 0.0505), p05 -0.0539, r(f_hat, E) +0.48; f_aliph RMSE on aliphatic held-out 0.0413
+  dither  S/N 200 inv_m2 noda   n= 84: median -0.0622, p95 -0.0079 (p95 - median 0.0544), p05 -0.1293, r(f_hat, E) -0.26; f_aliph RMSE on aliphatic held-out 0.0792
+  dither  S/N 200 inv_m2 mai33  n= 84: median +0.0303, p95 0.1094 (p95 - median 0.0792), p05 -0.0429, r(f_hat, E) +0.40; f_aliph RMSE on aliphatic held-out 0.0537
+  dither  S/N 200 inv_m2 da_p25 n= 84: median +0.0162, p95 0.0692 (p95 - median 0.0530), p05 -0.0417, r(f_hat, E) +0.57; f_aliph RMSE on aliphatic held-out 0.0404
+  dither  S/N 200 inv_m2 da_m25 n= 84: median -0.0139, p95 0.0418 (p95 - median 0.0557), p05 -0.0689, r(f_hat, E) +0.17; f_aliph RMSE on aliphatic held-out 0.0399
+  dither  S/N 200 inv_m3 tdep   n=252: median +0.0044, p95 0.0553 (p95 - median 0.0508), p05 -0.0536, r(f_hat, E) +0.31; f_aliph RMSE on aliphatic held-out 0.0354
+  dither  S/N 200 inv_m3 hb343  n= 84: median +0.0089, p95 0.0563 (p95 - median 0.0474), p05 -0.0496, r(f_hat, E) +0.44; f_aliph RMSE on aliphatic held-out 0.0394
+  dither  S/N 200 inv_m3 noda   n= 84: median -0.0640, p95 -0.0013 (p95 - median 0.0628), p05 -0.1239, r(f_hat, E) -0.33; f_aliph RMSE on aliphatic held-out 0.0784
+  dither  S/N 200 inv_m3 mai33  n= 84: median +0.0268, p95 0.1085 (p95 - median 0.0817), p05 -0.0354, r(f_hat, E) +0.40; f_aliph RMSE on aliphatic held-out 0.0527
+  dither  S/N 200 inv_m3 da_p25 n= 84: median +0.0164, p95 0.0687 (p95 - median 0.0523), p05 -0.0374, r(f_hat, E) +0.53; f_aliph RMSE on aliphatic held-out 0.0384
+  dither  S/N 200 inv_m3 da_m25 n= 84: median -0.0124, p95 0.0455 (p95 - median 0.0579), p05 -0.0675, r(f_hat, E) +0.11; f_aliph RMSE on aliphatic held-out 0.0384
+  nirspec S/N   0 multi tdep   n= 84: median +0.0172, p95 0.0414 (p95 - median 0.0241), p05 -0.0050, r(f_hat, E) +0.56; f_aliph RMSE on aliphatic held-out 0.0223
+  nirspec S/N   0 ratio tdep   n= 84: median +0.0299, p95 0.0816 (p95 - median 0.0517), p05 +0.0002, r(f_hat, E) +0.90; f_aliph RMSE on aliphatic held-out 0.0329
+  nirspec S/N   0 inv   tdep   n= 84: median -0.0119, p95 0.0978 (p95 - median 0.1097), p05 -0.0750, r(f_hat, E) +0.90; f_aliph RMSE on aliphatic held-out 0.0503
+  nirspec S/N   0 inv   hb343  n= 84: median -0.0084, p95 0.1137 (p95 - median 0.1221), p05 -0.0745, r(f_hat, E) +0.90; f_aliph RMSE on aliphatic held-out 0.0540
+  nirspec S/N   0 inv   noda   n= 84: median -0.0790, p95 -0.0219 (p95 - median 0.0572), p05 -0.1142, r(f_hat, E) +0.84; f_aliph RMSE on aliphatic held-out 0.0820
+  nirspec S/N   0 inv   mai33  n= 84: median -0.0012, p95 0.1764 (p95 - median 0.1776), p05 -0.0782, r(f_hat, E) +0.81; f_aliph RMSE on aliphatic held-out 0.0870
+  nirspec S/N   0 inv   da_p25 n= 84: median +0.0062, p95 0.1255 (p95 - median 0.1194), p05 -0.0682, r(f_hat, E) +0.90; f_aliph RMSE on aliphatic held-out 0.0590
+  nirspec S/N   0 inv   da_m25 n= 84: median -0.0278, p95 0.0672 (p95 - median 0.0950), p05 -0.0835, r(f_hat, E) +0.89; f_aliph RMSE on aliphatic held-out 0.0489
+  nirspec S/N   0 inv_lam33 tdep   n= 84: median +0.0024, p95 0.0327 (p95 - median 0.0302), p05 -0.0365, r(f_hat, E) +0.44; f_aliph RMSE on aliphatic held-out 0.0269
+  nirspec S/N   0 inv_lam33 hb343  n= 84: median +0.0079, p95 0.0510 (p95 - median 0.0430), p05 -0.0324, r(f_hat, E) +0.57; f_aliph RMSE on aliphatic held-out 0.0286
+  nirspec S/N   0 inv_lam33 noda   n= 84: median -0.0734, p95 -0.0316 (p95 - median 0.0418), p05 -0.0985, r(f_hat, E) -0.57; f_aliph RMSE on aliphatic held-out 0.0825
+  nirspec S/N   0 inv_lam33 mai33  n= 84: median +0.0254, p95 0.0846 (p95 - median 0.0592), p05 -0.0200, r(f_hat, E) +0.35; f_aliph RMSE on aliphatic held-out 0.0426
+  nirspec S/N   0 inv_lam33 da_p25 n= 84: median +0.0198, p95 0.0590 (p95 - median 0.0392), p05 -0.0192, r(f_hat, E) +0.60; f_aliph RMSE on aliphatic held-out 0.0335
+  nirspec S/N   0 inv_lam33 da_m25 n= 84: median -0.0145, p95 0.0108 (p95 - median 0.0253), p05 -0.0499, r(f_hat, E) +0.20; f_aliph RMSE on aliphatic held-out 0.0332
+  nirspec S/N   0 inv_self tdep   n= 84: median -0.0119, p95 0.0978 (p95 - median 0.1097), p05 -0.0750, r(f_hat, E) +0.90; f_aliph RMSE on aliphatic held-out 0.0503
+  nirspec S/N   0 inv_self hb343  n= 84: median -0.0138, p95 0.1083 (p95 - median 0.1221), p05 -0.0799, r(f_hat, E) +0.90; f_aliph RMSE on aliphatic held-out 0.0540
+  nirspec S/N   0 inv_self noda   n= 84: median -0.0064, p95 0.0525 (p95 - median 0.0590), p05 -0.0426, r(f_hat, E) +0.84; f_aliph RMSE on aliphatic held-out 0.0311
+  nirspec S/N   0 inv_self mai33  n= 84: median -0.0202, p95 0.1470 (p95 - median 0.1672), p05 -0.0927, r(f_hat, E) +0.81; f_aliph RMSE on aliphatic held-out 0.0792
+  nirspec S/N   0 inv_self da_p25 n= 84: median -0.0120, p95 0.1060 (p95 - median 0.1180), p05 -0.0856, r(f_hat, E) +0.90; f_aliph RMSE on aliphatic held-out 0.0559
+  nirspec S/N   0 inv_self da_m25 n= 84: median -0.0095, p95 0.0864 (p95 - median 0.0959), p05 -0.0658, r(f_hat, E) +0.89; f_aliph RMSE on aliphatic held-out 0.0447
+  nirspec S/N   0 inv_c33 tdep   n= 84: median +0.0019, p95 0.0450 (p95 - median 0.0431), p05 -0.0362, r(f_hat, E) +0.40; f_aliph RMSE on aliphatic held-out 0.0296
+  nirspec S/N   0 inv_c33 hb343  n= 84: median +0.0065, p95 0.0592 (p95 - median 0.0527), p05 -0.0332, r(f_hat, E) +0.51; f_aliph RMSE on aliphatic held-out 0.0316
+  nirspec S/N   0 inv_c33 noda   n= 84: median -0.0709, p95 -0.0222 (p95 - median 0.0488), p05 -0.0964, r(f_hat, E) -0.58; f_aliph RMSE on aliphatic held-out 0.0806
+  nirspec S/N   0 inv_c33 mai33  n= 84: median +0.0159, p95 0.1163 (p95 - median 0.1003), p05 -0.0300, r(f_hat, E) +0.40; f_aliph RMSE on aliphatic held-out 0.0524
+  nirspec S/N   0 inv_c33 da_p25 n= 84: median +0.0171, p95 0.0703 (p95 - median 0.0531), p05 -0.0237, r(f_hat, E) +0.56; f_aliph RMSE on aliphatic held-out 0.0364
+  nirspec S/N   0 inv_c33 da_m25 n= 84: median -0.0157, p95 0.0183 (p95 - median 0.0340), p05 -0.0468, r(f_hat, E) +0.16; f_aliph RMSE on aliphatic held-out 0.0347
+  nirspec S/N   0 inv_m2 tdep   n= 84: median +0.0006, p95 0.0622 (p95 - median 0.0615), p05 -0.0504, r(f_hat, E) +0.51; f_aliph RMSE on aliphatic held-out 0.0358
+  nirspec S/N   0 inv_m2 hb343  n= 84: median +0.0062, p95 0.0667 (p95 - median 0.0605), p05 -0.0484, r(f_hat, E) +0.60; f_aliph RMSE on aliphatic held-out 0.0378
+  nirspec S/N   0 inv_m2 noda   n= 84: median -0.0755, p95 -0.0213 (p95 - median 0.0543), p05 -0.1195, r(f_hat, E) -0.32; f_aliph RMSE on aliphatic held-out 0.0893
+  nirspec S/N   0 inv_m2 mai33  n= 84: median +0.0214, p95 0.1354 (p95 - median 0.1140), p05 -0.0366, r(f_hat, E) +0.34; f_aliph RMSE on aliphatic held-out 0.0595
+  nirspec S/N   0 inv_m2 da_p25 n= 84: median +0.0219, p95 0.0846 (p95 - median 0.0627), p05 -0.0350, r(f_hat, E) +0.63; f_aliph RMSE on aliphatic held-out 0.0433
+  nirspec S/N   0 inv_m2 da_m25 n= 84: median -0.0187, p95 0.0351 (p95 - median 0.0538), p05 -0.0629, r(f_hat, E) +0.34; f_aliph RMSE on aliphatic held-out 0.0404
+  nirspec S/N   0 inv_m3 tdep   n= 84: median +0.0006, p95 0.0516 (p95 - median 0.0510), p05 -0.0429, r(f_hat, E) +0.47; f_aliph RMSE on aliphatic held-out 0.0333
+  nirspec S/N   0 inv_m3 hb343  n= 84: median +0.0069, p95 0.0616 (p95 - median 0.0547), p05 -0.0397, r(f_hat, E) +0.57; f_aliph RMSE on aliphatic held-out 0.0352
+  nirspec S/N   0 inv_m3 noda   n= 84: median -0.0736, p95 -0.0225 (p95 - median 0.0512), p05 -0.1138, r(f_hat, E) -0.43; f_aliph RMSE on aliphatic held-out 0.0869
+  nirspec S/N   0 inv_m3 mai33  n= 84: median +0.0181, p95 0.1246 (p95 - median 0.1065), p05 -0.0292, r(f_hat, E) +0.36; f_aliph RMSE on aliphatic held-out 0.0577
+  nirspec S/N   0 inv_m3 da_p25 n= 84: median +0.0193, p95 0.0762 (p95 - median 0.0569), p05 -0.0289, r(f_hat, E) +0.61; f_aliph RMSE on aliphatic held-out 0.0404
+  nirspec S/N   0 inv_m3 da_m25 n= 84: median -0.0157, p95 0.0292 (p95 - median 0.0449), p05 -0.0569, r(f_hat, E) +0.27; f_aliph RMSE on aliphatic held-out 0.0384
+  nirspec S/N  30 multi tdep   n=252: median +0.0208, p95 0.0476 (p95 - median 0.0268), p05 -0.0046, r(f_hat, E) +0.50; f_aliph RMSE on aliphatic held-out 0.0256  FAIL
+  nirspec S/N  30 ratio tdep   n=252: median +0.0318, p95 0.0826 (p95 - median 0.0509), p05 -0.0025, r(f_hat, E) +0.87; f_aliph RMSE on aliphatic held-out 0.0338  FAIL
+  nirspec S/N  30 inv   tdep   n=252: median -0.0133, p95 0.1024 (p95 - median 0.1158), p05 -0.0914, r(f_hat, E) +0.87; f_aliph RMSE on aliphatic held-out 0.0540  FAIL
+  nirspec S/N  30 inv   hb343  n= 84: median -0.0019, p95 0.1132 (p95 - median 0.1152), p05 -0.0877, r(f_hat, E) +0.88; f_aliph RMSE on aliphatic held-out 0.0573  FAIL
+  nirspec S/N  30 inv   noda   n= 84: median -0.0804, p95 -0.0159 (p95 - median 0.0645), p05 -0.1211, r(f_hat, E) +0.77; f_aliph RMSE on aliphatic held-out 0.0835  FAIL
+  nirspec S/N  30 inv   mai33  n= 84: median +0.0071, p95 0.1821 (p95 - median 0.1749), p05 -0.0868, r(f_hat, E) +0.81; f_aliph RMSE on aliphatic held-out 0.0880  FAIL
+  nirspec S/N  30 inv   da_p25 n= 84: median +0.0060, p95 0.1368 (p95 - median 0.1308), p05 -0.0675, r(f_hat, E) +0.88; f_aliph RMSE on aliphatic held-out 0.0626  FAIL
+  nirspec S/N  30 inv   da_m25 n= 84: median -0.0360, p95 0.0683 (p95 - median 0.1043), p05 -0.1061, r(f_hat, E) +0.81; f_aliph RMSE on aliphatic held-out 0.0522  FAIL
+  nirspec S/N  30 inv_lam33 tdep   n=252: median -0.0011, p95 0.0459 (p95 - median 0.0470), p05 -0.0464, r(f_hat, E) +0.37; f_aliph RMSE on aliphatic held-out 0.0336  FAIL
+  nirspec S/N  30 inv_lam33 hb343  n= 84: median +0.0090, p95 0.0602 (p95 - median 0.0511), p05 -0.0437, r(f_hat, E) +0.52; f_aliph RMSE on aliphatic held-out 0.0348  FAIL
+  nirspec S/N  30 inv_lam33 noda   n= 84: median -0.0719, p95 -0.0119 (p95 - median 0.0600), p05 -0.1073, r(f_hat, E) -0.47; f_aliph RMSE on aliphatic held-out 0.0836  FAIL
+  nirspec S/N  30 inv_lam33 mai33  n= 84: median +0.0254, p95 0.0877 (p95 - median 0.0623), p05 -0.0229, r(f_hat, E) +0.36; f_aliph RMSE on aliphatic held-out 0.0467  FAIL
+  nirspec S/N  30 inv_lam33 da_p25 n= 84: median +0.0180, p95 0.0691 (p95 - median 0.0511), p05 -0.0301, r(f_hat, E) +0.56; f_aliph RMSE on aliphatic held-out 0.0395  FAIL
+  nirspec S/N  30 inv_lam33 da_m25 n= 84: median -0.0179, p95 0.0227 (p95 - median 0.0405), p05 -0.0706, r(f_hat, E) +0.10; f_aliph RMSE on aliphatic held-out 0.0382  FAIL
+  nirspec S/N  30 inv_self tdep   n=252: median -0.0133, p95 0.1024 (p95 - median 0.1158), p05 -0.0914, r(f_hat, E) +0.87; f_aliph RMSE on aliphatic held-out 0.0540  FAIL
+  nirspec S/N  30 inv_self hb343  n= 84: median -0.0071, p95 0.1081 (p95 - median 0.1152), p05 -0.0929, r(f_hat, E) +0.88; f_aliph RMSE on aliphatic held-out 0.0572  FAIL
+  nirspec S/N  30 inv_self noda   n= 84: median -0.0067, p95 0.0596 (p95 - median 0.0663), p05 -0.0484, r(f_hat, E) +0.77; f_aliph RMSE on aliphatic held-out 0.0365  FAIL
+  nirspec S/N  30 inv_self mai33  n= 84: median -0.0125, p95 0.1521 (p95 - median 0.1646), p05 -0.1009, r(f_hat, E) +0.81; f_aliph RMSE on aliphatic held-out 0.0801  FAIL
+  nirspec S/N  30 inv_self da_p25 n= 84: median -0.0124, p95 0.1175 (p95 - median 0.1299), p05 -0.0855, r(f_hat, E) +0.88; f_aliph RMSE on aliphatic held-out 0.0601  FAIL
+  nirspec S/N  30 inv_self da_m25 n= 84: median -0.0173, p95 0.0870 (p95 - median 0.1043), p05 -0.0873, r(f_hat, E) +0.81; f_aliph RMSE on aliphatic held-out 0.0475  FAIL
+  nirspec S/N  30 inv_c33 tdep   n=252: median -0.0002, p95 0.0545 (p95 - median 0.0547), p05 -0.0464, r(f_hat, E) +0.34; f_aliph RMSE on aliphatic held-out 0.0356  FAIL
+  nirspec S/N  30 inv_c33 hb343  n= 84: median +0.0080, p95 0.0668 (p95 - median 0.0588), p05 -0.0412, r(f_hat, E) +0.49; f_aliph RMSE on aliphatic held-out 0.0368  FAIL
+  nirspec S/N  30 inv_c33 noda   n= 84: median -0.0668, p95 -0.0035 (p95 - median 0.0633), p05 -0.1031, r(f_hat, E) -0.52; f_aliph RMSE on aliphatic held-out 0.0809  FAIL
+  nirspec S/N  30 inv_c33 mai33  n= 84: median +0.0140, p95 0.1182 (p95 - median 0.1041), p05 -0.0262, r(f_hat, E) +0.40; f_aliph RMSE on aliphatic held-out 0.0550  FAIL
+  nirspec S/N  30 inv_c33 da_p25 n= 84: median +0.0147, p95 0.0802 (p95 - median 0.0655), p05 -0.0330, r(f_hat, E) +0.51; f_aliph RMSE on aliphatic held-out 0.0414  FAIL
+  nirspec S/N  30 inv_c33 da_m25 n= 84: median -0.0167, p95 0.0324 (p95 - median 0.0491), p05 -0.0681, r(f_hat, E) +0.05; f_aliph RMSE on aliphatic held-out 0.0392  FAIL
+  nirspec S/N  30 inv_m2 tdep   n=252: median -0.0012, p95 0.0737 (p95 - median 0.0749), p05 -0.0640, r(f_hat, E) +0.45; f_aliph RMSE on aliphatic held-out 0.0437  FAIL
+  nirspec S/N  30 inv_m2 hb343  n= 84: median +0.0074, p95 0.0746 (p95 - median 0.0671), p05 -0.0610, r(f_hat, E) +0.57; f_aliph RMSE on aliphatic held-out 0.0445  FAIL
+  nirspec S/N  30 inv_m2 noda   n= 84: median -0.0726, p95 -0.0097 (p95 - median 0.0628), p05 -0.1255, r(f_hat, E) -0.27; f_aliph RMSE on aliphatic held-out 0.0904  FAIL
+  nirspec S/N  30 inv_m2 mai33  n= 84: median +0.0216, p95 0.1346 (p95 - median 0.1130), p05 -0.0348, r(f_hat, E) +0.38; f_aliph RMSE on aliphatic held-out 0.0637  FAIL
+  nirspec S/N  30 inv_m2 da_p25 n= 84: median +0.0180, p95 0.0984 (p95 - median 0.0804), p05 -0.0468, r(f_hat, E) +0.61; f_aliph RMSE on aliphatic held-out 0.0494  FAIL
+  nirspec S/N  30 inv_m2 da_m25 n= 84: median -0.0221, p95 0.0373 (p95 - median 0.0594), p05 -0.0800, r(f_hat, E) +0.22; f_aliph RMSE on aliphatic held-out 0.0462  FAIL
+  nirspec S/N  30 inv_m3 tdep   n=252: median +0.0000, p95 0.0665 (p95 - median 0.0665), p05 -0.0540, r(f_hat, E) +0.40; f_aliph RMSE on aliphatic held-out 0.0405  FAIL
+  nirspec S/N  30 inv_m3 hb343  n= 84: median +0.0084, p95 0.0625 (p95 - median 0.0541), p05 -0.0499, r(f_hat, E) +0.54; f_aliph RMSE on aliphatic held-out 0.0412  FAIL
+  nirspec S/N  30 inv_m3 noda   n= 84: median -0.0708, p95 -0.0034 (p95 - median 0.0675), p05 -0.1207, r(f_hat, E) -0.38; f_aliph RMSE on aliphatic held-out 0.0878  FAIL
+  nirspec S/N  30 inv_m3 mai33  n= 84: median +0.0207, p95 0.1342 (p95 - median 0.1135), p05 -0.0345, r(f_hat, E) +0.39; f_aliph RMSE on aliphatic held-out 0.0616  FAIL
+  nirspec S/N  30 inv_m3 da_p25 n= 84: median +0.0197, p95 0.0922 (p95 - median 0.0725), p05 -0.0370, r(f_hat, E) +0.57; f_aliph RMSE on aliphatic held-out 0.0460  FAIL
+  nirspec S/N  30 inv_m3 da_m25 n= 84: median -0.0188, p95 0.0325 (p95 - median 0.0514), p05 -0.0734, r(f_hat, E) +0.14; f_aliph RMSE on aliphatic held-out 0.0437  FAIL
+  nirspec S/N  80 multi tdep   n=252: median +0.0186, p95 0.0419 (p95 - median 0.0233), p05 -0.0057, r(f_hat, E) +0.54; f_aliph RMSE on aliphatic held-out 0.0228
+  nirspec S/N  80 ratio tdep   n=252: median +0.0292, p95 0.0807 (p95 - median 0.0515), p05 +0.0009, r(f_hat, E) +0.89; f_aliph RMSE on aliphatic held-out 0.0329
+  nirspec S/N  80 inv   tdep   n=252: median -0.0141, p95 0.0962 (p95 - median 0.1103), p05 -0.0747, r(f_hat, E) +0.89; f_aliph RMSE on aliphatic held-out 0.0507
+  nirspec S/N  80 inv   hb343  n= 84: median -0.0077, p95 0.1128 (p95 - median 0.1206), p05 -0.0763, r(f_hat, E) +0.90; f_aliph RMSE on aliphatic held-out 0.0540
+  nirspec S/N  80 inv   noda   n= 84: median -0.0795, p95 -0.0208 (p95 - median 0.0587), p05 -0.1168, r(f_hat, E) +0.81; f_aliph RMSE on aliphatic held-out 0.0822
+  nirspec S/N  80 inv   mai33  n= 84: median +0.0024, p95 0.1779 (p95 - median 0.1755), p05 -0.0810, r(f_hat, E) +0.80; f_aliph RMSE on aliphatic held-out 0.0870
+  nirspec S/N  80 inv   da_p25 n= 84: median +0.0054, p95 0.1271 (p95 - median 0.1217), p05 -0.0707, r(f_hat, E) +0.90; f_aliph RMSE on aliphatic held-out 0.0590
+  nirspec S/N  80 inv   da_m25 n= 84: median -0.0287, p95 0.0658 (p95 - median 0.0945), p05 -0.0909, r(f_hat, E) +0.89; f_aliph RMSE on aliphatic held-out 0.0491
+  nirspec S/N  80 inv_lam33 tdep   n=252: median +0.0025, p95 0.0345 (p95 - median 0.0320), p05 -0.0393, r(f_hat, E) +0.41; f_aliph RMSE on aliphatic held-out 0.0281
+  nirspec S/N  80 inv_lam33 hb343  n= 84: median +0.0076, p95 0.0491 (p95 - median 0.0415), p05 -0.0353, r(f_hat, E) +0.57; f_aliph RMSE on aliphatic held-out 0.0293
+  nirspec S/N  80 inv_lam33 noda   n= 84: median -0.0715, p95 -0.0277 (p95 - median 0.0438), p05 -0.1029, r(f_hat, E) -0.52; f_aliph RMSE on aliphatic held-out 0.0828
+  nirspec S/N  80 inv_lam33 mai33  n= 84: median +0.0263, p95 0.0860 (p95 - median 0.0598), p05 -0.0270, r(f_hat, E) +0.35; f_aliph RMSE on aliphatic held-out 0.0432
+  nirspec S/N  80 inv_lam33 da_p25 n= 84: median +0.0213, p95 0.0613 (p95 - median 0.0400), p05 -0.0331, r(f_hat, E) +0.58; f_aliph RMSE on aliphatic held-out 0.0337
+  nirspec S/N  80 inv_lam33 da_m25 n= 84: median -0.0150, p95 0.0089 (p95 - median 0.0239), p05 -0.0514, r(f_hat, E) +0.27; f_aliph RMSE on aliphatic held-out 0.0339
+  nirspec S/N  80 inv_self tdep   n=252: median -0.0141, p95 0.0962 (p95 - median 0.1103), p05 -0.0747, r(f_hat, E) +0.89; f_aliph RMSE on aliphatic held-out 0.0507
+  nirspec S/N  80 inv_self hb343  n= 84: median -0.0140, p95 0.1076 (p95 - median 0.1216), p05 -0.0831, r(f_hat, E) +0.90; f_aliph RMSE on aliphatic held-out 0.0544
+  nirspec S/N  80 inv_self noda   n= 84: median -0.0074, p95 0.0536 (p95 - median 0.0610), p05 -0.0461, r(f_hat, E) +0.81; f_aliph RMSE on aliphatic held-out 0.0321
+  nirspec S/N  80 inv_self mai33  n= 84: median -0.0169, p95 0.1481 (p95 - median 0.1651), p05 -0.0955, r(f_hat, E) +0.80; f_aliph RMSE on aliphatic held-out 0.0791
+  nirspec S/N  80 inv_self da_p25 n= 84: median -0.0131, p95 0.1076 (p95 - median 0.1207), p05 -0.0886, r(f_hat, E) +0.90; f_aliph RMSE on aliphatic held-out 0.0562
+  nirspec S/N  80 inv_self da_m25 n= 84: median -0.0105, p95 0.0851 (p95 - median 0.0957), p05 -0.0735, r(f_hat, E) +0.89; f_aliph RMSE on aliphatic held-out 0.0451
+  nirspec S/N  80 inv_c33 tdep   n=252: median +0.0009, p95 0.0437 (p95 - median 0.0428), p05 -0.0368, r(f_hat, E) +0.37; f_aliph RMSE on aliphatic held-out 0.0307
+  nirspec S/N  80 inv_c33 hb343  n= 84: median +0.0059, p95 0.0601 (p95 - median 0.0542), p05 -0.0340, r(f_hat, E) +0.52; f_aliph RMSE on aliphatic held-out 0.0321
+  nirspec S/N  80 inv_c33 noda   n= 84: median -0.0682, p95 -0.0140 (p95 - median 0.0542), p05 -0.0992, r(f_hat, E) -0.54; f_aliph RMSE on aliphatic held-out 0.0808
+  nirspec S/N  80 inv_c33 mai33  n= 84: median +0.0159, p95 0.1156 (p95 - median 0.0997), p05 -0.0327, r(f_hat, E) +0.40; f_aliph RMSE on aliphatic held-out 0.0528
+  nirspec S/N  80 inv_c33 da_p25 n= 84: median +0.0201, p95 0.0746 (p95 - median 0.0546), p05 -0.0319, r(f_hat, E) +0.55; f_aliph RMSE on aliphatic held-out 0.0365
+  nirspec S/N  80 inv_c33 da_m25 n= 84: median -0.0149, p95 0.0179 (p95 - median 0.0327), p05 -0.0482, r(f_hat, E) +0.22; f_aliph RMSE on aliphatic held-out 0.0352
+  nirspec S/N  80 inv_m2 tdep   n=252: median +0.0006, p95 0.0630 (p95 - median 0.0624), p05 -0.0526, r(f_hat, E) +0.49; f_aliph RMSE on aliphatic held-out 0.0373
+  nirspec S/N  80 inv_m2 hb343  n= 84: median +0.0061, p95 0.0720 (p95 - median 0.0659), p05 -0.0497, r(f_hat, E) +0.60; f_aliph RMSE on aliphatic held-out 0.0385
+  nirspec S/N  80 inv_m2 noda   n= 84: median -0.0726, p95 -0.0235 (p95 - median 0.0491), p05 -0.1242, r(f_hat, E) -0.28; f_aliph RMSE on aliphatic held-out 0.0897
+  nirspec S/N  80 inv_m2 mai33  n= 84: median +0.0246, p95 0.1397 (p95 - median 0.1151), p05 -0.0407, r(f_hat, E) +0.34; f_aliph RMSE on aliphatic held-out 0.0599
+  nirspec S/N  80 inv_m2 da_p25 n= 84: median +0.0189, p95 0.0873 (p95 - median 0.0685), p05 -0.0388, r(f_hat, E) +0.61; f_aliph RMSE on aliphatic held-out 0.0438
+  nirspec S/N  80 inv_m2 da_m25 n= 84: median -0.0185, p95 0.0407 (p95 - median 0.0592), p05 -0.0720, r(f_hat, E) +0.40; f_aliph RMSE on aliphatic held-out 0.0410
+  nirspec S/N  80 inv_m3 tdep   n=252: median +0.0004, p95 0.0557 (p95 - median 0.0553), p05 -0.0466, r(f_hat, E) +0.45; f_aliph RMSE on aliphatic held-out 0.0346
+  nirspec S/N  80 inv_m3 hb343  n= 84: median +0.0058, p95 0.0644 (p95 - median 0.0586), p05 -0.0433, r(f_hat, E) +0.57; f_aliph RMSE on aliphatic held-out 0.0358
+  nirspec S/N  80 inv_m3 noda   n= 84: median -0.0738, p95 -0.0229 (p95 - median 0.0509), p05 -0.1195, r(f_hat, E) -0.39; f_aliph RMSE on aliphatic held-out 0.0872
+  nirspec S/N  80 inv_m3 mai33  n= 84: median +0.0237, p95 0.1241 (p95 - median 0.1005), p05 -0.0369, r(f_hat, E) +0.36; f_aliph RMSE on aliphatic held-out 0.0581
+  nirspec S/N  80 inv_m3 da_p25 n= 84: median +0.0190, p95 0.0819 (p95 - median 0.0630), p05 -0.0316, r(f_hat, E) +0.59; f_aliph RMSE on aliphatic held-out 0.0408
+  nirspec S/N  80 inv_m3 da_m25 n= 84: median -0.0178, p95 0.0316 (p95 - median 0.0494), p05 -0.0592, r(f_hat, E) +0.33; f_aliph RMSE on aliphatic held-out 0.0390
+  nirspec S/N 200 multi tdep   n=252: median +0.0174, p95 0.0418 (p95 - median 0.0244), p05 -0.0059, r(f_hat, E) +0.57; f_aliph RMSE on aliphatic held-out 0.0224
+  nirspec S/N 200 ratio tdep   n=252: median +0.0302, p95 0.0820 (p95 - median 0.0517), p05 -0.0013, r(f_hat, E) +0.90; f_aliph RMSE on aliphatic held-out 0.0329
+  nirspec S/N 200 inv   tdep   n=252: median -0.0112, p95 0.0986 (p95 - median 0.1098), p05 -0.0782, r(f_hat, E) +0.90; f_aliph RMSE on aliphatic held-out 0.0505
+  nirspec S/N 200 inv   hb343  n= 84: median -0.0074, p95 0.1150 (p95 - median 0.1223), p05 -0.0757, r(f_hat, E) +0.90; f_aliph RMSE on aliphatic held-out 0.0543
+  nirspec S/N 200 inv   noda   n= 84: median -0.0795, p95 -0.0198 (p95 - median 0.0597), p05 -0.1166, r(f_hat, E) +0.84; f_aliph RMSE on aliphatic held-out 0.0820
+  nirspec S/N 200 inv   mai33  n= 84: median -0.0005, p95 0.1811 (p95 - median 0.1816), p05 -0.0793, r(f_hat, E) +0.81; f_aliph RMSE on aliphatic held-out 0.0871
+  nirspec S/N 200 inv   da_p25 n= 84: median +0.0028, p95 0.1277 (p95 - median 0.1249), p05 -0.0664, r(f_hat, E) +0.90; f_aliph RMSE on aliphatic held-out 0.0592
+  nirspec S/N 200 inv   da_m25 n= 84: median -0.0288, p95 0.0674 (p95 - median 0.0962), p05 -0.0870, r(f_hat, E) +0.89; f_aliph RMSE on aliphatic held-out 0.0491
+  nirspec S/N 200 inv_lam33 tdep   n=252: median +0.0032, p95 0.0342 (p95 - median 0.0310), p05 -0.0369, r(f_hat, E) +0.45; f_aliph RMSE on aliphatic held-out 0.0270
+  nirspec S/N 200 inv_lam33 hb343  n= 84: median +0.0062, p95 0.0517 (p95 - median 0.0455), p05 -0.0327, r(f_hat, E) +0.57; f_aliph RMSE on aliphatic held-out 0.0288
+  nirspec S/N 200 inv_lam33 noda   n= 84: median -0.0720, p95 -0.0283 (p95 - median 0.0438), p05 -0.0979, r(f_hat, E) -0.54; f_aliph RMSE on aliphatic held-out 0.0825
+  nirspec S/N 200 inv_lam33 mai33  n= 84: median +0.0247, p95 0.0876 (p95 - median 0.0629), p05 -0.0192, r(f_hat, E) +0.35; f_aliph RMSE on aliphatic held-out 0.0429
+  nirspec S/N 200 inv_lam33 da_p25 n= 84: median +0.0200, p95 0.0596 (p95 - median 0.0396), p05 -0.0202, r(f_hat, E) +0.60; f_aliph RMSE on aliphatic held-out 0.0337
+  nirspec S/N 200 inv_lam33 da_m25 n= 84: median -0.0148, p95 0.0132 (p95 - median 0.0280), p05 -0.0522, r(f_hat, E) +0.19; f_aliph RMSE on aliphatic held-out 0.0334
+  nirspec S/N 200 inv_self tdep   n=252: median -0.0112, p95 0.0986 (p95 - median 0.1098), p05 -0.0782, r(f_hat, E) +0.90; f_aliph RMSE on aliphatic held-out 0.0505
+  nirspec S/N 200 inv_self hb343  n= 84: median -0.0127, p95 0.1094 (p95 - median 0.1221), p05 -0.0809, r(f_hat, E) +0.90; f_aliph RMSE on aliphatic held-out 0.0541
+  nirspec S/N 200 inv_self noda   n= 84: median -0.0067, p95 0.0548 (p95 - median 0.0615), p05 -0.0449, r(f_hat, E) +0.84; f_aliph RMSE on aliphatic held-out 0.0313
+  nirspec S/N 200 inv_self mai33  n= 84: median -0.0194, p95 0.1512 (p95 - median 0.1705), p05 -0.0934, r(f_hat, E) +0.81; f_aliph RMSE on aliphatic held-out 0.0790
+  nirspec S/N 200 inv_self da_p25 n= 84: median -0.0154, p95 0.1081 (p95 - median 0.1235), p05 -0.0840, r(f_hat, E) +0.90; f_aliph RMSE on aliphatic held-out 0.0562
+  nirspec S/N 200 inv_self da_m25 n= 84: median -0.0104, p95 0.0867 (p95 - median 0.0971), p05 -0.0692, r(f_hat, E) +0.89; f_aliph RMSE on aliphatic held-out 0.0448
+  nirspec S/N 200 inv_c33 tdep   n=252: median +0.0019, p95 0.0462 (p95 - median 0.0443), p05 -0.0363, r(f_hat, E) +0.41; f_aliph RMSE on aliphatic held-out 0.0297
+  nirspec S/N 200 inv_c33 hb343  n= 84: median +0.0062, p95 0.0599 (p95 - median 0.0537), p05 -0.0325, r(f_hat, E) +0.52; f_aliph RMSE on aliphatic held-out 0.0318
+  nirspec S/N 200 inv_c33 noda   n= 84: median -0.0698, p95 -0.0191 (p95 - median 0.0507), p05 -0.0947, r(f_hat, E) -0.56; f_aliph RMSE on aliphatic held-out 0.0806
+  nirspec S/N 200 inv_c33 mai33  n= 84: median +0.0171, p95 0.1196 (p95 - median 0.1025), p05 -0.0283, r(f_hat, E) +0.40; f_aliph RMSE on aliphatic held-out 0.0527
+  nirspec S/N 200 inv_c33 da_p25 n= 84: median +0.0187, p95 0.0704 (p95 - median 0.0517), p05 -0.0244, r(f_hat, E) +0.56; f_aliph RMSE on aliphatic held-out 0.0365
+  nirspec S/N 200 inv_c33 da_m25 n= 84: median -0.0156, p95 0.0191 (p95 - median 0.0347), p05 -0.0494, r(f_hat, E) +0.14; f_aliph RMSE on aliphatic held-out 0.0349
+  nirspec S/N 200 inv_m2 tdep   n=252: median +0.0021, p95 0.0622 (p95 - median 0.0601), p05 -0.0517, r(f_hat, E) +0.52; f_aliph RMSE on aliphatic held-out 0.0359
+  nirspec S/N 200 inv_m2 hb343  n= 84: median +0.0069, p95 0.0695 (p95 - median 0.0626), p05 -0.0499, r(f_hat, E) +0.61; f_aliph RMSE on aliphatic held-out 0.0381
+  nirspec S/N 200 inv_m2 noda   n= 84: median -0.0756, p95 -0.0213 (p95 - median 0.0543), p05 -0.1213, r(f_hat, E) -0.28; f_aliph RMSE on aliphatic held-out 0.0892
+  nirspec S/N 200 inv_m2 mai33  n= 84: median +0.0235, p95 0.1342 (p95 - median 0.1106), p05 -0.0357, r(f_hat, E) +0.34; f_aliph RMSE on aliphatic held-out 0.0598
+  nirspec S/N 200 inv_m2 da_p25 n= 84: median +0.0233, p95 0.0855 (p95 - median 0.0622), p05 -0.0356, r(f_hat, E) +0.63; f_aliph RMSE on aliphatic held-out 0.0435
+  nirspec S/N 200 inv_m2 da_m25 n= 84: median -0.0181, p95 0.0383 (p95 - median 0.0564), p05 -0.0632, r(f_hat, E) +0.32; f_aliph RMSE on aliphatic held-out 0.0407
+  nirspec S/N 200 inv_m3 tdep   n=252: median +0.0029, p95 0.0529 (p95 - median 0.0500), p05 -0.0428, r(f_hat, E) +0.48; f_aliph RMSE on aliphatic held-out 0.0334
+  nirspec S/N 200 inv_m3 hb343  n= 84: median +0.0058, p95 0.0617 (p95 - median 0.0559), p05 -0.0412, r(f_hat, E) +0.57; f_aliph RMSE on aliphatic held-out 0.0354
+  nirspec S/N 200 inv_m3 noda   n= 84: median -0.0748, p95 -0.0186 (p95 - median 0.0563), p05 -0.1164, r(f_hat, E) -0.40; f_aliph RMSE on aliphatic held-out 0.0868
+  nirspec S/N 200 inv_m3 mai33  n= 84: median +0.0203, p95 0.1275 (p95 - median 0.1072), p05 -0.0293, r(f_hat, E) +0.36; f_aliph RMSE on aliphatic held-out 0.0580
+  nirspec S/N 200 inv_m3 da_p25 n= 84: median +0.0201, p95 0.0799 (p95 - median 0.0599), p05 -0.0301, r(f_hat, E) +0.60; f_aliph RMSE on aliphatic held-out 0.0406
+  nirspec S/N 200 inv_m3 da_m25 n= 84: median -0.0152, p95 0.0313 (p95 - median 0.0465), p05 -0.0552, r(f_hat, E) +0.25; f_aliph RMSE on aliphatic held-out 0.0387
+eta_CH2 on the main populations (train -> held-out, f_aliph >= 0.03; linear on A34,lam34,W351,lam33,rl,rf; null = sd):
+  single  S/N   0: RMSE 0.245 (null 0.282, n 656)
+  single  S/N  20: RMSE 0.280 (null 0.282, n 1968)
+  single  S/N  30: RMSE 0.276 (null 0.282, n 1968)
+  single  S/N  50: RMSE 0.271 (null 0.282, n 1968)
+  single  S/N  80: RMSE 0.265 (null 0.282, n 1968)
+  single  S/N 200: RMSE 0.250 (null 0.282, n 1968)
+  dither  S/N   0: RMSE 0.234 (null 0.282, n 656)
+  dither  S/N  20: RMSE 0.277 (null 0.282, n 1968)
+  dither  S/N  30: RMSE 0.278 (null 0.282, n 1968)
+  dither  S/N  50: RMSE 0.270 (null 0.282, n 1968)
+  dither  S/N  80: RMSE 0.265 (null 0.282, n 1968)
+  dither  S/N 200: RMSE 0.250 (null 0.282, n 1968)
+  nirspec S/N   0: RMSE 0.244 (null 0.282, n 656)
+  nirspec S/N  20: RMSE 0.254 (null 0.282, n 1968)
+  nirspec S/N  30: RMSE 0.251 (null 0.282, n 1968)
+  nirspec S/N  50: RMSE 0.247 (null 0.282, n 1968)
+  nirspec S/N  80: RMSE 0.247 (null 0.282, n 1968)
+  nirspec S/N 200: RMSE 0.244 (null 0.282, n 1968)
+Gate S3 cells: f_aliph target -> realised median (pure CH3 / pure CH2 / uniform): 0.05->0.050/0.050/0.050, 0.10->0.100/0.100/0.100, 0.15->0.150/0.150/0.150, 0.20->0.200/0.184/0.200, 0.25->0.250/0.219/0.245, 0.30->0.300/0.246/0.283
+  models pooled over cells (GroupKFold by population, scored per cell): 'pooled+ratio' on A34, lam34, W351, lam33 + the measured Slin and Sfit 3.4/3.3 (the gate's threshold); 'shape-only' without the ratios; 'fixed-f' per-cell model with the ratios (f known; upper bound)
+  tdep   single  S/N   0: pooled+ratio RMSE 0.29 0.23 0.19 0.19 0.20 0.18 AUC 0.88 1.00 1.00 1.00 1.00 1.00 | shape-only RMSE 0.30 0.29 0.24 0.21 0.23 0.24 AUC 0.85 0.98 1.00 0.99 0.98 1.00 | fixed-f RMSE 0.22 0.14 0.10 0.16 0.20 0.16 AUC 0.95 0.99 1.00 1.00 1.00 1.00 | threshold f_aliph 0.286 (robust 0.286)
+  tdep   single  S/N  20: pooled+ratio RMSE 0.29 0.31 0.31 0.26 0.29 0.31 AUC 0.59 0.59 0.68 0.68 0.75 0.73 | shape-only RMSE 0.29 0.31 0.31 0.26 0.29 0.31 AUC 0.57 0.62 0.66 0.66 0.74 0.73 | fixed-f RMSE 0.29 0.32 0.34 0.26 0.31 0.33 AUC 0.48 0.54 0.67 0.71 0.72 0.72 | threshold f_aliph None (robust None)
+  tdep   single  S/N  30: pooled+ratio RMSE 0.29 0.30 0.32 0.26 0.28 0.30 AUC 0.63 0.68 0.80 0.82 0.84 0.83 | shape-only RMSE 0.29 0.30 0.32 0.25 0.28 0.29 AUC 0.61 0.72 0.76 0.82 0.82 0.86 | fixed-f RMSE 0.31 0.31 0.35 0.27 0.30 0.31 AUC 0.63 0.69 0.78 0.80 0.83 0.82 | threshold f_aliph None (robust None)
+  tdep   single  S/N  50: pooled+ratio RMSE 0.29 0.29 0.30 0.26 0.28 0.30 AUC 0.68 0.75 0.85 0.88 0.86 0.89 | shape-only RMSE 0.29 0.29 0.30 0.26 0.28 0.30 AUC 0.68 0.76 0.86 0.88 0.87 0.90 | fixed-f RMSE 0.29 0.28 0.31 0.26 0.29 0.31 AUC 0.67 0.77 0.85 0.88 0.88 0.88 | threshold f_aliph None (robust None)
+  tdep   single  S/N  80: pooled+ratio RMSE 0.29 0.30 0.29 0.25 0.27 0.27 AUC 0.67 0.87 0.89 0.94 0.96 0.96 | shape-only RMSE 0.29 0.30 0.29 0.25 0.27 0.27 AUC 0.68 0.85 0.91 0.94 0.96 0.96 | fixed-f RMSE 0.30 0.32 0.28 0.31 0.29 0.26 AUC 0.66 0.87 0.92 0.95 0.98 0.96 | threshold f_aliph None (robust None)
+  tdep   single  S/N 200: pooled+ratio RMSE 0.28 0.26 0.24 0.22 0.25 0.23 AUC 0.77 0.97 0.99 0.99 0.99 1.00 | shape-only RMSE 0.28 0.27 0.25 0.22 0.24 0.24 AUC 0.75 0.94 0.99 0.98 0.97 0.99 | fixed-f RMSE 0.29 0.21 0.17 0.23 0.22 0.21 AUC 0.78 0.97 1.00 1.00 1.00 1.00 | threshold f_aliph None (robust None)
+  tdep   dither  S/N   0: pooled+ratio RMSE 0.29 0.22 0.26 0.25 0.27 0.30 AUC 0.93 0.99 1.00 0.97 0.95 0.90 | shape-only RMSE 0.30 0.27 0.28 0.25 0.27 0.31 AUC 0.91 0.94 0.99 0.96 0.93 0.88 | fixed-f RMSE 0.25 0.16 0.15 0.22 0.19 0.19 AUC 0.95 1.00 1.00 1.00 1.00 0.97 | threshold f_aliph None (robust None)
+  tdep   dither  S/N  20: pooled+ratio RMSE 0.29 0.30 0.31 0.26 0.30 0.31 AUC 0.57 0.56 0.72 0.73 0.72 0.69 | shape-only RMSE 0.29 0.30 0.31 0.26 0.30 0.31 AUC 0.58 0.54 0.63 0.69 0.70 0.67 | fixed-f RMSE 0.32 0.30 0.33 0.27 0.32 0.32 AUC 0.51 0.48 0.72 0.70 0.71 0.67 | threshold f_aliph None (robust None)
+  tdep   dither  S/N  30: pooled+ratio RMSE 0.28 0.30 0.32 0.26 0.28 0.31 AUC 0.61 0.59 0.75 0.75 0.80 0.81 | shape-only RMSE 0.28 0.30 0.32 0.27 0.29 0.31 AUC 0.61 0.59 0.72 0.71 0.77 0.81 | fixed-f RMSE 0.30 0.31 0.33 0.28 0.30 0.33 AUC 0.55 0.58 0.74 0.74 0.79 0.81 | threshold f_aliph None (robust None)
+  tdep   dither  S/N  50: pooled+ratio RMSE 0.29 0.30 0.31 0.26 0.29 0.31 AUC 0.61 0.65 0.84 0.81 0.85 0.77 | shape-only RMSE 0.29 0.30 0.31 0.26 0.29 0.31 AUC 0.60 0.66 0.84 0.80 0.84 0.75 | fixed-f RMSE 0.30 0.32 0.31 0.29 0.28 0.32 AUC 0.57 0.58 0.83 0.84 0.88 0.75 | threshold f_aliph None (robust None)
+  tdep   dither  S/N  80: pooled+ratio RMSE 0.29 0.29 0.28 0.26 0.29 0.31 AUC 0.64 0.78 0.85 0.87 0.86 0.79 | shape-only RMSE 0.29 0.29 0.29 0.25 0.28 0.31 AUC 0.63 0.78 0.86 0.88 0.87 0.80 | fixed-f RMSE 0.29 0.30 0.27 0.27 0.30 0.31 AUC 0.66 0.78 0.89 0.95 0.93 0.82 | threshold f_aliph None (robust None)
+  tdep   dither  S/N 200: pooled+ratio RMSE 0.29 0.24 0.27 0.25 0.27 0.30 AUC 0.83 0.94 0.98 0.91 0.91 0.87 | shape-only RMSE 0.30 0.28 0.29 0.25 0.27 0.30 AUC 0.80 0.90 0.97 0.93 0.92 0.86 | fixed-f RMSE 0.28 0.22 0.20 0.22 0.22 0.28 AUC 0.84 0.96 1.00 0.99 0.99 0.93 | threshold f_aliph None (robust None)
+  tdep   nirspec S/N   0: pooled+ratio RMSE 0.31 0.26 0.21 0.14 0.17 0.17 AUC 0.91 0.97 0.99 1.00 0.99 1.00 | shape-only RMSE 0.33 0.29 0.29 0.22 0.24 0.24 AUC 0.79 0.84 0.90 0.98 0.96 0.98 | fixed-f RMSE 0.22 0.18 0.13 0.07 0.09 0.11 AUC 0.98 1.00 0.98 1.00 1.00 1.00 | threshold f_aliph 0.2 (robust 0.2)
+  tdep   nirspec S/N  20: pooled+ratio RMSE 0.30 0.29 0.23 0.21 0.22 0.22 AUC 0.74 0.88 0.99 0.97 0.98 1.00 | shape-only RMSE 0.33 0.31 0.31 0.25 0.27 0.27 AUC 0.63 0.66 0.80 0.86 0.92 0.91 | fixed-f RMSE 0.27 0.26 0.19 0.20 0.12 0.13 AUC 0.82 0.93 0.99 1.00 1.00 1.00 | threshold f_aliph None (robust None)
+  tdep   nirspec S/N  30: pooled+ratio RMSE 0.31 0.27 0.21 0.18 0.20 0.20 AUC 0.79 0.95 1.00 1.00 0.98 1.00 | shape-only RMSE 0.34 0.29 0.29 0.23 0.25 0.25 AUC 0.59 0.74 0.86 0.92 0.94 0.95 | fixed-f RMSE 0.28 0.20 0.16 0.14 0.13 0.12 AUC 0.88 0.99 0.99 1.00 1.00 1.00 | threshold f_aliph 0.286 (robust None)
+  tdep   nirspec S/N  50: pooled+ratio RMSE 0.31 0.27 0.22 0.15 0.19 0.18 AUC 0.89 0.97 0.99 1.00 0.99 1.00 | shape-only RMSE 0.34 0.30 0.29 0.22 0.25 0.24 AUC 0.74 0.80 0.90 0.95 0.96 0.98 | fixed-f RMSE 0.27 0.20 0.16 0.10 0.10 0.12 AUC 0.94 1.00 0.99 1.00 1.00 1.00 | threshold f_aliph 0.2 (robust 0.286)
+  tdep   nirspec S/N  80: pooled+ratio RMSE 0.31 0.26 0.21 0.15 0.17 0.18 AUC 0.90 0.97 1.00 1.00 0.99 1.00 | shape-only RMSE 0.34 0.28 0.29 0.22 0.24 0.24 AUC 0.76 0.84 0.92 0.97 0.96 0.98 | fixed-f RMSE 0.23 0.20 0.15 0.09 0.09 0.10 AUC 0.97 1.00 0.98 1.00 1.00 1.00 | threshold f_aliph 0.2 (robust 0.2)
+  tdep   nirspec S/N 200: pooled+ratio RMSE 0.31 0.26 0.21 0.15 0.17 0.18 AUC 0.90 0.97 1.00 1.00 0.99 1.00 | shape-only RMSE 0.33 0.29 0.29 0.22 0.24 0.24 AUC 0.76 0.86 0.93 0.98 0.96 0.98 | fixed-f RMSE 0.22 0.17 0.13 0.08 0.09 0.11 AUC 0.97 1.00 0.98 1.00 1.00 1.00 | threshold f_aliph 0.2 (robust 0.2)
+  hb343  single  S/N  80: pooled+ratio RMSE 0.30 0.29 0.27 0.25 0.29 0.26 AUC 0.67 0.90 0.91 0.96 0.97 0.96 | shape-only RMSE 0.29 0.30 0.27 0.24 0.28 0.25 AUC 0.68 0.87 0.91 0.96 0.96 0.97 | fixed-f RMSE 0.30 0.29 0.27 0.28 0.30 0.23 AUC 0.66 0.88 0.92 0.96 0.97 0.97 | threshold f_aliph None (robust None) | cross bias -0.01 -0.07 +0.00 +0.00 -0.01 +0.03
+  hb343  single  S/N 200: pooled+ratio RMSE 0.29 0.26 0.25 0.23 0.26 0.24 AUC 0.79 0.95 0.99 1.00 0.99 1.00 | shape-only RMSE 0.30 0.26 0.26 0.23 0.25 0.26 AUC 0.75 0.92 0.99 0.99 0.97 0.99 | fixed-f RMSE 0.30 0.21 0.19 0.20 0.23 0.25 AUC 0.80 0.94 0.99 1.00 1.00 1.00 | threshold f_aliph None (robust None) | cross bias -0.05 -0.06 +0.02 +0.01 -0.00 +0.04
+  hb343  dither  S/N  80: pooled+ratio RMSE 0.26 0.29 0.29 0.27 0.28 0.31 AUC 0.68 0.75 0.84 0.85 0.85 0.84 | shape-only RMSE 0.27 0.29 0.30 0.27 0.28 0.31 AUC 0.68 0.74 0.86 0.88 0.87 0.85 | fixed-f RMSE 0.27 0.31 0.31 0.27 0.29 0.31 AUC 0.62 0.76 0.89 0.90 0.87 0.87 | threshold f_aliph None (robust None) | cross bias -0.06 -0.08 +0.01 +0.04 +0.03 +0.07
+  hb343  dither  S/N 200: pooled+ratio RMSE 0.29 0.23 0.28 0.25 0.28 0.29 AUC 0.76 0.95 0.95 0.93 0.92 0.90 | shape-only RMSE 0.30 0.28 0.29 0.25 0.28 0.30 AUC 0.72 0.92 0.96 0.94 0.92 0.87 | fixed-f RMSE 0.29 0.21 0.24 0.23 0.23 0.26 AUC 0.75 0.95 0.99 1.00 0.98 0.93 | threshold f_aliph None (robust None) | cross bias -0.09 -0.07 +0.02 +0.05 +0.03 +0.07
+  hb343  nirspec S/N  80: pooled+ratio RMSE 0.31 0.26 0.21 0.15 0.17 0.18 AUC 0.86 0.97 1.00 1.00 0.99 1.00 | shape-only RMSE 0.33 0.27 0.28 0.21 0.24 0.25 AUC 0.70 0.88 0.95 0.98 0.96 0.98 | fixed-f RMSE 0.24 0.18 0.13 0.10 0.10 0.11 AUC 0.96 1.00 0.99 1.00 1.00 1.00 | threshold f_aliph 0.2 (robust 0.2) | cross bias +0.12 +0.01 -0.01 -0.03 -0.07 -0.06
+  hb343  nirspec S/N 200: pooled+ratio RMSE 0.32 0.26 0.21 0.14 0.16 0.17 AUC 0.92 0.98 0.99 1.00 0.99 1.00 | shape-only RMSE 0.33 0.27 0.27 0.21 0.24 0.24 AUC 0.79 0.88 0.94 0.98 0.97 0.98 | fixed-f RMSE 0.22 0.19 0.13 0.09 0.09 0.11 AUC 0.98 1.00 0.98 1.00 1.00 1.00 | threshold f_aliph 0.2 (robust 0.2) | cross bias +0.11 +0.00 -0.02 -0.03 -0.07 -0.06
+  noda   single  S/N  80: pooled+ratio RMSE 0.28 0.29 0.29 0.25 0.28 0.29 AUC 0.73 0.83 0.90 0.93 0.89 0.94 | shape-only RMSE 0.28 0.29 0.28 0.25 0.28 0.28 AUC 0.74 0.82 0.90 0.92 0.90 0.95 | fixed-f RMSE 0.29 0.28 0.26 0.25 0.31 0.28 AUC 0.71 0.83 0.93 0.91 0.90 0.94 | threshold f_aliph None (robust None) | cross bias -0.04 -0.08 -0.01 +0.00 -0.03 +0.02
+  noda   single  S/N 200: pooled+ratio RMSE 0.30 0.25 0.25 0.23 0.25 0.23 AUC 0.74 0.92 0.96 0.97 0.97 0.99 | shape-only RMSE 0.29 0.27 0.28 0.23 0.25 0.25 AUC 0.74 0.88 0.95 0.95 0.95 0.98 | fixed-f RMSE 0.31 0.24 0.23 0.24 0.23 0.24 AUC 0.76 0.94 0.97 0.96 0.98 1.00 | threshold f_aliph None (robust None) | cross bias -0.13 -0.11 +0.05 +0.03 +0.00 +0.03
+  noda   dither  S/N  80: pooled+ratio RMSE 0.29 0.29 0.30 0.26 0.29 0.30 AUC 0.66 0.68 0.88 0.88 0.87 0.83 | shape-only RMSE 0.29 0.30 0.30 0.26 0.28 0.30 AUC 0.67 0.70 0.87 0.87 0.85 0.82 | fixed-f RMSE 0.30 0.30 0.28 0.25 0.27 0.31 AUC 0.67 0.68 0.91 0.91 0.89 0.86 | threshold f_aliph None (robust None) | cross bias -0.10 -0.11 -0.00 +0.05 +0.03 +0.08
+  noda   dither  S/N 200: pooled+ratio RMSE 0.29 0.27 0.29 0.26 0.29 0.31 AUC 0.67 0.86 0.92 0.89 0.88 0.79 | shape-only RMSE 0.29 0.29 0.30 0.25 0.28 0.30 AUC 0.67 0.82 0.93 0.91 0.89 0.84 | fixed-f RMSE 0.29 0.25 0.24 0.25 0.30 0.27 AUC 0.69 0.93 0.97 0.97 0.96 0.92 | threshold f_aliph None (robust None) | cross bias -0.15 -0.12 +0.04 +0.06 +0.04 +0.09
+  noda   nirspec S/N  80: pooled+ratio RMSE 0.29 0.24 0.20 0.16 0.20 0.15 AUC 0.87 0.96 0.98 0.99 0.97 0.99 | shape-only RMSE 0.30 0.27 0.21 0.16 0.20 0.19 AUC 0.89 0.96 0.98 0.98 0.98 0.98 | fixed-f RMSE 0.26 0.23 0.19 0.17 0.13 0.14 AUC 0.91 0.99 0.99 1.00 1.00 1.00 | threshold f_aliph 0.2 (robust 0.286) | cross bias -0.43 -0.36 -0.19 -0.24 -0.27 -0.26
+  noda   nirspec S/N 200: pooled+ratio RMSE 0.26 0.24 0.20 0.16 0.19 0.14 AUC 0.88 0.96 0.98 1.00 0.98 0.99 | shape-only RMSE 0.28 0.27 0.21 0.16 0.20 0.19 AUC 0.90 0.97 0.98 0.98 0.98 0.99 | fixed-f RMSE 0.24 0.22 0.19 0.17 0.12 0.13 AUC 0.93 0.99 0.99 1.00 1.00 1.00 | threshold f_aliph 0.2 (robust 0.286) | cross bias -0.43 -0.38 -0.22 -0.25 -0.28 -0.26
+  mai33  single  S/N  80: pooled+ratio RMSE 0.30 0.30 0.30 0.25 0.27 0.27 AUC 0.71 0.81 0.91 0.93 0.91 0.92 | shape-only RMSE 0.29 0.30 0.31 0.25 0.27 0.28 AUC 0.69 0.75 0.92 0.93 0.90 0.89 | fixed-f RMSE 0.31 0.30 0.29 0.27 0.30 0.28 AUC 0.70 0.81 0.93 0.94 0.93 0.90 | threshold f_aliph None (robust None) | cross bias -0.02 -0.07 +0.03 +0.04 +0.05 +0.07
+  mai33  single  S/N 200: pooled+ratio RMSE 0.28 0.28 0.26 0.23 0.25 0.22 AUC 0.81 0.93 0.99 1.00 0.99 0.99 | shape-only RMSE 0.28 0.30 0.29 0.24 0.27 0.26 AUC 0.76 0.86 0.96 0.97 0.96 0.95 | fixed-f RMSE 0.29 0.26 0.24 0.23 0.27 0.22 AUC 0.81 0.95 0.99 0.99 0.99 0.98 | threshold f_aliph None (robust None) | cross bias -0.08 -0.08 +0.04 +0.08 +0.07 +0.12
+  mai33  dither  S/N  80: pooled+ratio RMSE 0.28 0.29 0.31 0.25 0.29 0.31 AUC 0.64 0.75 0.84 0.82 0.80 0.80 | shape-only RMSE 0.28 0.30 0.31 0.26 0.29 0.32 AUC 0.63 0.72 0.85 0.83 0.81 0.73 | fixed-f RMSE 0.28 0.30 0.32 0.29 0.33 0.31 AUC 0.60 0.79 0.88 0.86 0.83 0.79 | threshold f_aliph None (robust None) | cross bias -0.07 -0.08 +0.03 +0.05 +0.05 +0.10
+  mai33  dither  S/N 200: pooled+ratio RMSE 0.28 0.24 0.27 0.24 0.26 0.29 AUC 0.77 0.89 0.94 0.92 0.88 0.88 | shape-only RMSE 0.29 0.29 0.30 0.26 0.28 0.31 AUC 0.69 0.79 0.91 0.92 0.87 0.75 | fixed-f RMSE 0.29 0.24 0.23 0.23 0.25 0.29 AUC 0.76 0.93 0.96 0.98 0.92 0.86 | threshold f_aliph None (robust None) | cross bias -0.10 -0.09 +0.03 +0.07 +0.06 +0.11
+  mai33  nirspec S/N  80: pooled+ratio RMSE 0.31 0.28 0.25 0.18 0.23 0.23 AUC 0.74 0.91 0.99 0.99 0.99 0.99 | shape-only RMSE 0.32 0.30 0.31 0.25 0.28 0.29 AUC 0.63 0.59 0.75 0.84 0.92 0.92 | fixed-f RMSE 0.29 0.22 0.21 0.13 0.16 0.13 AUC 0.91 0.96 0.99 1.00 1.00 1.00 | threshold f_aliph None (robust None) | cross bias +0.11 +0.01 +0.05 +0.01 -0.04 -0.01
+  mai33  nirspec S/N 200: pooled+ratio RMSE 0.30 0.29 0.25 0.18 0.23 0.22 AUC 0.75 0.91 0.99 0.99 1.00 1.00 | shape-only RMSE 0.31 0.31 0.31 0.24 0.27 0.28 AUC 0.63 0.59 0.77 0.86 0.93 0.94 | fixed-f RMSE 0.28 0.23 0.21 0.13 0.17 0.13 AUC 0.91 0.97 0.99 1.00 1.00 1.00 | threshold f_aliph None (robust None) | cross bias +0.10 +0.01 +0.04 +0.01 -0.04 -0.01
+  ch2p15 single  S/N  80: pooled+ratio RMSE 0.28 0.31 0.29 0.24 0.25 0.27 AUC 0.74 0.87 0.95 0.97 0.95 0.96 | shape-only RMSE 0.28 0.30 0.29 0.24 0.25 0.27 AUC 0.75 0.86 0.96 0.96 0.95 0.96 | fixed-f RMSE 0.29 0.28 0.24 0.25 0.25 0.25 AUC 0.72 0.87 0.98 0.97 0.98 0.98 | threshold f_aliph None (robust None) | cross bias -0.02 -0.07 -0.00 +0.03 -0.00 +0.03
+  ch2p15 single  S/N 200: pooled+ratio RMSE 0.28 0.27 0.26 0.22 0.26 0.25 AUC 0.86 0.98 0.99 1.00 1.00 1.00 | shape-only RMSE 0.28 0.27 0.26 0.22 0.25 0.26 AUC 0.85 0.97 0.99 1.00 0.99 1.00 | fixed-f RMSE 0.27 0.23 0.18 0.19 0.20 0.18 AUC 0.90 0.98 1.00 0.99 1.00 1.00 | threshold f_aliph None (robust None) | cross bias -0.07 -0.06 +0.04 +0.02 +0.01 +0.05
+  ch2p15 dither  S/N  80: pooled+ratio RMSE 0.29 0.29 0.30 0.24 0.28 0.30 AUC 0.68 0.81 0.90 0.92 0.92 0.88 | shape-only RMSE 0.29 0.29 0.29 0.24 0.27 0.30 AUC 0.68 0.82 0.90 0.92 0.92 0.89 | fixed-f RMSE 0.27 0.28 0.30 0.24 0.27 0.24 AUC 0.65 0.82 0.95 0.97 0.97 0.95 | threshold f_aliph None (robust None) | cross bias -0.07 -0.07 +0.00 +0.04 +0.03 +0.06
+  ch2p15 dither  S/N 200: pooled+ratio RMSE 0.29 0.24 0.26 0.26 0.27 0.30 AUC 0.87 0.94 0.98 0.97 0.95 0.90 | shape-only RMSE 0.30 0.26 0.27 0.25 0.27 0.30 AUC 0.86 0.91 0.99 0.98 0.96 0.95 | fixed-f RMSE 0.27 0.22 0.20 0.21 0.20 0.21 AUC 0.89 0.96 1.00 1.00 1.00 1.00 | threshold f_aliph None (robust None) | cross bias -0.10 -0.06 +0.01 +0.05 +0.03 +0.07
+  ch2p15 nirspec S/N  80: pooled+ratio RMSE 0.30 0.28 0.21 0.15 0.18 0.18 AUC 0.92 0.97 1.00 1.00 1.00 1.00 | shape-only RMSE 0.32 0.31 0.30 0.23 0.26 0.26 AUC 0.79 0.82 0.87 0.95 0.94 0.95 | fixed-f RMSE 0.20 0.18 0.12 0.09 0.10 0.12 AUC 0.98 1.00 1.00 1.00 1.00 1.00 | threshold f_aliph 0.2 (robust 0.2) | cross bias +0.13 +0.01 +0.01 -0.02 -0.06 -0.05
+  ch2p15 nirspec S/N 200: pooled+ratio RMSE 0.31 0.27 0.21 0.15 0.17 0.18 AUC 0.93 0.97 1.00 1.00 1.00 1.00 | shape-only RMSE 0.33 0.30 0.30 0.23 0.26 0.26 AUC 0.80 0.82 0.87 0.95 0.94 0.96 | fixed-f RMSE 0.19 0.16 0.11 0.08 0.09 0.11 AUC 0.99 1.00 0.99 1.00 1.00 1.00 | threshold f_aliph 0.2 (robust 0.2) | cross bias +0.14 +0.01 -0.00 -0.02 -0.06 -0.05
+  ch2m15 single  S/N  80: pooled+ratio RMSE 0.30 0.30 0.29 0.24 0.27 0.28 AUC 0.65 0.82 0.89 0.92 0.94 0.97 | shape-only RMSE 0.29 0.30 0.29 0.23 0.27 0.28 AUC 0.66 0.79 0.89 0.91 0.93 0.96 | fixed-f RMSE 0.30 0.31 0.30 0.23 0.30 0.27 AUC 0.64 0.82 0.88 0.92 0.93 0.97 | threshold f_aliph None (robust None) | cross bias -0.01 -0.06 +0.01 +0.02 -0.01 +0.02
+  ch2m15 single  S/N 200: pooled+ratio RMSE 0.30 0.24 0.23 0.20 0.23 0.21 AUC 0.73 0.94 0.99 1.00 0.99 1.00 | shape-only RMSE 0.30 0.27 0.25 0.22 0.24 0.25 AUC 0.71 0.92 0.99 0.98 0.96 0.99 | fixed-f RMSE 0.31 0.25 0.18 0.20 0.24 0.20 AUC 0.72 0.96 1.00 1.00 1.00 1.00 | threshold f_aliph None (robust None) | cross bias -0.07 -0.06 +0.03 +0.01 -0.00 +0.03
+  ch2m15 dither  S/N  80: pooled+ratio RMSE 0.28 0.29 0.31 0.26 0.29 0.30 AUC 0.60 0.74 0.81 0.84 0.81 0.86 | shape-only RMSE 0.28 0.30 0.31 0.26 0.29 0.31 AUC 0.61 0.68 0.82 0.85 0.82 0.80 | fixed-f RMSE 0.29 0.30 0.31 0.29 0.32 0.29 AUC 0.55 0.73 0.86 0.88 0.84 0.87 | threshold f_aliph None (robust None) | cross bias -0.08 -0.09 +0.01 +0.05 +0.03 +0.07
+  ch2m15 dither  S/N 200: pooled+ratio RMSE 0.29 0.27 0.27 0.25 0.26 0.29 AUC 0.74 0.90 0.94 0.90 0.88 0.92 | shape-only RMSE 0.29 0.29 0.30 0.25 0.28 0.31 AUC 0.70 0.82 0.91 0.88 0.87 0.81 | fixed-f RMSE 0.28 0.26 0.22 0.27 0.29 0.24 AUC 0.74 0.91 0.97 0.95 0.91 0.92 | threshold f_aliph None (robust None) | cross bias -0.11 -0.05 +0.02 +0.05 +0.03 +0.08
+  ch2m15 nirspec S/N  80: pooled+ratio RMSE 0.32 0.25 0.21 0.15 0.17 0.17 AUC 0.87 0.96 0.99 1.00 0.98 1.00 | shape-only RMSE 0.36 0.26 0.27 0.21 0.23 0.23 AUC 0.69 0.91 0.94 0.98 0.97 0.98 | fixed-f RMSE 0.27 0.21 0.16 0.09 0.11 0.11 AUC 0.94 0.99 0.98 1.00 1.00 1.00 | threshold f_aliph 0.2 (robust 0.2) | cross bias +0.14 +0.01 -0.01 -0.03 -0.07 -0.06
+  ch2m15 nirspec S/N 200: pooled+ratio RMSE 0.32 0.26 0.20 0.14 0.17 0.17 AUC 0.87 0.97 0.99 1.00 0.98 1.00 | shape-only RMSE 0.35 0.28 0.28 0.21 0.24 0.23 AUC 0.74 0.90 0.94 0.99 0.97 0.99 | fixed-f RMSE 0.27 0.22 0.14 0.07 0.10 0.11 AUC 0.95 0.99 0.98 1.00 1.00 1.00 | threshold f_aliph 0.2 (robust 0.2) | cross bias +0.14 +0.01 -0.01 -0.03 -0.07 -0.06
+  da_p25 single  S/N  80: pooled+ratio RMSE 0.29 0.28 0.29 0.26 0.27 0.29 AUC 0.66 0.87 0.91 0.93 0.94 0.95 | shape-only RMSE 0.29 0.28 0.30 0.27 0.27 0.29 AUC 0.67 0.87 0.92 0.94 0.94 0.95 | fixed-f RMSE 0.30 0.27 0.28 0.26 0.25 0.28 AUC 0.66 0.88 0.95 0.95 0.97 0.96 | threshold f_aliph None (robust None) | cross bias -0.01 -0.06 +0.01 +0.03 +0.01 +0.05
+  da_p25 single  S/N 200: pooled+ratio RMSE 0.29 0.25 0.23 0.21 0.23 0.21 AUC 0.79 0.96 0.99 0.99 1.00 1.00 | shape-only RMSE 0.29 0.27 0.25 0.21 0.24 0.24 AUC 0.75 0.94 0.99 0.98 0.97 1.00 | fixed-f RMSE 0.28 0.22 0.19 0.23 0.23 0.19 AUC 0.80 0.98 1.00 1.00 1.00 1.00 | threshold f_aliph None (robust None) | cross bias -0.04 -0.05 +0.03 +0.02 -0.00 +0.05
+  da_p25 dither  S/N  80: pooled+ratio RMSE 0.30 0.29 0.29 0.26 0.28 0.31 AUC 0.65 0.81 0.86 0.88 0.89 0.82 | shape-only RMSE 0.30 0.29 0.29 0.26 0.27 0.31 AUC 0.64 0.79 0.87 0.89 0.90 0.84 | fixed-f RMSE 0.31 0.30 0.28 0.26 0.28 0.30 AUC 0.64 0.80 0.91 0.92 0.92 0.84 | threshold f_aliph None (robust None) | cross bias -0.05 -0.08 +0.01 +0.05 +0.03 +0.07
+  da_p25 dither  S/N 200: pooled+ratio RMSE 0.29 0.26 0.28 0.26 0.27 0.29 AUC 0.82 0.95 0.98 0.94 0.95 0.91 | shape-only RMSE 0.30 0.28 0.29 0.25 0.27 0.31 AUC 0.76 0.90 0.97 0.94 0.94 0.88 | fixed-f RMSE 0.29 0.24 0.25 0.25 0.23 0.28 AUC 0.82 0.97 0.98 0.99 0.99 0.95 | threshold f_aliph None (robust None) | cross bias -0.09 -0.06 +0.02 +0.05 +0.03 +0.08
+  da_p25 nirspec S/N  80: pooled+ratio RMSE 0.32 0.27 0.22 0.17 0.18 0.20 AUC 0.88 0.96 0.99 1.00 0.98 1.00 | shape-only RMSE 0.33 0.29 0.30 0.24 0.27 0.29 AUC 0.70 0.82 0.87 0.88 0.91 0.91 | fixed-f RMSE 0.26 0.17 0.13 0.10 0.10 0.11 AUC 0.98 0.99 0.98 1.00 1.00 1.00 | threshold f_aliph 0.2 (robust None) | cross bias +0.21 +0.05 +0.03 +0.01 -0.03 -0.02
+  da_p25 nirspec S/N 200: pooled+ratio RMSE 0.32 0.27 0.22 0.16 0.18 0.20 AUC 0.87 0.96 0.99 1.00 0.98 1.00 | shape-only RMSE 0.33 0.28 0.30 0.24 0.28 0.29 AUC 0.71 0.84 0.88 0.89 0.91 0.92 | fixed-f RMSE 0.22 0.16 0.13 0.10 0.10 0.10 AUC 0.96 0.99 0.98 1.00 1.00 1.00 | threshold f_aliph 0.2 (robust None) | cross bias +0.21 +0.04 +0.03 +0.01 -0.03 -0.02
+  da_m25 single  S/N  80: pooled+ratio RMSE 0.28 0.28 0.30 0.25 0.27 0.27 AUC 0.66 0.80 0.92 0.96 0.95 0.95 | shape-only RMSE 0.28 0.28 0.29 0.25 0.27 0.27 AUC 0.66 0.79 0.93 0.96 0.95 0.95 | fixed-f RMSE 0.31 0.28 0.31 0.24 0.30 0.26 AUC 0.63 0.81 0.94 0.96 0.96 0.96 | threshold f_aliph None (robust None) | cross bias -0.02 -0.06 +0.01 +0.01 -0.02 +0.03
+  da_m25 single  S/N 200: pooled+ratio RMSE 0.28 0.25 0.25 0.23 0.24 0.23 AUC 0.79 0.95 0.99 0.99 0.98 0.99 | shape-only RMSE 0.29 0.27 0.27 0.23 0.24 0.25 AUC 0.75 0.94 0.98 0.98 0.96 0.99 | fixed-f RMSE 0.28 0.25 0.21 0.26 0.21 0.22 AUC 0.81 0.97 0.99 1.00 1.00 1.00 | threshold f_aliph None (robust None) | cross bias -0.08 -0.07 +0.02 +0.02 -0.01 +0.03
+  da_m25 dither  S/N  80: pooled+ratio RMSE 0.30 0.30 0.29 0.25 0.28 0.31 AUC 0.67 0.72 0.87 0.85 0.85 0.80 | shape-only RMSE 0.29 0.29 0.29 0.25 0.28 0.31 AUC 0.67 0.72 0.87 0.85 0.85 0.81 | fixed-f RMSE 0.32 0.30 0.27 0.27 0.30 0.30 AUC 0.66 0.77 0.90 0.90 0.89 0.84 | threshold f_aliph None (robust None) | cross bias -0.08 -0.08 +0.00 +0.04 +0.03 +0.07
+  da_m25 dither  S/N 200: pooled+ratio RMSE 0.29 0.25 0.28 0.26 0.28 0.30 AUC 0.77 0.89 0.96 0.90 0.89 0.85 | shape-only RMSE 0.30 0.28 0.29 0.25 0.27 0.31 AUC 0.74 0.85 0.96 0.94 0.91 0.87 | fixed-f RMSE 0.29 0.23 0.24 0.24 0.22 0.29 AUC 0.78 0.90 0.99 0.99 0.99 0.94 | threshold f_aliph None (robust None) | cross bias -0.12 -0.09 +0.02 +0.05 +0.03 +0.08
+  da_m25 nirspec S/N  80: pooled+ratio RMSE 0.32 0.26 0.19 0.14 0.17 0.17 AUC 0.91 0.97 1.00 1.00 0.99 1.00 | shape-only RMSE 0.36 0.28 0.26 0.19 0.21 0.20 AUC 0.80 0.84 0.96 0.99 0.98 0.99 | fixed-f RMSE 0.23 0.17 0.13 0.08 0.10 0.12 AUC 0.98 1.00 1.00 1.00 1.00 1.00 | threshold f_aliph 0.15 (robust 0.2) | cross bias +0.02 -0.06 -0.04 -0.07 -0.11 -0.10
+  da_m25 nirspec S/N 200: pooled+ratio RMSE 0.33 0.25 0.19 0.14 0.17 0.17 AUC 0.90 0.97 1.00 1.00 0.99 1.00 | shape-only RMSE 0.37 0.27 0.26 0.18 0.20 0.19 AUC 0.75 0.85 0.96 0.99 0.98 0.99 | fixed-f RMSE 0.22 0.20 0.13 0.07 0.09 0.12 AUC 0.99 1.00 1.00 1.00 1.00 1.00 | threshold f_aliph 0.15 (robust 0.2) | cross bias +0.02 -0.05 -0.05 -0.07 -0.11 -0.10

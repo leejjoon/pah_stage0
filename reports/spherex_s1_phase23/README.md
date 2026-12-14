@@ -350,3 +350,112 @@ writes, next to `results/gate_s3_map.png`:
 - `figures/fig_root.png`: MLMD 3.3–3.6 µm centroids at R = 35 by carrier and T against the instrument FWHM.
 - `figures/fig_s3_scatter.png`: Gate S3 predicted against true η_CH2 (single and NIRSpec at S/N 80, noise-free).
 - `figures/fig_variants.png`: variant shifts in η̂ against the tdep model's own bias.
+
+## 6. Version 2 rules (2026-12-14): rerun on `tdep_rules_aliph_v2.csv`
+
+The coordinator (2026-12-14 11:18 KST) asked for three things:
+- adopt the two-stage rules `d1/tdep_rules_aliph_v2.csv` (`d1/tdep_rules_aliph_v2.md`), in which q0 ΔA is pinned on
+  28 aromatic-neutral MLMD runs (`reports/spherex_s1_arom_neutral/`);
+- rerun Phases 2–3 with the v2b extractors;
+- add ±25 % ΔA variants.
+
+Everything below is new. Sections 2–5 describe the version 1 rules and are unchanged.
+
+**Run.**
+- Code is commit `0907c67`, the driver is `gh200:/var/tmp/jjlee-pah/spherex_s1/phase2_v2/run_v2.sh`, and the outputs
+  are in the same directory.
+- The commands are those of §2 and §5 with `--aliph-rules d1/tdep_rules_aliph_v2.csv`. The variants are
+  `noda, hb343, mai33, ch2p15, ch2m15, da_p25, da_m25`.
+- The wing template `template_v2b.json` was rebuilt from the v2 training controls (red wing 0.315 / 0.233 / 0.153 I33
+  for single / dither / NIRSpec, against 0.318 / 0.234 / 0.177 on v1).
+- Gates: `results_v2rules/`. Figures: `figures_v2rules/` (`make_figures.py <dir> <out> _v2b results_v2rules`).
+
+**`emission.py` changes** (details in `d1/tdep_rules_aliph_v2.md`):
+- `da_p25` / `da_m25` multiply all of ΔA, both mean and per-species scatter, by 1.25 / 0.75 for both charges.
+- On a two-stage table, the q0 scatter is split across windows by the species' own window means, and DA_SIGMA(q0) is
+  10.6 / 10.4 / 15.4 km/mol, from the v2 closure under the same definition as before.
+
+**Checks.**
+- With the v1 table, the new code reproduces `emission_spherex_v1.h5` bit for bit.
+- In the v2 run, every q1 species and the `harm` set are bit-identical to v1 for all shared variants.
+- The population design is unchanged: weights, f_aliph, η_CH2, E and N_C are identical. Only the emission-derived
+  diagnostics `share112_tdep` (≤ 0.001) and `cation_emission_share_tdep` (≤ 0.003) moved.
+
+### Gate S2, v2 rules
+
+95th percentile of f̂_aliph on the held-out controls, variant tdep. Version 1 rules (§5) are in brackets.
+
+| Sampling | estimator | noise-free | S/N 30 | S/N 80 | S/N 200 |
+|---|---|---|---|---|---|
+| single | 3.4/3.3 only | 0.112 (0.105) | 0.217 (0.201) | 0.130 (0.129) | 0.117 (0.110) |
+| single | + c33, w33 | 0.031 (0.029) | 0.188 (0.188) | 0.112 (0.119) | 0.050 (0.052) |
+| single | Mode 2 | 0.060 (0.052) | 0.173 (0.168) | 0.116 (0.112) | 0.075 (0.074) |
+| single | Mode 3 | 0.041 (0.039) | 0.174 (0.157) | 0.104 (0.104) | 0.061 (0.059) |
+| NIRSpec | 3.4/3.3 only | 0.098 (0.100) | 0.102 (0.103) | 0.096 (0.093) | 0.099 (0.101) |
+| NIRSpec | + c33, w33 | 0.045 (0.041) | 0.055 (0.056) | 0.044 (0.045) | 0.046 (0.042) |
+| NIRSpec | Mode 3 | 0.052 (0.056) | 0.067 (0.067) | 0.056 (0.057) | 0.053 (0.059) |
+
+- S2 hardly moves (≤ 0.02 in p95). The inverse calibration is refitted on the v2 spectra, so the lower neutral
+  aromatic ΔA mostly enters through the calibration offset, not the control spread.
+- The excitation bias of 3.4/3.3 alone stays at r(f̂, E) = +0.92. With c33 and w33 it is +0.14 (was −0.03).
+- Gate S2 (p95 < 0.02 at S/N 30) still fails.
+
+### Gate S3, v2 rules
+
+Pooled linear model (shape + 3.4/3.3), RMSE(η_CH2) / AUC per realised f_aliph cell (0.05, 0.10, 0.15, 0.20, 0.25,
+0.29), variant tdep:
+
+| Sampling | S/N | f 0.05 | 0.10 | 0.15 | 0.20 | 0.25 | 0.29 |
+|---|---|---|---|---|---|---|---|
+| single | 30 | 0.29/0.63 | 0.30/0.68 | 0.32/0.80 | 0.26/0.82 | 0.28/0.84 | 0.30/0.83 |
+| single | 80 | 0.29/0.67 | 0.30/0.87 | 0.29/0.89 | 0.25/0.94 | 0.27/0.96 | 0.27/0.96 |
+| single | 200 | 0.28/0.77 | 0.26/0.97 | 0.24/0.99 | 0.22/0.99 | 0.25/0.99 | 0.23/1.00 |
+| NIRSpec | 30 | 0.31/0.79 | 0.27/0.95 | 0.21/1.00 | 0.18/1.00 | 0.20/0.98 | 0.20/1.00 |
+| NIRSpec | 80 | 0.31/0.90 | 0.26/0.97 | 0.21/1.00 | **0.15/1.00** | **0.17/0.99** | **0.18/1.00** |
+| NIRSpec | 200 | 0.31/0.90 | 0.26/0.97 | 0.21/1.00 | **0.15/1.00** | **0.17/0.99** | **0.18/1.00** |
+
+- **NIRSpec now meets the Gate S3 threshold, from f_aliph = 0.20 at S/N ≥ 80.**
+  - Every cell from f_aliph = 0.20 up has RMSE ≤ 0.20 and AUC ≥ 0.85. This also holds with the 84th-percentile
+    population bootstrap (0.16 / 0.19 / 0.19).
+  - At S/N 30 it holds from f = 0.29 (point estimate only).
+  - On the v1 rules no NIRSpec threshold existed, because the f 0.25–0.30 cells were at 0.21–0.23.
+  - Fixed-f RMSE at S/N ≥ 80 is 0.08–0.11 at f ≥ 0.20, against 0.10–0.12 on v1.
+- **SPHEREx R = 35:** CH2 vs CH3 AUC ≥ 0.85 holds from f 0.10 at S/N 80 (0.87; was 0.89) and S/N 200 (0.97). η RMSE is
+  ≥ 0.22 everywhere, so the two-tier reading of §5 stands.
+
+### Rule variants, v2 rules
+
+`cross_bias_net` per cell (f 0.05 … 0.29), S/N 80. S/N 200 is the same within 0.02 except where noted.
+
+| Variant | single | NIRSpec |
+|---|---|---|
+| da_p25 (ΔA × 1.25) | −0.00 … +0.02 | +0.08, +0.04, +0.03, +0.04, +0.04, +0.04 |
+| da_m25 (ΔA × 0.75) | −0.03 … +0.00 | −0.11, −0.07, −0.04, −0.05, −0.04, −0.04 |
+| noda (ΔA × 0) | −0.04 … −0.01 (S/N 200: −0.09 at f 0.05) | −0.56, −0.37, −0.20, −0.21, −0.20, −0.20 |
+| mai33 | −0.00 … +0.04 (S/N 200: up to +0.08) | −0.02 … +0.05 |
+| hb343, ch2p15, ch2m15 | within ±0.03 | within ±0.02 |
+
+- **±25 % ΔA, the 1σ now that both charges' zero points are MLMD-pinned, shifts η̂ by ≤ 0.05 at f ≥ 0.15** (≤ 0.08 /
+  0.11 at f 0.05) at NIRSpec and by ≤ 0.03 at R = 35. ΔA is no longer the dominant rule systematic at its realistic
+  size. The η RMSE target is 0.20.
+- **`noda` is an extreme ablation, and on v2 it is larger at NIRSpec (−0.20 to −0.56, was −0.17 to +0.07).**
+  - v2 puts 60–75 % of the neutral ΔA in P3 (2940–2990 cm⁻¹, 3.34–3.40 µm), at the CH3 asymmetric stretch, where
+    NIRSpec resolves it.
+  - Removing it shifts the median λ̄34 at NIRSpec by +0.031 µm (v1: +0.013 µm), and 17 % of `noda` rows sit at a
+    moment clip bound (tdep: 4 %).
+  - The tdep-trained NIRSpec model reads λ̄34 and has never seen spectra without ΔA.
+  - At R = 35 the effect is ≤ 0.09.
+- Per-cell values: `results_v2rules/gate_s3.tsv`, `variant_shift_net.tsv` (the largest net |shift| over cells).
+
+### Reframed results, v2 rules
+
+1. **f_aliph:** unchanged from §5. 3.4/3.3 alone has p95 ≈ 0.10–0.13 and r(f̂, E) ≈ +0.9. c33 and w33 bring it to
+   0.03–0.05 without noise and at NIRSpec. Gate S2 fails.
+2. **CH2 vs CH3:**
+   - classification at SPHEREx R = 35, AUC ≥ 0.85 from f ≈ 0.10 at S/N ≥ 80;
+   - **η_CH2 regression at NIRSpec now passes Gate S3 from f_aliph = 0.20 at S/N ≥ 80**, with RMSE 0.15–0.18, robust to
+     the population bootstrap.
+3. **ΔA:** at its MLMD-pinned ±25 %, ΔA moves η̂ by ≤ 0.05 at f ≥ 0.15. Removing it entirely biases NIRSpec by −0.2,
+   so the rules must keep ΔA.
+
+Package for z2mini Phases 4–5: `spherex_s1_phase23_v2-2026-12-14.tgz` (manifest `data/manifests/spherex_s1_phase23_v2.yaml`).
