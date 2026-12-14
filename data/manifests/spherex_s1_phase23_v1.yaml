@@ -11,10 +11,10 @@ size: 39.9 MB (136 MB unpacked)
 versions:
   - file: spherex_s1_phase23_v1-2026-12-14b.tgz   # version 1 rules; superseded for Phases 4-5 by spherex_s1_phase23_v2-2026-12-14 (spherex_s1_phase23_v2.yaml)
     sha256: 369173e1392d477b88e757f9dc84972200957b943ce7f3fd5ad665b239ac727a
-    tables: feat_*_v2b.csv, template_v2b.json (measure_spherex.py default: Voigt 3.29 um for NIRSpec only)
+    tables: "feat_*_v2b.csv, template_v2b.json (measure_spherex.py default: Voigt 3.29 um for NIRSpec only)"
   - file: spherex_s1_phase23_v1-2026-12-14.tgz    # superseded the same day: Voigt also at R = 35, which cost the
     sha256: bea3c0f6168e4a0f76fb9d1ac52f0ec54547e704ce3e6abf9b0ce48e341c1fce   # R = 35 CH2/CH3 AUC (0.89 -> 0.78 at f 0.10, S/N 80)
-    tables: feat_*_v2.csv, template_v2.json (measure_spherex.py --voigt-r35)
+    tables: "feat_*_v2.csv, template_v2.json (measure_spherex.py --voigt-r35)"
 files: spherex_s1_phase23_v1/SHA256SUMS inside the tarball (12 files); README.txt gives columns, units and caveats
 left_out: population and emission h5 (pop_v5_ch2_ch3.h5 0.6 GB, pop_s3grid.h5 0.2 GB, emission_spherex_v1.h5 3.6 GB; kept
   in gh200:/var/tmp/jjlee-pah/spherex_s1/phase2/, rebuildable from the code); version 1 feature tables
