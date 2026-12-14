@@ -1,0 +1,141 @@
+species: [((0, 'CH2'), 53), ((0, 'CH3'), 47), ((0, 'arom'), 28), ((1, 'CH2'), 46), ((1, 'CH3'), 39), ((1, 'arom'), 99)]
+iter 0: q0 300 K g CH3_hi 1.104, CH3_lo 0.971, CH2_hi 1.104, CH2_lo 0.914, dA_3.4 = 2.3 + -0.040 N_C, phi [ 3.942  0.673 -3.614]; 600 K g CH3_hi 0.841, CH3_lo 1.015, CH2_hi 0.996, CH2_lo 1.042, dA_3.4 = -4.7 + 0.583 N_C, phi [0.078 0.167 0.755]; 900 K g CH3_hi 0.584, CH3_lo 0.807, CH2_hi 0.837, CH2_lo 0.829, dA_3.4 = 9.1 + 1.488 N_C, phi [0.075 0.312 0.613]
+iter 0: q1 300 K g CH3_hi 1.951, CH3_lo 0.515, CH2_hi 0.895, CH2_lo 1.025, dA_3.4 = -2.4 + 0.289 N_C, phi [0.58  0.389 0.029]; 600 K g CH3_hi 1.156, CH3_lo 0.674, CH2_hi 0.612, CH2_lo 0.665, dA_3.4 = -5.6 + 0.517 N_C, phi [0.5   0.214 0.282]; 900 K g CH3_hi 0.181, CH3_lo 0.637, CH2_hi 0.376, CH2_lo 0.726, dA_3.4 = -11.6 + 0.941 N_C, phi [0.21  0.231 0.556]
+iter 1: q0 300 K g CH3_hi 1.146, CH3_lo 1.246, CH2_hi 1.171, CH2_lo 0.914, dA_3.4 = 2.3 + -0.040 N_C, phi [ 3.941  0.673 -3.614]; 600 K g CH3_hi 0.782, CH3_lo 2.000, CH2_hi 1.295, CH2_lo 1.174, dA_3.4 = -4.7 + 0.583 N_C, phi [0.078 0.167 0.755]; 900 K g CH3_hi 0.419, CH3_lo 1.464, CH2_hi 1.468, CH2_lo 1.045, dA_3.4 = 9.1 + 1.488 N_C, phi [0.075 0.312 0.613]
+iter 1: q1 300 K g CH3_hi 0.730, CH3_lo 1.038, CH2_hi 1.064, CH2_lo 0.825, dA_3.4 = -2.0 + 0.282 N_C, phi [0.58  0.389 0.029]; 600 K g CH3_hi 0.785, CH3_lo 1.238, CH2_hi 1.023, CH2_lo 0.774, dA_3.4 = -6.5 + 0.487 N_C, phi [0.5   0.214 0.282]; 900 K g CH3_hi -0.421, CH3_lo 1.423, CH2_hi 1.389, CH2_lo 0.735, dA_3.4 = -14.1 + 0.924 N_C, phi [0.21  0.231 0.556]
+iter 2: q0 300 K g CH3_hi 1.158, CH3_lo 1.242, CH2_hi 1.170, CH2_lo 0.914, dA_3.4 = 2.3 + -0.040 N_C, phi [ 3.941  0.673 -3.614]; 600 K g CH3_hi 1.030, CH3_lo 1.683, CH2_hi 1.325, CH2_lo 1.177, dA_3.4 = -4.7 + 0.583 N_C, phi [0.078 0.167 0.755]; 900 K g CH3_hi 0.404, CH3_lo 1.312, CH2_hi 1.524, CH2_lo 1.049, dA_3.4 = 9.1 + 1.488 N_C, phi [0.075 0.312 0.613]
+iter 2: q1 300 K g CH3_hi 0.748, CH3_lo 0.967, CH2_hi 1.069, CH2_lo 0.825, dA_3.4 = -2.3 + 0.285 N_C, phi [0.58  0.389 0.029]; 600 K g CH3_hi 0.740, CH3_lo 1.216, CH2_hi 1.069, CH2_lo 0.776, dA_3.4 = -7.3 + 0.495 N_C, phi [0.5   0.214 0.282]; 900 K g CH3_hi 0.101, CH3_lo 1.148, CH2_hi 1.450, CH2_lo 0.736, dA_3.4 = -14.9 + 0.922 N_C, phi [0.21  0.231 0.556]
+iter 3: q0 300 K g CH3_hi 1.139, CH3_lo 1.250, CH2_hi 1.170, CH2_lo 0.914, dA_3.4 = 2.3 + -0.040 N_C, phi [ 3.941  0.673 -3.614]; 600 K g CH3_hi 1.171, CH3_lo 1.523, CH2_hi 1.331, CH2_lo 1.177, dA_3.4 = -4.7 + 0.583 N_C, phi [0.078 0.167 0.755]; 900 K g CH3_hi 0.362, CH3_lo 1.334, CH2_hi 1.558, CH2_lo 1.050, dA_3.4 = 9.1 + 1.488 N_C, phi [0.075 0.312 0.613]
+iter 3: q1 300 K g CH3_hi 0.761, CH3_lo 0.956, CH2_hi 1.068, CH2_lo 0.825, dA_3.4 = -2.3 + 0.286 N_C, phi [0.58  0.389 0.029]; 600 K g CH3_hi 0.681, CH3_lo 1.227, CH2_hi 1.075, CH2_lo 0.776, dA_3.4 = -7.4 + 0.497 N_C, phi [0.5   0.214 0.282]; 900 K g CH3_hi 0.246, CH3_lo 1.008, CH2_hi 1.512, CH2_lo 0.736, dA_3.4 = -15.5 + 0.936 N_C, phi [0.21  0.231 0.556]
+iter 4: q0 300 K g CH3_hi 1.139, CH3_lo 1.250, CH2_hi 1.170, CH2_lo 0.914, dA_3.4 = 2.3 + -0.040 N_C, phi [ 3.941  0.673 -3.614]; 600 K g CH3_hi 1.204, CH3_lo 1.415, CH2_hi 1.332, CH2_lo 1.177, dA_3.4 = -4.7 + 0.583 N_C, phi [0.078 0.167 0.755]; 900 K g CH3_hi 0.225, CH3_lo 1.374, CH2_hi 1.568, CH2_lo 1.050, dA_3.4 = 9.1 + 1.488 N_C, phi [0.075 0.312 0.613]
+iter 4: q1 300 K g CH3_hi 0.760, CH3_lo 0.956, CH2_hi 1.068, CH2_lo 0.825, dA_3.4 = -2.3 + 0.286 N_C, phi [0.58  0.389 0.029]; 600 K g CH3_hi 0.673, CH3_lo 1.211, CH2_hi 1.074, CH2_lo 0.779, dA_3.4 = -7.6 + 0.500 N_C, phi [0.5   0.214 0.282]; 900 K g CH3_hi 0.270, CH3_lo 0.934, CH2_hi 1.521, CH2_lo 0.736, dA_3.4 = -15.9 + 0.947 N_C, phi [0.21  0.231 0.556]
+iter 5: q0 300 K g CH3_hi 1.246, CH3_lo 1.205, CH2_hi 1.171, CH2_lo 0.914, dA_3.4 = 2.3 + -0.040 N_C, phi [ 3.941  0.673 -3.614]; 600 K g CH3_hi 1.198, CH3_lo 1.415, CH2_hi 1.332, CH2_lo 1.177, dA_3.4 = -4.7 + 0.583 N_C, phi [0.078 0.167 0.755]; 900 K g CH3_hi 0.224, CH3_lo 1.353, CH2_hi 1.571, CH2_lo 1.051, dA_3.4 = 9.1 + 1.488 N_C, phi [0.075 0.312 0.613]
+iter 5: q1 300 K g CH3_hi 0.760, CH3_lo 0.956, CH2_hi 1.068, CH2_lo 0.825, dA_3.4 = -2.3 + 0.286 N_C, phi [0.58  0.389 0.029]; 600 K g CH3_hi 0.628, CH3_lo 1.219, CH2_hi 1.073, CH2_lo 0.779, dA_3.4 = -7.5 + 0.500 N_C, phi [0.5   0.214 0.282]; 900 K g CH3_hi 0.259, CH3_lo 0.936, CH2_hi 1.531, CH2_lo 0.736, dA_3.4 = -15.9 + 0.947 N_C, phi [0.21  0.231 0.556]
+q0 arom 3.3_arom position   -5.7376 +- 0.0424  per dec +0.198 +- 0.212  n=28  (diagnostic, not in the table: emission.py and the closure use the mean of the q0 CH3 and CH2 rules)
+q0 arom 3.3_arom width       4.4461 +- 0.1420  per dec -0.341 +- 0.712  n=28  (diagnostic, not in the table: emission.py and the closure use the mean of the q0 CH3 and CH2 rules)
+q0 arom 3.3_arom width300   14.1345 +- 0.3561  per dec +3.199 +- 1.785  n=28  (diagnostic, not in the table: emission.py and the closure use the mean of the q0 CH3 and CH2 rules)
+q0 arom 3.3_arom pos300     -7.6554 +- 0.2544  per dec -1.144 +- 1.275  n=28  (diagnostic, not in the table: emission.py and the closure use the mean of the q0 CH3 and CH2 rules)
+q0 arom 3.3_arom strength   -0.0203 +- 0.0020  per dec -0.009 +- 0.010  n=28  (diagnostic, not in the table: emission.py and the closure use the mean of the q0 CH3 and CH2 rules)
+q0 arom 3.3_arom scale300    1.0223 +- 0.0106  per dec -0.022 +- 0.053  n=28  (diagnostic, not in the table: emission.py and the closure use the mean of the q0 CH3 and CH2 rules)
+q0 CH3  3.3_arom position   -6.0458 +- 0.1022  per dec +0.651 +- 0.533  n=47  
+q0 CH3  3.3_arom width       4.8410 +- 0.1547  per dec -0.199 +- 0.806  n=47  
+q0 CH3  3.3_arom width300   14.3137 +- 0.2709  per dec -0.857 +- 1.411  n=47  
+q0 CH3  3.3_arom pos300     -6.8791 +- 0.1779  per dec -1.955 +- 0.927  n=47  
+q0 CH3  3.3_arom strength    0.0040 +- 0.0065  per dec -0.074 +- 0.034  n=47  
+q0 CH3  3.3_arom scale300    0.9671 +- 0.0146  per dec +0.155 +- 0.076  n=47  
+q0 CH3  CH3_hi   position    3.4985 +- 1.6115  per dec +25.084 +- 8.395  n=47  
+q0 CH3  CH3_hi   width       5.3994 +- 1.6531  per dec -14.273 +- 8.612  n=47  
+q0 CH3  CH3_hi   width300   73.6579 +- 5.7507  per dec +72.474 +- 29.958  n=47  
+q0 CH3  CH3_hi   pos300    -25.8031 +- 4.9355  per dec -79.693 +- 25.711  n=47  
+q0 CH3  CH3_hi   strength   -0.1379 +- 0.1300  per dec +0.000 +- nan  n=47  class fit (step B2, dA fixed); g/g(300) tabulated in v300/v600/v900 at the mean T_nve (use these: g is not linear in T); g at 300/600/900 K: 1.246+-0.505/1.198+-0.877/0.224+-0.822
+q0 CH3  CH3_hi   scale300    1.2464 +- 0.5050  per dec +0.000 +- nan  n=47  class fit (step B2, dA fixed)
+q0 CH3  CH3_lo   position  -10.4608 +- 1.0528  per dec +0.409 +- 5.485  n=47  
+q0 CH3  CH3_lo   width       5.3994 +- 1.6531  per dec -14.273 +- 8.612  n=47  
+q0 CH3  CH3_lo   width300   73.6579 +- 5.7507  per dec +72.474 +- 29.958  n=47  
+q0 CH3  CH3_lo   pos300      2.2789 +- 3.4526  per dec +13.124 +- 17.986  n=47  
+q0 CH3  CH3_lo   strength    0.0206 +- 0.0788  per dec +0.000 +- nan  n=47  class fit (step B2, dA fixed); g/g(300) tabulated in v300/v600/v900 at the mean T_nve (use these: g is not linear in T); g at 300/600/900 K: 1.205+-0.263/1.415+-0.473/1.353+-0.501
+q0 CH3  CH3_lo   scale300    1.2053 +- 0.2633  per dec +0.000 +- nan  n=47  class fit (step B2, dA fixed)
+q0 CH2  3.3_arom position   -5.5951 +- 0.0632  per dec +0.266 +- 0.294  n=52  
+q0 CH2  3.3_arom width       4.0437 +- 0.1159  per dec +0.198 +- 0.539  n=52  
+q0 CH2  3.3_arom width300   13.7392 +- 0.2582  per dec -1.134 +- 1.201  n=52  
+q0 CH2  3.3_arom pos300     -7.5609 +- 0.1682  per dec +0.007 +- 0.782  n=52  
+q0 CH2  3.3_arom strength   -0.0406 +- 0.0028  per dec -0.037 +- 0.013  n=52  
+q0 CH2  3.3_arom scale300    1.0090 +- 0.0135  per dec +0.021 +- 0.063  n=52  
+q0 CH2  CH2_hi   position   -4.6508 +- 0.6167  per dec +5.224 +- 2.874  n=50  
+q0 CH2  CH2_hi   width       8.2354 +- 0.6367  per dec -0.356 +- 2.967  n=50  
+q0 CH2  CH2_hi   width300   20.2270 +- 1.4249  per dec -6.003 +- 6.640  n=50  
+q0 CH2  CH2_hi   pos300     -5.4060 +- 2.6661  per dec -8.816 +- 12.424  n=50  
+q0 CH2  CH2_hi   strength    0.0579 +- 0.0288  per dec +0.000 +- nan  n=50  class fit (step B2, dA fixed); g/g(300) tabulated in v300/v600/v900 at the mean T_nve (use these: g is not linear in T); g at 300/600/900 K: 1.171+-0.081/1.332+-0.167/1.571+-0.182
+q0 CH2  CH2_hi   scale300    1.1705 +- 0.0808  per dec +0.000 +- nan  n=50  class fit (step B2, dA fixed)
+q0 CH2  CH2_lo   position   -6.2706 +- 0.4834  per dec -0.583 +- 2.223  n=53  
+q0 CH2  CH2_lo   width       8.1577 +- 0.6672  per dec -2.464 +- 3.068  n=53  
+q0 CH2  CH2_lo   width300   20.9049 +- 1.4885  per dec -7.809 +- 6.845  n=53  
+q0 CH2  CH2_lo   pos300    -10.1401 +- 0.8638  per dec +0.435 +- 3.972  n=53  
+q0 CH2  CH2_lo   strength    0.0256 +- 0.0121  per dec +0.000 +- nan  n=53  class fit (step B2, dA fixed); g/g(300) tabulated in v300/v600/v900 at the mean T_nve (use these: g is not linear in T); g at 300/600/900 K: 0.914+-0.024/1.177+-0.051/1.051+-0.061
+q0 CH2  CH2_lo   scale300    0.9142 +- 0.0240  per dec +0.000 +- nan  n=53  class fit (step B2, dA fixed)
+q1 arom 3.3_arom position   -6.4484 +- 0.1028  per dec +0.359 +- 0.539  n=99  
+q1 arom 3.3_arom width       3.6638 +- 0.1876  per dec +3.745 +- 0.984  n=99  
+q1 arom 3.3_arom width300   19.2238 +- 0.6966  per dec -7.656 +- 3.653  n=99  
+q1 arom 3.3_arom pos300    -17.6511 +- 0.6898  per dec +17.640 +- 3.617  n=99  
+q1 arom 3.3_arom strength   -0.0240 +- 0.0022  per dec +0.035 +- 0.012  n=99  
+q1 arom 3.3_arom scale300    1.1786 +- 0.0311  per dec -0.296 +- 0.163  n=99  
+q1 CH3  3.3_arom position   -6.5891 +- 0.0990  per dec +1.706 +- 0.527  n=39  
+q1 CH3  3.3_arom width       4.6277 +- 0.1776  per dec -0.106 +- 0.946  n=39  
+q1 CH3  3.3_arom width300   16.7770 +- 0.5200  per dec -3.684 +- 2.769  n=39  
+q1 CH3  3.3_arom pos300     -6.2326 +- 0.3269  per dec +0.851 +- 1.741  n=39  
+q1 CH3  3.3_arom strength    0.0091 +- 0.0039  per dec -0.070 +- 0.021  n=39  
+q1 CH3  3.3_arom scale300    1.1091 +- 0.0139  per dec -0.141 +- 0.074  n=39  
+q1 CH3  CH3_hi   position   -4.3526 +- 1.7905  per dec +10.254 +- 9.533  n=39  
+q1 CH3  CH3_hi   width       4.4288 +- 1.5222  per dec -6.503 +- 8.104  n=39  
+q1 CH3  CH3_hi   width300   53.1602 +- 4.2950  per dec +25.179 +- 22.868  n=39  
+q1 CH3  CH3_hi   pos300     -2.1231 +- 5.6269  per dec -36.081 +- 29.959  n=39  
+q1 CH3  CH3_hi   strength   -0.1118 +- 0.0629  per dec +0.000 +- nan  n=39  class fit (step b); g/g(300) tabulated in v300/v600/v900 at the mean T_nve (use these: g is not linear in T); g at 300/600/900 K: 0.760+-0.223/0.628+-0.256/0.259+-0.171
+q1 CH3  CH3_hi   scale300    0.7600 +- 0.2233  per dec +0.000 +- nan  n=39  class fit (step b)
+q1 CH3  CH3_lo   position  -12.0725 +- 1.0368  per dec +7.802 +- 5.520  n=39  
+q1 CH3  CH3_lo   width       4.4288 +- 1.5222  per dec -6.503 +- 8.104  n=39  
+q1 CH3  CH3_lo   width300   53.1602 +- 4.2950  per dec +25.179 +- 22.868  n=39  
+q1 CH3  CH3_lo   pos300     19.9995 +- 2.5011  per dec -21.952 +- 13.317  n=39  
+q1 CH3  CH3_lo   strength   -0.0030 +- 0.0335  per dec +0.000 +- nan  n=39  class fit (step b); g/g(300) tabulated in v300/v600/v900 at the mean T_nve (use these: g is not linear in T); g at 300/600/900 K: 0.956+-0.144/1.219+-0.131/0.936+-0.121
+q1 CH3  CH3_lo   scale300    0.9560 +- 0.1441  per dec +0.000 +- nan  n=39  class fit (step b)
+q1 CH2  3.3_arom position   -6.1903 +- 0.0758  per dec +1.465 +- 0.384  n=46  
+q1 CH2  3.3_arom width       4.7935 +- 0.1724  per dec -0.423 +- 0.874  n=46  
+q1 CH2  3.3_arom width300   15.0985 +- 0.3820  per dec +2.192 +- 1.936  n=46  
+q1 CH2  3.3_arom pos300     -5.2161 +- 0.2696  per dec +2.411 +- 1.366  n=46  
+q1 CH2  3.3_arom strength   -0.0174 +- 0.0035  per dec -0.044 +- 0.018  n=46  
+q1 CH2  3.3_arom scale300    1.0738 +- 0.0193  per dec -0.252 +- 0.098  n=46  
+q1 CH2  CH2_hi   position   -3.0965 +- 1.3455  per dec +8.223 +- 6.744  n=33  
+q1 CH2  CH2_hi   width       9.5814 +- 1.7055  per dec +0.278 +- 8.548  n=33  
+q1 CH2  CH2_hi   width300   23.5287 +- 3.5004  per dec +25.636 +- 17.544  n=33  
+q1 CH2  CH2_hi   pos300      3.4786 +- 3.5825  per dec +46.341 +- 17.955  n=33  
+q1 CH2  CH2_hi   strength    0.0730 +- 0.0429  per dec +0.000 +- nan  n=33  class fit (step b); g/g(300) tabulated in v300/v600/v900 at the mean T_nve (use these: g is not linear in T); g at 300/600/900 K: 1.068+-0.142/1.073+-0.157/1.531+-0.233
+q1 CH2  CH2_hi   scale300    1.0680 +- 0.1425  per dec +0.000 +- nan  n=33  class fit (step b)
+q1 CH2  CH2_lo   position   -4.8988 +- 1.1822  per dec +6.965 +- 6.205  n=45  
+q1 CH2  CH2_lo   width       8.0756 +- 1.4779  per dec +2.771 +- 7.756  n=45  
+q1 CH2  CH2_lo   width300   26.6880 +- 4.7393  per dec +49.209 +- 24.873  n=45  
+q1 CH2  CH2_lo   pos300     -0.6858 +- 4.4568  per dec -21.581 +- 23.390  n=45  
+q1 CH2  CH2_lo   strength   -0.0182 +- 0.0023  per dec +0.000 +- nan  n=45  class fit (step b); g/g(300) tabulated in v300/v600/v900 at the mean T_nve (use these: g is not linear in T); g at 300/600/900 K: 0.825+-0.006/0.779+-0.007/0.736+-0.009
+q1 CH2  CH2_lo   scale300    0.8249 +- 0.0065  per dec +0.000 +- nan  n=45  class fit (step b)
+q0 dA P1: 2750-2850 cm-1, flat density; 300/600/900 K: -0.413+-0.274/-0.364+-0.418/1.594+-1.024  |  d1 0.030+-0.004/0.045+-0.007/0.094+-0.017
+q0 dA P2: 2850-2940 cm-1, flat density; 300/600/900 K: 1.057+-0.452/0.496+-1.364/4.703+-5.789  |  d1 -0.017+-0.007/0.072+-0.022/0.428+-0.094
+q0 dA P3: 2940-2990 cm-1, flat density; 300/600/900 K: 1.622+-0.818/-4.838+-4.869/2.798+-11.974  |  d1 -0.052+-0.013/0.466+-0.079/0.967+-0.194
+q1 dA P1: 2750-2850 cm-1, flat density; 300/600/900 K: -1.313+-3.008/-3.748+-2.597/-3.326+-1.178  |  d1 0.166+-0.047/0.250+-0.040/0.198+-0.018
+q1 dA P2: 2850-2940 cm-1, flat density; 300/600/900 K: -0.882+-2.020/-1.605+-1.112/-3.665+-1.299  |  d1 0.111+-0.031/0.107+-0.017/0.219+-0.020
+q1 dA P3: 2940-2990 cm-1, flat density; 300/600/900 K: -0.066+-0.152/-2.112+-1.464/-8.829+-3.128  |  d1 0.008+-0.002/0.141+-0.023/0.527+-0.048
+closure (rules + dA, forward / MLMD; median [16, 84 pct]) for 3.3, 3.4, P1, P2, P3, CH3_hi, CH3_lo, CH2_hi, CH2_lo, and (3.4/3.3)
+q0 CH2  300 K n= 53: 3.3 1.01 [0.97,1.09]  3.4 0.92 [0.62,1.09]  P1 0.86 [0.47,1.39]  P2 0.88 [0.54,1.04]  P3 0.98 [0.60,1.18]  CH3_hi 0.97 [0.62,1.20]  CH3_lo 0.88 [0.54,1.04]  CH2_hi 0.98 [0.57,1.37]  CH2_lo 0.88 [0.52,0.99]  3.4/3.3 0.86 [0.57,1.03]
+q0 CH2  600 K n= 53: 3.3 0.98 [0.93,1.03]  3.4 0.98 [0.68,1.18]  P1 0.89 [0.49,1.24]  P2 1.01 [0.63,1.18]  P3 0.93 [0.76,1.19]  CH3_hi 0.91 [0.73,1.11]  CH3_lo 1.01 [0.63,1.18]  CH2_hi 0.97 [0.71,1.23]  CH2_lo 0.93 [0.53,1.14]  3.4/3.3 0.98 [0.65,1.17]
+q0 CH2  900 K n= 53: 3.3 1.01 [0.93,1.10]  3.4 0.98 [0.76,1.17]  P1 0.84 [0.49,1.17]  P2 0.98 [0.76,1.25]  P3 1.03 [0.89,1.16]  CH3_hi 0.98 [0.86,1.12]  CH3_lo 0.98 [0.76,1.25]  CH2_hi 1.02 [0.82,1.28]  CH2_lo 0.92 [0.57,1.20]  3.4/3.3 0.94 [0.73,1.15]
+q0 CH3  300 K n= 47: 3.3 0.99 [0.93,1.04]  3.4 0.97 [0.91,1.04]  P1 1.06 [0.81,1.42]  P2 0.97 [0.86,1.06]  P3 0.99 [0.84,1.14]  CH3_hi 0.98 [0.83,1.16]  CH3_lo 0.97 [0.86,1.06]  CH2_hi 1.03 [0.94,1.11]  CH2_lo 0.89 [0.78,1.05]  3.4/3.3 0.97 [0.88,1.07]
+q0 CH3  600 K n= 47: 3.3 1.02 [0.98,1.07]  3.4 0.99 [0.93,1.06]  P1 0.74 [0.54,0.92]  P2 1.04 [0.96,1.13]  P3 1.12 [0.99,1.21]  CH3_hi 1.04 [0.94,1.19]  CH3_lo 1.04 [0.96,1.13]  CH2_hi 1.05 [0.99,1.16]  CH2_lo 0.95 [0.78,1.12]  3.4/3.3 0.97 [0.91,1.04]
+q0 CH3  900 K n= 47: 3.3 1.05 [0.96,1.11]  3.4 0.97 [0.93,1.02]  P1 0.74 [0.61,0.98]  P2 0.97 [0.86,1.03]  P3 1.12 [1.01,1.26]  CH3_hi 1.09 [0.99,1.21]  CH3_lo 0.97 [0.86,1.03]  CH2_hi 0.98 [0.81,1.03]  CH2_lo 0.95 [0.81,1.05]  3.4/3.3 0.92 [0.87,1.03]
+q0 arom 300 K n= 28: 3.3 0.98 [0.92,1.03]  3.4 0.96 [0.82,1.12]  P1 0.91 [0.80,1.01]  P2 0.99 [0.84,1.13]  P3 1.00 [0.81,1.15]  CH3_hi 0.96 [0.79,1.13]  CH3_lo 0.99 [0.84,1.13]  CH2_hi 0.96 [0.82,1.17]  CH2_lo 0.89 [0.74,1.04]  3.4/3.3 1.02 [0.86,1.14]
+q0 arom 600 K n= 28: 3.3 0.96 [0.93,1.00]  3.4 0.89 [0.82,0.97]  P1 0.90 [0.82,0.97]  P2 0.90 [0.83,0.97]  P3 0.91 [0.81,0.97]  CH3_hi 0.82 [0.74,0.88]  CH3_lo 0.90 [0.83,0.97]  CH2_hi 1.02 [0.95,1.08]  CH2_lo 0.99 [0.94,1.05]  3.4/3.3 0.91 [0.84,1.03]
+q0 arom 900 K n= 28: 3.3 0.99 [0.95,1.06]  3.4 0.98 [0.90,1.03]  P1 0.98 [0.88,1.05]  P2 0.96 [0.88,1.05]  P3 0.97 [0.90,1.05]  CH3_hi 0.93 [0.87,0.98]  CH3_lo 0.96 [0.88,1.05]  CH2_hi 0.95 [0.87,1.03]  CH2_lo 1.18 [1.07,1.30]  3.4/3.3 0.94 [0.87,1.08]
+q1 CH2  300 K n= 46: 3.3 1.00 [0.96,1.07]  3.4 0.90 [0.56,1.50]  P1 0.86 [0.51,1.39]  P2 0.90 [0.53,1.19]  P3 0.85 [0.38,1.50]  CH3_hi 0.89 [0.39,1.56]  CH3_lo 0.90 [0.53,1.19]  CH2_hi 0.85 [0.52,1.67]  CH2_lo 0.83 [0.54,1.22]  3.4/3.3 0.89 [0.57,1.54]
+q1 CH2  600 K n= 46: 3.3 0.96 [0.90,1.03]  3.4 0.88 [0.56,1.14]  P1 0.82 [0.49,1.15]  P2 0.86 [0.43,1.13]  P3 0.95 [0.76,1.53]  CH3_hi 0.90 [0.75,1.34]  CH3_lo 0.86 [0.43,1.13]  CH2_hi 0.91 [0.68,1.39]  CH2_lo 0.77 [0.43,1.15]  3.4/3.3 0.89 [0.60,1.24]
+q1 CH2  900 K n= 46: 3.3 1.01 [0.93,1.12]  3.4 0.95 [0.60,1.09]  P1 0.68 [0.38,1.19]  P2 0.85 [0.52,1.27]  P3 1.09 [0.86,1.27]  CH3_hi 1.02 [0.81,1.19]  CH3_lo 0.85 [0.52,1.27]  CH2_hi 1.06 [0.81,1.36]  CH2_lo 0.76 [0.34,1.18]  3.4/3.3 0.93 [0.68,1.15]
+q1 CH3  300 K n= 39: 3.3 1.00 [0.93,1.07]  3.4 0.95 [0.80,1.10]  P1 1.15 [0.86,1.46]  P2 0.89 [0.71,0.99]  P3 0.93 [0.77,1.06]  CH3_hi 0.95 [0.78,1.07]  CH3_lo 0.89 [0.71,0.99]  CH2_hi 0.96 [0.84,1.06]  CH2_lo 0.94 [0.74,1.23]  3.4/3.3 0.95 [0.78,1.07]
+q1 CH3  600 K n= 39: 3.3 1.02 [0.94,1.09]  3.4 1.07 [0.84,1.24]  P1 0.97 [0.68,1.24]  P2 1.09 [0.86,1.28]  P3 1.05 [0.80,1.28]  CH3_hi 1.05 [0.78,1.24]  CH3_lo 1.09 [0.86,1.28]  CH2_hi 1.05 [0.80,1.23]  CH2_lo 0.97 [0.73,1.29]  3.4/3.3 1.06 [0.81,1.21]
+q1 CH3  900 K n= 39: 3.3 1.02 [0.91,1.11]  3.4 1.02 [0.72,1.14]  P1 0.70 [0.53,0.95]  P2 0.95 [0.65,1.11]  P3 1.19 [0.99,1.38]  CH3_hi 1.11 [0.98,1.34]  CH3_lo 0.95 [0.65,1.11]  CH2_hi 0.95 [0.64,1.21]  CH2_lo 0.85 [0.65,1.10]  3.4/3.3 0.98 [0.73,1.14]
+q1 arom 300 K n= 99: 3.3 1.02 [0.83,1.30]  3.4 1.07 [0.52,1.63]  P1 1.03 [0.34,1.72]  P2 0.88 [0.44,1.29]  P3 0.96 [0.59,1.53]  CH3_hi 0.97 [0.62,1.72]  CH3_lo 0.88 [0.44,1.29]  CH2_hi 1.04 [0.56,1.34]  CH2_lo 0.85 [0.36,1.42]  3.4/3.3 1.00 [0.52,1.60]
+q1 arom 600 K n= 99: 3.3 1.00 [0.78,1.22]  3.4 1.01 [0.62,1.46]  P1 0.95 [0.36,1.57]  P2 0.72 [0.21,1.30]  P3 1.08 [0.74,1.63]  CH3_hi 0.99 [0.69,1.49]  CH3_lo 0.72 [0.21,1.30]  CH2_hi 1.10 [0.68,1.70]  CH2_lo 0.77 [0.37,1.32]  3.4/3.3 1.03 [0.72,1.45]
+q1 arom 900 K n= 99: 3.3 1.03 [0.79,1.35]  3.4 0.99 [0.75,1.44]  P1 0.71 [0.34,1.25]  P2 0.89 [0.48,1.44]  P3 1.06 [0.78,1.43]  CH3_hi 0.99 [0.74,1.33]  CH3_lo 0.89 [0.48,1.44]  CH2_hi 1.15 [0.84,1.62]  CH2_lo 0.75 [0.33,1.14]  3.4/3.3 1.03 [0.83,1.30]
+closure with the per-species fitted shapes and g (no rule averaging), same layout
+q0 CH2  300 K n= 53: 3.3 1.00  3.4 0.92  P1 0.73  P2 0.85  P3 1.05  CH3_hi 1.06  CH3_lo 0.85  CH2_hi 0.96  CH2_lo 0.86
+q0 CH2  600 K n= 53: 3.3 1.00  3.4 0.97  P1 0.86  P2 0.96  P3 1.01  CH3_hi 0.98  CH3_lo 0.96  CH2_hi 0.99  CH2_lo 0.91
+q0 CH2  900 K n= 53: 3.3 1.00  3.4 0.95  P1 0.81  P2 0.96  P3 1.01  CH3_hi 0.98  CH3_lo 0.96  CH2_hi 0.98  CH2_lo 0.87
+q0 CH3  300 K n= 47: 3.3 1.00  3.4 0.95  P1 1.00  P2 0.94  P3 0.92  CH3_hi 0.93  CH3_lo 0.94  CH2_hi 0.90  CH2_lo 0.84
+q0 CH3  600 K n= 47: 3.3 1.00  3.4 0.89  P1 0.79  P2 0.85  P3 0.94  CH3_hi 0.90  CH3_lo 0.85  CH2_hi 0.87  CH2_lo 0.90
+q0 CH3  900 K n= 47: 3.3 1.00  3.4 0.95  P1 0.78  P2 0.87  P3 1.03  CH3_hi 0.99  CH3_lo 0.87  CH2_hi 0.90  CH2_lo 0.89
+q0 arom 300 K n= 28: 3.3 1.00  3.4 0.98  P1 0.91  P2 0.97  P3 0.94  CH3_hi 0.93  CH3_lo 0.97  CH2_hi 0.93  CH2_lo 0.85
+q0 arom 600 K n= 28: 3.3 1.00  3.4 0.97  P1 0.98  P2 1.00  P3 0.98  CH3_hi 0.92  CH3_lo 1.00  CH2_hi 1.11  CH2_lo 1.08
+q0 arom 900 K n= 28: 3.3 1.00  3.4 1.02  P1 1.01  P2 1.02  P3 1.01  CH3_hi 0.95  CH3_lo 1.02  CH2_hi 1.00  CH2_lo 1.23
+q1 CH2  300 K n= 46: 3.3 1.00  3.4 0.88  P1 0.82  P2 0.90  P3 0.95  CH3_hi 0.99  CH3_lo 0.90  CH2_hi 1.00  CH2_lo 0.75
+q1 CH2  600 K n= 46: 3.3 1.00  3.4 0.94  P1 0.87  P2 0.89  P3 0.99  CH3_hi 0.97  CH3_lo 0.89  CH2_hi 0.97  CH2_lo 0.84
+q1 CH2  900 K n= 46: 3.3 1.00  3.4 0.93  P1 0.73  P2 0.92  P3 1.05  CH3_hi 0.99  CH3_lo 0.92  CH2_hi 1.05  CH2_lo 0.78
+q1 CH3  300 K n= 39: 3.3 1.00  3.4 0.91  P1 1.17  P2 0.91  P3 0.86  CH3_hi 0.86  CH3_lo 0.91  CH2_hi 0.99  CH2_lo 0.93
+q1 CH3  600 K n= 39: 3.3 1.00  3.4 0.99  P1 1.04  P2 0.92  P3 1.02  CH3_hi 0.97  CH3_lo 0.92  CH2_hi 0.95  CH2_lo 0.92
+q1 CH3  900 K n= 39: 3.3 1.00  3.4 0.97  P1 0.78  P2 0.86  P3 1.15  CH3_hi 1.11  CH3_lo 0.86  CH2_hi 0.97  CH2_lo 0.82
+q1 arom 300 K n= 99: 3.3 1.00  3.4 1.01  P1 1.01  P2 0.86  P3 0.81  CH3_hi 0.94  CH3_lo 0.86  CH2_hi 0.86  CH2_lo 0.84
+q1 arom 600 K n= 99: 3.3 1.00  3.4 1.06  P1 0.97  P2 0.73  P3 1.14  CH3_hi 1.05  CH3_lo 0.73  CH2_hi 1.13  CH2_lo 0.79
+q1 arom 900 K n= 99: 3.3 1.00  3.4 0.97  P1 0.70  P2 0.86  P3 1.06  CH3_hi 0.98  CH3_lo 0.86  CH2_hi 1.14  CH2_lo 0.78

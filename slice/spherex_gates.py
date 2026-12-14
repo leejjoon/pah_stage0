@@ -70,6 +70,8 @@ main = load(f"{P}/feat_main_tdep{SUF}.csv", f"{P}/pop_v5_ch2_ch3_labels.csv") + 
 G = defaultdict(list)
 for r in main:
     G[(r["variant"], r["mode"], r["snr"], r["split"])].append(r)
+# variants present in the tables (da_p25 / da_m25 exist from the v2 rules run on, 2026-12-14)
+VS2 = [v for v in ("tdep", "hb343", "noda", "mai33", "da_p25", "da_m25") if any(k[0] == v for k in G)]
 
 # ------------------------------------------------------------------ Gate S2
 EST = {"multi": ["rl", "rraw", "rf", "lam33"], "ratio": ["rl"]}
@@ -91,7 +93,7 @@ for m in MODES:
                 coef[f"{m}|{snr:g}|{en}"] = dict(cols=cols, calib="rl = a + b f" + "".join(f" + c_{c} {c}" for c in cols[1:]), coef=cal.coef_.tolist(), intercept=float(cal.intercept_))
             else:
                 X = Xs(tr, cols); mdl = LinearRegression().fit(X, y); coef[f"{m}|{snr:g}|{en}"] = dict(cols=cols, coef=mdl.coef_.tolist(), intercept=float(mdl.intercept_))
-            for v in ("tdep", "hb343", "noda", "mai33"):
+            for v in VS2:
                 if en == "inv_self":
                     trv = [r for r in G[(v, m, snr, "train")] if np.isfinite(r["rl"])]
                     cal = LinearRegression().fit(np.array([[r["f_aliph"]] for r in trv]), [r["rl"] for r in trv])
@@ -134,6 +136,7 @@ s3rows = load(f"{P}/feat_s3_all{SUF}.csv", f"{P}/pop_s3grid_labels.csv")
 S = defaultdict(list)
 for r in s3rows:
     S[(r["variant"], r["mode"], r["snr"], int(r["cell"]))].append(r)
+VS3 = [v for v in ("tdep", "hb343", "noda", "mai33", "ch2p15", "ch2m15", "da_p25", "da_m25") if any(k[0] == v for k in S)]
 s3rows = [r for r in s3rows if r["f_target"] >= FMIN]
 cells = sorted({int(r["cell"]) for r in s3rows})
 fcell = {c: np.median([r["f_aliph"] for r in s3rows if int(r["cell"]) == c and r["variant"] == "tdep"]) for c in cells}
@@ -152,7 +155,7 @@ def boot_rmse(pe, ye, pops, nb=300):
 
 
 res = []; pooled = {}
-for v in ("tdep", "hb343", "noda", "mai33", "ch2p15", "ch2m15"):
+for v in VS3:
     for m in MODES:
         for snr in SNRS:
             rr = [r for c in cells for r in S[(v, m, snr, c)] if all(np.isfinite([r[k] for k in ETAF]))]
@@ -198,7 +201,7 @@ with open(f"{OUT}/gate_s3.tsv", "w") as fo:
 Pr("Gate S3 cells: f_aliph target -> realised median (pure CH3 / pure CH2 / uniform): " + ", ".join(f"{ftgt[c]:.2f}->{fset[(c, 'pure0')]:.3f}/{fset[(c, 'pure1')]:.3f}/{fset[(c, 'uniform')]:.3f}" for c in cells))
 Pr("  models pooled over cells (GroupKFold by population, scored per cell): 'pooled+ratio' on A34, lam34, W351, lam33 + the measured Slin and Sfit 3.4/3.3 (the gate's threshold); 'shape-only' without the ratios; 'fixed-f' per-cell model with the ratios (f known; upper bound)")
 thr = {}
-for v in ("tdep", "hb343", "noda", "mai33", "ch2p15", "ch2m15"):
+for v in VS3:
     for m in MODES:
         for snr in SNRS:
             rr = sorted([r for r in res if r["variant"] == v and r["mode"] == m and r["snr"] == snr], key=lambda r: r["cell"])

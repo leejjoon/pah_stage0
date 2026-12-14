@@ -1,0 +1,40 @@
+28 aromatic neutrals, L5; rules tdep_rules_aliph_v1.csv (q0 arom = mean of the CH3 and CH2 3.3_arom rules)
+MLMD bands, medians (km/mol): 300 K 3.3_b 496, 3.4_b 11.3; 600 K 3.3_b 438, 3.4_b 57.5; 900 K 3.3_b 332, 3.4_b 147.9
+===== sticks: ref
+A. rules space. closure forward/MLMD median [16, 84 pct]: 3.3_b; 3.4_b with dA; 3.4_b without dA; 3.4/3.3 (with dA)
+  300 K: 3.3_b 0.98 [0.93, 1.03]; 3.4_b 2.55 [2.23, 2.89]; no dA 0.98 [0.77, 1.13]; 3.4/3.3 2.57 [2.21, 3.07]
+  600 K: 3.3_b 0.97 [0.94, 1.01]; 3.4_b 1.26 [1.10, 1.53]; no dA 0.51 [0.47, 0.55]; 3.4/3.3 1.26 [1.15, 1.60]
+  900 K: 3.3_b 1.02 [0.94, 1.06]; 3.4_b 1.10 [1.03, 1.16]; no dA 0.46 [0.42, 0.48]; 3.4/3.3 1.08 [0.96, 1.18]
+A. dA needed (MLMD - forward arom lines, 3.4_b window) against the table's dA (d0 + d1 N_C):
+  300 K: need +0.4 (median), table +18.0; need - table median -17.3, robust sigma 6.2; Huber fit need = +0.9 + -0.008 N_C (robust sigma 2.1); table d0, d1 = +7.6, 0.193
+  600 K: need +34.4 (median), table +50.7; need - table median -15.3, robust sigma 5.7; Huber fit need = -8.3 + 0.784 N_C (robust sigma 3.2); table d0, d1 = +8.8, 0.758
+  900 K: need +89.5 (median), table +109.0; need - table median -15.0, robust sigma 16.1; Huber fit need = +3.1 + 1.646 N_C (robust sigma 6.4); table d0, d1 = -10.5, 2.316
+A. window shape of dA needed (sum over species, P1/P2/P3 fractions) against the table's phi (D1 cation shape):
+  300 K: need 2.79/0.39/-2.18 (sum +0.5 per species); phi 0.58/0.38/0.04
+  600 K: need 0.07/0.18/0.75 (sum +36.4 per species); phi 0.51/0.23/0.26
+  900 K: need 0.07/0.32/0.61 (sum +97.9 per species); phi 0.25/0.24/0.51
+B. Section 9.2 space: dA = 3.4_b - W (v5-table 3.3 wing), Huber d0 + d1 N_C, against the 39-methyl fit:
+  300 K: W median 5.9; dA median +4.6; fit +0.7 + 0.079 N_C (robust sigma 1.4); methyl-fit prediction median -2.9, aromatic - methyl-fit median +7.8
+  600 K: W median 27.0; dA median +33.1; fit -8.8 + 0.784 N_C (robust sigma 3.6); methyl-fit prediction median +29.2, aromatic - methyl-fit median +3.4
+  900 K: W median 86.2; dA median +65.9; fit +1.4 + 1.185 N_C (robust sigma 5.1); methyl-fit prediction median +65.1, aromatic - methyl-fit median -0.3
+===== sticks: pahdb
+A. rules space. closure forward/MLMD median [16, 84 pct]: 3.3_b; 3.4_b with dA; 3.4_b without dA; 3.4/3.3 (with dA)
+  300 K: 3.3_b 0.89 [0.82, 0.99]; 3.4_b 2.42 [2.06, 2.80]; no dA 0.81 [0.68, 1.01]; 3.4/3.3 2.67 [2.41, 3.04]
+  600 K: 3.3_b 0.91 [0.80, 0.96]; 3.4_b 1.21 [1.00, 1.51]; no dA 0.45 [0.37, 0.52]; 3.4/3.3 1.35 [1.24, 1.66]
+  900 K: 3.3_b 0.93 [0.85, 0.98]; 3.4_b 1.05 [0.98, 1.12]; no dA 0.40 [0.36, 0.45]; 3.4/3.3 1.14 [1.04, 1.27]
+A. dA needed (MLMD - forward arom lines, 3.4_b window) against the table's dA (d0 + d1 N_C):
+  300 K: need +1.6 (median), table +18.0; need - table median -16.1, robust sigma 4.9; Huber fit need = -0.9 + 0.056 N_C (robust sigma 1.5); table d0, d1 = +7.6, 0.193
+  600 K: need +36.3 (median), table +50.7; need - table median -12.4, robust sigma 8.1; Huber fit need = -14.5 + 0.980 N_C (robust sigma 5.4); table d0, d1 = +8.8, 0.758
+  900 K: need +95.3 (median), table +109.0; need - table median -8.1, robust sigma 8.8; Huber fit need = -10.6 + 2.084 N_C (robust sigma 8.4); table d0, d1 = -10.5, 2.316
+A. window shape of dA needed (sum over species, P1/P2/P3 fractions) against the table's phi (D1 cation shape):
+  300 K: need 0.58/0.30/0.12 (sum +2.5 per species); phi 0.58/0.38/0.04
+  600 K: need 0.07/0.18/0.74 (sum +42.0 per species); phi 0.51/0.23/0.26
+  900 K: need 0.07/0.31/0.62 (sum +110.8 per species); phi 0.25/0.24/0.51
+B. Section 9.2 space: dA = 3.4_b - W (v5-table 3.3 wing), Huber d0 + d1 N_C, against the 39-methyl fit:
+  300 K: W median 4.9; dA median +6.1; fit -0.3 + 0.131 N_C (robust sigma 1.6); methyl-fit prediction median -2.9, aromatic - methyl-fit median +9.1
+  600 K: W median 22.3; dA median +38.9; fit -14.6 + 1.069 N_C (robust sigma 5.5); methyl-fit prediction median +29.2, aromatic - methyl-fit median +11.0
+  900 K: W median 69.1; dA median +88.4; fit -13.5 + 2.019 N_C (robust sigma 8.7); methyl-fit prediction median +65.1, aromatic - methyl-fit median +23.2
+===== s_CH3 (Section 9.2 space, tagged I_aliph) of the 39 gap-fill methyl neutrals, dA from the aromatic fit
+  300 K: n=39, s_CH3 (LSQ through 0) 0.793, per-species median 0.760; Section 9.2 joint fit 0.82
+  600 K: n=39, s_CH3 (LSQ through 0) 0.764, per-species median 0.757; Section 9.2 joint fit 0.78
+  900 K: n=39, s_CH3 (LSQ through 0) 0.660, per-species median 0.656; Section 9.2 joint fit 0.67

@@ -264,6 +264,11 @@ packages:
     size: 39897858
     origin: local
     content: "SPHEREx Stage 1 Phases 2-3 (feat-spherex-aliph) v2b feature tables, labels, template and gate results for Phases 4-5 on z2mini (current); manifest data/manifests/spherex_s1_phase23_v1.yaml"
+  - file: arom_neutral_mlmd_v1-2026-12-14.tgz
+    sha256: afe8259e71bb1293971afb014cec6ebc42a22baf862786a7d008c711b309b23b
+    size: 7985655823
+    origin: local
+    content: "SPHEREx Stage 1 (feat-spherex-aliph) 28 pure-aromatic neutral MLMD (v8 + polar_v7): trajectories, refs, dipoles, spectra, bands; manifest data/manifests/arom_neutral_mlmd_v1.yaml"
 # Off-site copies on the user's MinIO server (user request 2026-12-13; d1/minio_put.py put + verify: every object
 # downloaded again and its sha256 compared with the store sidecar, ALL_VERIFIED 2026-12-14). Endpoint and keys: ~/.env
 # (MINIO_*), not recorded here. The z2mini mirror excludes *_mlmd_traj_*, so these were store-only before.

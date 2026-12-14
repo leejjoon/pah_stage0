@@ -13,6 +13,10 @@
 #       [--temps 300,900] [--replicas 32] [--nvt-ps 2] [--nve-ps 25] [--tag naph] [--seed0 0] [--dtype float32]
 #   -> <out dir>/<tag>_q<c>_<T>K_r<k>.npz (keys as aimd_pyscf.py: dipole, qa, frames_pos, frames_vel, frames_every,
 #      positions, velocities, step, nvt_ps, nve_ps, dt_fs (= --dipole-fs), T, seed, charge, mult, engines, seconds)
+#   Checkpoint (2026-12-14): the full integrator state (positions, velocities, forces, energies, RNG state, buffered
+#   dipoles / frames / qa, elapsed time) goes to <out dir>/<tag>_q<c>_ckpt.pt every --ckpt-s seconds (default 3600;
+#   0 = off) and on --stop-after <steps> (then exit 3). A rerun with the same arguments resumes from it (the settings
+#   must match, else it stops); the checkpoint is removed once the run's npz files are written.
 #   python mlmd_polar.py ref <xyz or g5 npz> <ref.npz> --charge 1 --force v7.model --dipole polar.model
 #   -> harmonic reference in d1/mode_energy.py's format at the force model's minimum: modes from its Hessian, IR
 #      intensities from central differences of the dipole model along them (ASE masses, as the MD)
@@ -133,10 +137,31 @@ def run(a):
     mu = torch.empty((n_nve // dstride, B, 3), dtype=torch.float64, device=device)
     fpos = np.empty((n_nve // fstride, B, N, 3), np.float32); fvel = np.empty_like(fpos)
     qa = []
-    v = fix_com(v); f, e = forces(x)
     c1 = np.exp(-gamma * dt); c2 = torch.sqrt((1 - c1 ** 2) * kB * Tt / 1.0)[:, None, None] / torch.sqrt(m)[None, :, None]
-    t0 = time.time()
-    for step in range(1, n_nvt + n_nve + 1):
+    ck = f"{a.out}/{a.tag}_q{a.charge}_ckpt.pt"
+    sig = dict(B=B, N=N, n_nvt=n_nvt, n_nve=n_nve, dstride=dstride, fstride=fstride, seeds=seeds, charge=a.charge,
+               geo=os.path.basename(a.geo), force=os.path.basename(a.force), dipole=os.path.basename(a.dipole),
+               dtype=a.dtype, start=a.start, start_frame=a.start_frame, perturb=a.perturb)
+    step0, elapsed = 0, 0.0
+    if os.path.exists(ck):
+        c = torch.load(ck, map_location="cpu", weights_only=False)
+        if c["sig"] != sig:
+            sys.exit(f"checkpoint {ck} was written with other settings: {c['sig']} (now {sig}); move it away to restart")
+        x, v, f, e = (c[k].to(device) for k in ("x", "v", "f", "e"))
+        gen.set_state(c["gen"]); mu = c["mu"].to(device); fpos, fvel, qa = c["fpos"], c["fvel"], c["qa"]
+        step0, elapsed = c["step"], c["elapsed"]
+        print(f"resume from {ck} at step {step0}/{n_nvt + n_nve} ({elapsed:.0f} s done)", flush=True)
+    else:
+        v = fix_com(v); f, e = forces(x)
+
+    def save_ckpt(step):
+        os.makedirs(a.out, exist_ok=True)
+        torch.save(dict(sig=sig, step=step, elapsed=time.time() - t0, x=x.cpu(), v=v.cpu(), f=f.cpu(), e=e.cpu(),
+                        gen=gen.get_state(), mu=mu.cpu(), fpos=fpos, fvel=fvel, qa=qa), ck + ".tmp")
+        os.replace(ck + ".tmp", ck)
+
+    t0 = time.time() - elapsed; t_ck = time.time()
+    for step in range(step0 + 1, n_nvt + n_nve + 1):
         nvt = step <= n_nvt
         v = v + 0.5 * dt * f / m[None, :, None]
         if nvt:                              # BAOAB: B A O A B
@@ -160,6 +185,10 @@ def run(a):
             qa.append(torch.stack([torch.full_like(ek, step), temp(v), e + ek, torch.zeros_like(ek), torch.zeros_like(ek)], 1).cpu().numpy())
         if step % 10000 == 0:
             print(f"step {step}/{n_nvt + n_nve} {time.time() - t0:.0f} s  T mean {temp(v).mean().item():.0f} K", flush=True)
+        if a.stop_after and step - step0 >= a.stop_after and step < n_nvt + n_nve:
+            save_ckpt(step); print(f"checkpoint at step {step}; stopping (--stop-after)", flush=True); sys.exit(3)
+        if a.ckpt_s and time.time() - t_ck >= a.ckpt_s and step < n_nvt + n_nve:
+            save_ckpt(step); t_ck = time.time()
     wall = time.time() - t0
     qa = np.stack(qa, 1)                     # (B, n_qa, 5)
     mu = mu.cpu().numpy(); xf = x.cpu().numpy(); vf = v.cpu().numpy()
@@ -176,6 +205,8 @@ def run(a):
                    replica_steps_per_s=B * (n_nvt + n_nve) / wall), open(f"{a.out}/{a.tag}_q{a.charge}_timing.json", "w"))
     print(f"done: B={B} N={N} {n_nvt + n_nve} steps in {wall:.0f} s ({wall / (n_nvt + n_nve) * 1e3:.1f} ms/step, "
           f"{B * (n_nvt + n_nve) / wall:.0f} replica-steps/s)", flush=True)
+    if os.path.exists(ck):
+        os.remove(ck)
 
 
 def ref(a):
@@ -263,6 +294,8 @@ def main():
                    "from frame --start-frame, replica k > 0 with velocities perturbed by --perturb x thermal speed and "
                    "rescaled to the same kinetic energy (paired ensemble; use --nvt-ps 0 and one temperature)")
     r.add_argument("--start-frame", type=int, default=0); r.add_argument("--perturb", type=float, default=0.01)
+    r.add_argument("--ckpt-s", type=float, default=3600, help="checkpoint interval in seconds (0 = off)")
+    r.add_argument("--stop-after", type=int, default=0, help="checkpoint and exit 3 after this many steps (tests)")
     a = ap.parse_args()
     {"run": run, "ref": ref, "relabel": relabel}[a.cmd](a)
 

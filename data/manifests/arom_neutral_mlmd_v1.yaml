@@ -1,0 +1,29 @@
+# Data manifest (CLAUDE.md, "Closing out a compute campaign and archiving")
+dataset: arom_neutral_mlmd_v1
+description: >
+  SPHEREx Stage 1: 28 pure-aromatic PAH neutrals (PAHdb v4.00; 13 parent cores of the gap-fill methyl/CH2 neutrals + a
+  stratified fill to 7 per Nc bin), MACE v8 q0 forces + polar_v7 dipoles, 300/600/900 K x 8 replicas, 2 ps BAOAB NVT +
+  64 ps NVE, 0.5 fs step, dipole every 2 fs, frames every 10 fs; 672/672 replicas intact. Pins the neutral 3.4 um
+  residual background dA (reports/spherex_s1_arom_neutral/README.md). One package: trajectories (10 fs frames),
+  v8 harmonic refs, 2 fs dipoles, Rule B1 spectra (L16, L5), band integrals, QA table, logs, pod checksums.
+code: working tree on feat-spherex-aliph after da1241c (d1/neutral_arom_select.py, d1/mlmd_polar.py with checkpoints, d1/neutral_aliph_worker.sh, d1/runpod/runpod_ctl_arom{,_h100}.sh, d1/neutral_arom_dA.py, d1/aliph_rules_fit.py --arom-neutral); commit pending
+produced: >
+  2026-12-13..14. gh200 GPU0/1 (8 largest species; d1/neutral_aliph_mlmd.sh --frames-fs 10), RunPod L40S pods arom-p0..p7
+  (20 species) and RunPod H100 pods arom-p8..p11 (C100H26_7494, C94H24_3211, C84H24_6508, C78H22_6581, moved from a shared
+  gh200 GPU and run from step 0 with the checkpoint-enabled mlmd_polar.py, no resume happened). The 4 gh200 runs of those
+  species were stopped (rc=143) after the H100 copies were verified; their partial logs are in logs_gh200_stopped/.
+  Pod copies: sha256 on the pod checked on gh200 before each pod was deleted (all 12 deleted; account shared, other pods
+  untouched). QA, spectra, bands 2026-12-14 on gh200 (container C).
+settings: MACE v8 baseline.model head q0, polar_v7-2026-11-25 dipole, float32, BAOAB gamma 0.02 per ASE time unit, COM fixed, start PAHdb B3LYP/6-31G* geometry
+left_out: none of the run outputs (working copy gh200:/var/tmp/jjlee-pah/spherex_s1/neutral_arom_mlmd_v1/, run/ + h100/run/ = 8.1 GB; all_run/ is symlinks); queue files
+record: reports/spherex_s1_arom_neutral/README.md; shared-notes branch note feat-spherex-aliph
+packages:
+  - file: arom_neutral_mlmd_v1-2026-12-14.tgz
+    sha256: afe8259e71bb1293971afb014cec6ebc42a22baf862786a7d008c711b309b23b
+    size: 7985655823   # 7.99 GB
+    files: 1083 + SHA256SUMS (arom_neutral_mlmd_v1/SHA256SUMS inside; README.txt describes the layout)
+    content: "28 aromatic neutrals: trajectories, refs, dipoles, spectra, bands, QA, logs"
+    locations:
+      - gh200:~/projects/pah-data/arom_neutral_mlmd_v1-2026-12-14.tgz   # store copy 2026-12-14: sidecar + SHA256SUMS, sha256 -c OK, chmod 400
+      - gh200:/var/tmp/jjlee-pah/spherex_s1/pack/arom_neutral_mlmd_v1-2026-12-14.tgz   # working copy (NVMe, no backup)
+      - z2mini:~/projects/pah-data-mirror/   # pending: z2mini mirror.sh pulls (z2mini not reachable from gh200)

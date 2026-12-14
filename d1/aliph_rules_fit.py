@@ -37,6 +37,19 @@
 # Samples: neutrals 104 v8 + polar_v7 (ref sticks, v8 modes, polar_v7 I); S1 cations 86 hyb (B3LYP/6-31G* gap-fill
 # sticks; v2 mirror rerun where present); D1 cations 100 polar_v7 (PAHdb v4.00 sticks). Excluded: C20H16_347 (4
 # conformers), C94H26_v4u9427 (PAHdb CPHF pole, coordinator 21:45), the 3 neutral 'mixed' (CH2 and CH3) species.
+# --arom-neutral <neutral_arom_mlmd_v1 dir> (2026-12-14, v2 candidate; output never replaces the committed v1 tables
+# unless copied by hand): adds the 28 pure-aromatic neutrals (v8 + polar_v7, ref sticks) as q0 carrier 'arom', which
+# pin the q0 dA as the D1 cations pin q1, and makes phi per charge (each charge's own aromatic species; without the
+# option q0 keeps the D1 cation shape, so the fit is the v1 fit).
+# --two-stage (with --arom-neutral; coordinator 2026-12-14 11:18, d1/tdep_rules_aliph_v2.csv): q0 is fitted in two
+# decoupled steps instead of the joint step b; q1 is fitted as in v1.
+#   B1. dA_P(0, T) = d0_P + d1_P N_C by Huber regression per window P1-P3 on the 28 aromatic neutrals only
+#       (y_P - their fitted 3.3_arom model); dA_3.4 = sum over P (no shape phi).
+#   B2. with dA_P fixed, (g_CH3_hi, g_CH3_lo) and (g_CH2_hi, g_CH2_lo) by Huber regression over the q0 aliphatic
+#       species, rows 3.4, P1, P2, P3 weighted 2.0, 0.5, 1.0, 1.0.
+#   The q0 aromatic species have no 3.3_arom row in the table (emission.py gives them the mean of the q0 CH3 and CH2
+#   rules, and so does the closure here); their fitted values are in the summary. Output: tdep_rules_aliph_v2.csv,
+#   perline_widths_aliph_v2.csv.
 import argparse, os, re, sys
 from multiprocessing import Pool
 import numpy as np
@@ -106,9 +119,16 @@ def load_mlmd(path):
     return f, s.mean(0), float(np.mean(z["prefactor_T"]))
 
 
-def samples(L):
+def samples(L, arom_neutral=None):
     """species dicts: key (charge, job) -> f, I, band, NC, carrier, cls, src, spec{T: path}."""
     out = {}
+    if arom_neutral:
+        import csv
+        for r in csv.DictReader(open(f"{arom_neutral}/species.csv")):
+            j = r["job"]; f, I, al, nc, cnt = rf.sticks_ref(f"{arom_neutral}/ref/ref_{j}.npz")
+            assert not al.any(), j
+            out[(0, j)] = dict(f=f, I=I, NC=nc, cls="arom", src="arom_neutral",
+                               spec={T: f"{arom_neutral}/spec/polar_{L}/{T}/{j}_{T}K.npz" for T in TS})
     O = f"{S}/neutral_mlmd_v1"
     for j, r in {r["job"]: r for r in rd(f"{O}/species.tsv")}.items():
         f, I, al, nc, cnt = rf.sticks_ref(f"{O}/ref/ref_{j}.npz")
@@ -183,6 +203,51 @@ def fit_aliph(args):
     return k, T, (pos.get(bh, np.nan), pos.get(bl, np.nan), r.x[-1])
 
 
+W2 = {"3.4": 2.0, "P1": 0.5, "P2": 1.0, "P3": 1.0}                                  # step B2 row weights
+
+
+def two_stage_q0(sp, par, T, dAc, gcl, phi):
+    """--two-stage, q0 at T: B1 dA_P on the aromatic neutrals alone, then B2 the CH3/CH2 g_b with dA_P fixed."""
+    fit, se_, nar = {}, {}, 0
+    for P_ in PW:
+        X, Y = [], []
+        for k, d in sp.items():
+            if k[0] != 0 or d["car"] != "arom":
+                continue
+            fx = model(d, par[(k, T)]); x, y, _ = d["mlmd"][T]
+            X.append([1.0, d["NC"]]); Y.append(wint(x, y, P_) - wint(G, fx["3.3_arom"], P_))
+        X = np.array(X); Y = np.array(Y); nar = len(Y)
+        c, r, _ = huber(X, Y)
+        cov = (r ** 2).sum() / max(len(Y) - 2, 1) * np.linalg.inv(X.T @ X)
+        fit[P_] = (c[0], c[1]); se_[P_] = tuple(np.sqrt(np.diag(cov)))
+    tot0 = sum(fit[P_][0] for P_ in PW); tot1 = sum(fit[P_][1] for P_ in PW)
+    dAc[(0, T)] = dict(fit); dAc[(0, T)]["se"] = se_; dAc[(0, T)]["nsp"] = nar
+    dAc[(0, T)]["tot"] = (tot0, float(np.sqrt(sum(se_[P_][0] ** 2 for P_ in PW))), tot1, float(np.sqrt(sum(se_[P_][1] ** 2 for P_ in PW))))
+    v50 = np.array([fit[P_][0] + 50 * fit[P_][1] for P_ in PW]); phi[(0, T)] = v50 / v50.sum()   # record only
+    X, Y = [], []
+    for k, d in sp.items():
+        if k[0] != 0 or d["car"] == "arom":
+            continue
+        unit = {b: (pp[0], pp[1], 1.0) for b, pp in par[(k, T)].items()}
+        fx = model(d, unit); x, y, _ = d["mlmd"][T]
+        dA = {P_: fit[P_][0] + fit[P_][1] * d["NC"] for P_ in PW}; dA["3.4"] = sum(dA.values())
+        for w_, wt in W2.items():
+            row = np.array([wint(G, fx[b], w_) if b in fx else 0.0 for b in ALB])
+            ya = wint(x, y, w_) - (par[(k, T)]["3.3_arom"][2] * wint(G, fx["3.3_arom"], w_) if "3.3_arom" in fx else 0.0) - dA[w_]
+            X.append(wt * row); Y.append(wt * ya)
+    X = np.array(X); Y = np.array(Y)
+    use = [jb for jb in range(len(ALB)) if np.abs(X[:, jb]).sum() > 0]
+    c, r, sg = huber(X[:, use], Y)
+    cov = (r ** 2).sum() / max(len(Y) - len(use), 1) * np.linalg.pinv(X[:, use].T @ X[:, use]); se = np.sqrt(np.diag(cov))
+    for ii, jb in enumerate(use):
+        gcl[(0, T)][ALB[jb]] = c[ii]; gcl[(0, T)][ALB[jb] + "_se"] = se[ii]
+    gcl[(0, T)]["sigma"] = sg; gcl[(0, T)]["n"] = len(Y)
+    for k in sp:
+        if k[0] == 0:
+            for b in ALB:
+                pp = par[(k, T)][b]; par[(k, T)][b] = (pp[0], pp[1], gcl[(0, T)][b])
+
+
 def _init(sp):
     _SP.update(sp)
 
@@ -222,10 +287,13 @@ def main():
     if sys.argv[1:2] == ["--widths-from"]:
         write_widths(sys.argv[2], sys.argv[3]); return
     ap = argparse.ArgumentParser(); ap.add_argument("out"); ap.add_argument("--L", default="L16")
-    ap.add_argument("--iter", type=int, default=3); ap.add_argument("--jobs", type=int, default=32); a = ap.parse_args()
+    ap.add_argument("--iter", type=int, default=3); ap.add_argument("--jobs", type=int, default=32)
+    ap.add_argument("--arom-neutral", default=None); ap.add_argument("--two-stage", action="store_true"); a = ap.parse_args()
+    assert not a.two_stage or a.arom_neutral, "--two-stage needs --arom-neutral"
+    VER = "v2" if a.two_stage else "v1"
     os.makedirs(a.out, exist_ok=True); log = []
     P = lambda *x: (print(*x, flush=True), log.append(" ".join(str(y) for y in x)))
-    sp = samples(a.L)
+    sp = samples(a.L, a.arom_neutral)
     for k, d in sp.items():
         d["mlmd"] = {T: load_mlmd(d["spec"][T]) for T in TS}
     n = {}
@@ -246,17 +314,23 @@ def main():
                     par[(k, T)]["3.3_arom"] = res[0]
             # b. class strengths + dA, per charge and T. dA_P = (d0 + d1 N_C) phi_P(T): the window shape phi of the D1
             #    aromatic cations (no aliphatic sticks), used for both charges (no aromatic-only neutral in the sample)
-            for T in TS:
-                num = np.zeros(3); den = 0.0
-                for k, d in sp.items():
-                    if d["car"] != "arom":
-                        continue
-                    fx = model(d, par[(k, T)]); x, y, _ = d["mlmd"][T]
-                    num += [wint(x, y, P_) - wint(G, fx["3.3_arom"], P_) for P_ in PW]
-                    den += wint(x, y, "3.4") - wint(G, fx["3.3_arom"], "3.4")
-                phi[T] = num / den
+            for q in (1, 0):
+                for T in TS:
+                    num = np.zeros(3); den = 0.0; na = 0
+                    for k, d in sp.items():
+                        if d["car"] != "arom" or k[0] != q:
+                            continue
+                        fx = model(d, par[(k, T)]); x, y, _ = d["mlmd"][T]
+                        num += [wint(x, y, P_) - wint(G, fx["3.3_arom"], P_) for P_ in PW]
+                        den += wint(x, y, "3.4") - wint(G, fx["3.3_arom"], "3.4"); na += 1
+                    # q0 without aromatic neutrals, or with a residual too small to have a shape (< 5 km/mol per species,
+                    # the aromatic neutrals at 300 K): the D1 cation shape
+                    phi[(q, T)] = num / den if q == 1 or (na and den / na > 5.0) else phi[(1, T)]
             for q in (0, 1):
                 for T in TS:
+                    if a.two_stage and q == 0:
+                        two_stage_q0(sp, par, T, dAc, gcl, phi)
+                        continue
                     X, Y = [], []
                     for k, d in sp.items():
                         if k[0] != q:
@@ -264,7 +338,7 @@ def main():
                         unit = {b: (pp[0], pp[1], 1.0) for b, pp in par[(k, T)].items()}
                         fx = model(d, unit); x, y, _ = d["mlmd"][T]
                         for i, P_ in enumerate(PW):
-                            row = np.zeros(2 + len(ALB)); row[0] = phi[T][i]; row[1] = phi[T][i] * d["NC"]
+                            row = np.zeros(2 + len(ALB)); row[0] = phi[(q, T)][i]; row[1] = phi[(q, T)][i] * d["NC"]
                             for jb, b in enumerate(ALB):
                                 if b in fx:
                                     row[2 + jb] = wint(G, fx[b], P_)
@@ -276,9 +350,9 @@ def main():
                     c, r, sg = huber(X[:, cols], Y)
                     dof = max(len(Y) - len(cols), 1); cov = (r ** 2).sum() / dof * np.linalg.pinv(X[:, cols].T @ X[:, cols])
                     se = np.sqrt(np.diag(cov))
-                    dAc[(q, T)] = {P_: (c[0] * phi[T][i], c[1] * phi[T][i]) for i, P_ in enumerate(PW)}
-                    dAc[(q, T)]["se"] = {P_: (se[0] * phi[T][i], se[1] * phi[T][i]) for i, P_ in enumerate(PW)}
-                    dAc[(q, T)]["tot"] = (c[0], se[0], c[1], se[1])
+                    dAc[(q, T)] = {P_: (c[0] * phi[(q, T)][i], c[1] * phi[(q, T)][i]) for i, P_ in enumerate(PW)}
+                    dAc[(q, T)]["se"] = {P_: (se[0] * phi[(q, T)][i], se[1] * phi[(q, T)][i]) for i, P_ in enumerate(PW)}
+                    dAc[(q, T)]["tot"] = (c[0], se[0], c[1], se[1]); dAc[(q, T)]["nsp"] = int(len(Y) / 3)
                     for ii, jb in enumerate(use):
                         gcl[(q, T)][ALB[jb]] = c[2 + ii]; gcl[(q, T)][ALB[jb] + "_se"] = se[2 + ii]
                     gcl[(q, T)]["sigma"] = sg; gcl[(q, T)]["n"] = len(Y)
@@ -297,7 +371,7 @@ def main():
                         par[(k, T)][b] = (pv, w, par[(k, T)][b][2])
             for q in (0, 1):
                 P(f"iter {it}: q{q} " + "; ".join(f"{T} K g " + ", ".join(f"{b} {gcl[(q, T)][b]:.3f}" for b in ALB if b + "_se" in gcl[(q, T)])
-                                                    + f", dA_3.4 = {dAc[(q, T)]['tot'][0]:.1f} + {dAc[(q, T)]['tot'][2]:.3f} N_C, phi {np.round(phi[T], 3)}" for T in TS))
+                                                    + f", dA_3.4 = {dAc[(q, T)]['tot'][0]:.1f} + {dAc[(q, T)]['tot'][2]:.3f} N_C, phi {np.round(phi[(q, T)], 3)}" for T in TS))
     # ---------------------------------------------------------------- per-species table
     with open(f"{a.out}/per_species_{a.L}.tsv", "w") as fh:
         fh.write("charge\tspecies\tcarrier\tsrc\tNC\tT\tT_nve\tband\tpos\tfwhm\tg\n")
@@ -307,12 +381,12 @@ def main():
                     if (d["band"] == b).any():
                         fh.write(f"{k[0]}\t{k[1]}\t{d['car']}\t{d['src']}\t{d['NC']}\t{T}\t{d['mlmd'][T][2]:.1f}\t{b}\t{p:.3f}\t{w:.3f}\t{g:.4f}\n")
     # ---------------------------------------------------------------- rules
-    rows = []
+    rows = []; diag = []
 
     def add(q, car, band, qty, unit, x, y, note=""):
         x = np.asarray(x, float); y = np.asarray(y, float); ok = np.isfinite(y)
         c, se, sc = ols_x(x[ok], y[ok])
-        rows.append(dict(charge=q, carrier=car, band=band, quantity=qty, unit=unit, n_species=int(ok.sum()), at_Nc50=c[0], se=se[0],
+        (diag if (a.two_stage and q == 0 and car == "arom") else rows).append(dict(charge=q, carrier=car, band=band, quantity=qty, unit=unit, n_species=int(ok.sum()), at_Nc50=c[0], se=se[0],
                          per_decade_Nc=c[1], se_decade=se[1], scatter=sc, note=note))
     for q in (0, 1):
         for car, bands in (("arom", ("3.3_arom",)), ("CH3", ("3.3_arom", "CH3_hi", "CH3_lo")), ("CH2", ("3.3_arom", "CH2_hi", "CH2_lo"))):
@@ -337,32 +411,39 @@ def main():
                     rows.append(dict(charge=q, carrier=car, band=b, quantity="strength", unit="fraction of 300 K per 100 K", n_species=len(ks),
                                      at_Nc50=sl, se=float(np.hypot(gs[0], gs[2]) / gv[0] / ((Tm[2] - Tm[0]) / 100.0)), per_decade_Nc=0.0,
                                      se_decade=np.nan, scatter=np.nan, v300=1.0, v600=gv[1] / gv[0], v900=gv[2] / gv[0], T600=Tm[1], T900=Tm[2],
-                                     note="class fit (step b); g/g(300) tabulated in v300/v600/v900 at the mean T_nve (use these: g is not linear in T); "
+                                     note=("class fit (step B2, dA fixed)" if (a.two_stage and q == 0) else "class fit (step b)") + "; g/g(300) tabulated in v300/v600/v900 at the mean T_nve (use these: g is not linear in T); "
                                           "g at 300/600/900 K: " + "/".join(f"{v:.3f}+-{e:.3f}" for v, e in zip(gv, gs))))
                     rows.append(dict(charge=q, carrier=car, band=b, quantity="scale300", unit="g at 300 K (MLMD / 0 K sticks, in-window)", n_species=len(ks),
-                                     at_Nc50=gv[0], se=gs[0], per_decade_Nc=0.0, se_decade=np.nan, scatter=np.nan, note="class fit (step b)"))
+                                     at_Nc50=gv[0], se=gs[0], per_decade_Nc=0.0, se_decade=np.nan, scatter=np.nan,
+                                     note="class fit (step B2, dA fixed)" if (a.two_stage and q == 0) else "class fit (step b)"))
         for i, nm in enumerate(("d0", "d1")):
             v = [dAc[(q, T)]["tot"][2 * i] for T in TS]; e = [dAc[(q, T)]["tot"][2 * i + 1] for T in TS]
             rows.append(dict(charge=q, carrier="all", band="dA_3.4", quantity=nm, unit="km/mol" if nm == "d0" else "km/mol per C",
-                             n_species=int(gcl[(q, "300")]["n"] / 3), at_Nc50=np.nan, se=np.nan, per_decade_Nc=np.nan, se_decade=np.nan,
+                             n_species=dAc[(q, "300")]["nsp"], at_Nc50=np.nan, se=np.nan, per_decade_Nc=np.nan, se_decade=np.nan,
                              scatter=np.nan, v300=v[0], v600=v[1], v900=v[2],
-                             note="2750-2990 total; split into P1-P3 by the D1 cation shape phi(T) = " + "; ".join(f"{T}: " + "/".join(f"{z:.3f}" for z in phi[T]) for T in TS)
+                             note=("2750-2990 total = sum of dA_P1..P3, each fitted on the 28 aromatic neutrals alone (two-stage, step B1); "
+                                   "share of each window at N_C = 50: " + "; ".join(f"{T}: " + "/".join(f"{z:.3f}" for z in phi[(q, T)]) for T in TS)
+                                   + "; 300/600/900 K: " + "/".join(f"{x:.3f}+-{y:.3f}" for x, y in zip(v, e))) if (q == 0 and a.two_stage) else
+                                  "2750-2990 total; split into P1-P3 by the " + ("aromatic-neutral (D1 cation where that has no shape)" if q == 0 and a.arom_neutral else "D1 cation") + " shape phi(T) = " + "; ".join(f"{T}: " + "/".join(f"{z:.3f}" for z in phi[(q, T)]) for T in TS)
                                   + "; 300/600/900 K: " + "/".join(f"{x:.3f}+-{y:.3f}" for x, y in zip(v, e))))
         for P_ in PW:
             for i, nm in enumerate(("d0", "d1")):
                 v = [dAc[(q, T)][P_][i] for T in TS]; e = [dAc[(q, T)]["se"][P_][i] for T in TS]
                 rows.append(dict(charge=q, carrier="all", band=f"dA_{P_}", quantity=nm,
-                                 unit="km/mol" if nm == "d0" else "km/mol per C", n_species=int(gcl[(q, "300")]["n"] / 3),
+                                 unit="km/mol" if nm == "d0" else "km/mol per C", n_species=dAc[(q, "300")]["nsp"],
                                  at_Nc50=np.nan, se=np.nan, per_decade_Nc=np.nan, se_decade=np.nan, scatter=np.nan,
                                  note=f"{WIN[P_][0]}-{WIN[P_][1]} cm-1, flat density; 300/600/900 K: " + "/".join(f"{x:.3f}+-{y:.3f}" for x, y in zip(v, e)),
                                  v300=v[0], v600=v[1], v900=v[2]))
     keys = ["charge", "carrier", "band", "quantity", "unit", "n_species", "at_Nc50", "se", "per_decade_Nc", "se_decade", "scatter", "v300", "v600", "v900", "T600", "T900", "note"]
-    with open(f"{a.out}/tdep_rules_aliph_v1.csv", "w") as fh:
+    with open(f"{a.out}/tdep_rules_aliph_{VER}.csv", "w") as fh:
         import csv
         w = csv.DictWriter(fh, keys); w.writeheader()
         for r in rows:
             w.writerow({kk: (f"{r[kk]:.5g}" if isinstance(r.get(kk), (float, np.floating)) else r.get(kk, "")) for kk in keys})
     R = {(r["charge"], r["carrier"], r["band"], r["quantity"]): r for r in rows}
+    for r in diag:
+        P(f"q0 arom 3.3_arom {r['quantity']:9s} {r['at_Nc50']:8.4f} +- {r['se']:.4f}  per dec {r['per_decade_Nc']:+.3f} +- {r['se_decade']:.3f}  n={r['n_species']}"
+          "  (diagnostic, not in the table: emission.py and the closure use the mean of the q0 CH3 and CH2 rules)")
     for r in rows:
         if r["quantity"] in ("position", "width", "width300", "strength", "scale300", "pos300"):
             P(f"q{r['charge']} {r['carrier']:4s} {r['band']:8s} {r['quantity']:9s} {r['at_Nc50']:8.4f} +- {r['se']:.4f}  per dec {r['per_decade_Nc']:+.3f} +- {r['se_decade']:.3f}  n={r['n_species']}  {r['note']}")
@@ -371,6 +452,8 @@ def main():
             P(f"q{q} dA {P_}: " + R[(q, 'all', f'dA_{P_}', 'd0')]["note"] + "  |  d1 " + R[(q, 'all', f'dA_{P_}', 'd1')]["note"].split(": ")[1])
     # ---------------------------------------------------------------- closure with the rules
     def rv(q, car, b, qty, x):
+        if a.two_stage and q == 0 and car == "arom":                                    # as emission.aliph_params
+            return np.mean([rv(q, c, b, qty, x) for c in ("CH3", "CH2")])
         r = R.get((q, car, b, qty)) or R.get((q, "all", b, qty))
         bb = r["per_decade_Nc"] if np.isfinite(r["se_decade"]) and abs(r["per_decade_Nc"]) > 2 * r["se_decade"] else 0.0
         return r["at_Nc50"] + bb * x
@@ -413,7 +496,7 @@ def main():
     for key in sorted(agg2):
         v = np.array(agg2[key])
         P(f"q{key[0]} {key[1]:4s} {key[2]} K n={len(v):3d}: " + "  ".join(f"{c} {np.nanmedian(v[:, i]):.2f}" for i, c in enumerate(cols) if np.isfinite(v[:, i]).sum() >= 3))
-    write_widths(f"{a.out}/tdep_rules_aliph_v1.csv", f"{a.out}/perline_widths_aliph_v1.csv")
+    write_widths(f"{a.out}/tdep_rules_aliph_{VER}.csv", f"{a.out}/perline_widths_aliph_{VER}.csv")
     open(f"{a.out}/summary_{a.L}.txt", "w").write("\n".join(log) + "\n")
 
 

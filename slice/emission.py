@@ -148,14 +148,26 @@ RULES_Q = WIDTHS_Q = None                                                       
 #            the cation tables for cations), no pos300; sub-bands and dA unchanged (coordinator --alt-33-mai)
 #   ch2p15   neutral sub-band strengths: CH2 x 1.15, CH3 x 0.85 (coordinator decision 3: +-15 % neutral CH2/CH3 scale)
 #   ch2m15   CH2 x 0.85, CH3 x 1.15
+#   da_p25   dA x 1.25 (all of it: mean + per-species scatter, after the clip; both charges; coordinator 2026-12-14 11:18:
+#            the MLMD-pinned 1 sigma of dA once both charges' zero points are pinned)
+#   da_m25   dA x 0.75
+# tdep_rules_aliph_v2.csv (two-stage, coordinator 2026-12-14 11:18) fits the q0 dA_P1..P3 independently on the 28
+# aromatic neutrals, so its q0 d1_P / d1_3.4 is no window shape (at 300 K d1_3.4 = -0.03 and the ratios are unbounded).
+# For q0 on a two-stage table the scatter eps is split by the species' own clipped window means, max(dA_P, 0) / sum
+# (window widths / 240 where that sum is < 0.5 km/mol); q1 and v1 tables keep phi = d1_P / d1_3.4 (unchanged).
+# DA_SIGMA is the robust s.d. of the 3.4_b residual of each table's own closure (same definition: q0 CH3 neutrals,
+# q1 D1 aromatic cations), so it depends on the table: v2 q0 10.6/10.4/15.4 (v1 9.9/11.7/25.1); q1 is the same.
 ALIPH = None
 CH_MIN, FA = 2500.0, 3025.0
-ALIPH_VARIANTS = ["noda", "hb343", "mai33", "ch2p15", "ch2m15"]
+ALIPH_VARIANTS = ["noda", "hb343", "mai33", "ch2p15", "ch2m15", "da_p25", "da_m25"]
+DA_SCALE = {"da_p25": 1.25, "da_m25": 0.75}
 DA_FWHM = 38.0
 DA_WIN = {"P1": (2750.0, 2850.0), "P2": (2850.0, 2940.0), "P3": (2940.0, 2990.0)}
 # residual scatter of the 3.4_b window, robust s.d. of MLMD - rules over species (rules_aliph_closure_L16.tsv), km/mol
 # at 300/600/900 K: q0 from the CH3 neutrals (the cleanest q0 carrier), q1 from the 99 D1 aromatic cations
 DA_SIGMA = {0: (9.9, 11.7, 25.1), 1: (8.7, 12.1, 21.6)}
+DA_SIGMA_V2 = {0: (10.6, 10.4, 15.4), 1: (8.7, 12.1, 21.6)}                           # tdep_rules_aliph_v2.csv closure
+TWO_STAGE = False                                                                     # set by load_aliph
 HB_SHIFT, HB_FWHM = -110.0, 32.0
 NC_RANGE = (20.0, 120.0)
 DA_SCATTER = True
@@ -191,7 +203,13 @@ def aliph_params(q, car, nc):
         d0 = [R[(q, "all", f"dA_{P}", "d0")][f"v{t}"] for t in (300, 600, 900)]
         d1 = [R[(q, "all", f"dA_{P}", "d1")][f"v{t}"] for t in (300, 600, 900)]
         da[P] = np.array([a + b * min(nc, NC_RANGE[1]) for a, b in zip(d0, d1)]) / ar["scale300"]
-    phi = {P: np.array([R[(q, "all", f"dA_{P}", "d1")][f"v{t}"] / R[(q, "all", "dA_3.4", "d1")][f"v{t}"] for t in (300, 600, 900)]) for P in DA_WIN}
+    if TWO_STAGE and q == 0:
+        pos = np.array([np.maximum(da[P], 0.0) for P in DA_WIN]); tot = pos.sum(0)
+        wid = np.array([hi - lo for lo, hi in DA_WIN.values()]) / 240.0
+        sh = np.where(tot[None, :] >= 0.5, pos / np.maximum(tot, 1e-12)[None, :], wid[:, None])
+        phi = {P: sh[i] for i, P in enumerate(DA_WIN)}
+    else:
+        phi = {P: np.array([R[(q, "all", f"dA_{P}", "d1")][f"v{t}"] / R[(q, "all", "dA_3.4", "d1")][f"v{t}"] for t in (300, 600, 900)]) for P in DA_WIN}
     return out, da, phi
 
 
@@ -238,7 +256,7 @@ def cascade_aliph(args):
     ar = band == "3.3_arom"; ssc = np.array([par[b]["s"] for b in band])
     q0scale = {"ch2p15": {"CH2": 1.15, "CH3": 0.85}, "ch2m15": {"CH2": 0.85, "CH3": 1.15}}
     z = np.random.default_rng(zlib.crc32(name.encode())).standard_normal() if DA_SCATTER else 0.0
-    sig = np.array(DA_SIGMA[1 if charge else 0])
+    sig = np.array((DA_SIGMA_V2 if TWO_STAGE else DA_SIGMA)[1 if charge else 0])
     boxes = da_boxes(); dg = GRID[1] - GRID[0]
     pshape = ped_shape(); ped = pshape > 0
     harm = np.zeros((len(energies), GRID.size), np.float32); tdep = {v: np.zeros_like(harm) for v in variants}
@@ -286,6 +304,8 @@ def cascade_aliph(args):
             wped[ped] = (PED[2] + PED[3] * dTe) * Atot / (PED[1] - PED[0]) * pshape[ped] * GRID[ped] ** 3 / np.expm1(HC_K * GRID[ped] / T)
             if v != "noda":
                 dens = sum(dA[i] * boxes[P] for i, P in enumerate(DA_WIN))
+                if v in DA_SCALE:
+                    dens = dens * DA_SCALE[v]
                 wped = wped + dens * GRID ** 3 / np.expm1(HC_K * GRID / T)
             norm = sum(x_.sum() for x_ in W_) + wped.sum() * dg
             spec = wped.copy()
@@ -393,12 +413,13 @@ def main():
     ap.add_argument("--gapfill-sticks"); ap.add_argument("--grid-max", type=float, default=None)
     ap.add_argument("--no-da-scatter", action="store_true")
     a = ap.parse_args()
-    global RULES, WIDTHS, RULES_Q, WIDTHS_Q, PED_EXT, ALIPH, GRID, DA_SCATTER
+    global RULES, WIDTHS, RULES_Q, WIDTHS_Q, PED_EXT, ALIPH, GRID, DA_SCATTER, TWO_STAGE
     PED_EXT = a.ped_ext                                                               # before the pool forks
     if a.grid_max:                                                                    # SPHEREx Phase 3 needs 2.6-3.9 um: GRID to ~3,950 cm^-1
         GRID = np.arange(450.0, a.grid_max + 0.25, 0.5)
     if a.aliph_rules:
         ALIPH = load_aliph(a.aliph_rules); DA_SCATTER = not a.no_da_scatter
+        TWO_STAGE = "two-stage" in ALIPH[(0, "all", "dA_3.4", "d0")]["note"]
         assert not (a.clamps or a.b4 or a.alt), "--aliph-rules does not combine with --clamps, --b4 or --alt"
     if a.gapfill_sticks:
         z = np.load(a.gapfill_sticks)
@@ -464,7 +485,8 @@ def main():
         if ALIPH is not None:
             h.attrs["aliph_rules"] = os.path.basename(a.aliph_rules)
             h.attrs["aliph"] = (f"C-H lines >= {CH_MIN:.0f} cm^-1 on {os.path.basename(a.aliph_rules)} (FA {FA:.0f}); dA smoothed FWHM {DA_FWHM}, "
-                                f"scatter {'on' if DA_SCATTER else 'off'} sigma {DA_SIGMA}; Nc held in {NC_RANGE}; hot band {HB_SHIFT}/{HB_FWHM}")
+                                f"scatter {'on' if DA_SCATTER else 'off'} sigma {DA_SIGMA_V2 if TWO_STAGE else DA_SIGMA}"
+                                f"{' (two-stage table: q0 eps split by own window means)' if TWO_STAGE else ''}; Nc held in {NC_RANGE}; hot band {HB_SHIFT}/{HB_FWHM}")
         h.attrs["variants"] = (f"tdep: {h.attrs['rules']} + {h.attrs['widths']} (charged species: {h.attrs['rules_cation']}, "
                                f"{h.attrs['widths_cation']}); harm: fixed lines, Gaussian FWHM 15 cm^-1")
     nc = np.array([t[1] for t in tasks])
