@@ -6,10 +6,10 @@ description: >
   Voigt 3.29 um in Sfit for NIRSpec, clipped lam34 / A34, c33 / w33, PAH-only noise-free mid-IR band integrals I62..I127 and IW3)
   of the 3,000 main populations (tdep + 5 rule variants) and the 1,050 Gate S3 populations, with labels, the wing
   template and the v2 Gate S2 / S3 results.
-sha256: 369173e1392d477b88e757f9dc84972200957b943ce7f3fd5ad665b239ac727a   # spherex_s1_phase23_v1-2026-12-14b.tgz (current)
+sha256: 369173e1392d477b88e757f9dc84972200957b943ce7f3fd5ad665b239ac727a   # spherex_s1_phase23_v1-2026-12-14b.tgz (latest v1; v2 rules: spherex_s1_phase23_v2.yaml)
 size: 39.9 MB (136 MB unpacked)
 versions:
-  - file: spherex_s1_phase23_v1-2026-12-14b.tgz   # use this one
+  - file: spherex_s1_phase23_v1-2026-12-14b.tgz   # version 1 rules; superseded for Phases 4-5 by spherex_s1_phase23_v2-2026-12-14 (spherex_s1_phase23_v2.yaml)
     sha256: 369173e1392d477b88e757f9dc84972200957b943ce7f3fd5ad665b239ac727a
     tables: feat_*_v2b.csv, template_v2b.json (measure_spherex.py default: Voigt 3.29 um for NIRSpec only)
   - file: spherex_s1_phase23_v1-2026-12-14.tgz    # superseded the same day: Voigt also at R = 35, which cost the

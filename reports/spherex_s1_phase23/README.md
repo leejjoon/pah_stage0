@@ -376,6 +376,11 @@ Everything below is new. Sections 2–5 describe the version 1 rules and are unc
   10.6 / 10.4 / 15.4 km/mol, from the v2 closure under the same definition as before.
 
 **Checks.**
+- The emitted q0 3.4_b closure includes the per-window clip and the seeded scatter (`emission.py` parameter code
+  against the fit's closure table). It is 0.92–0.98 at 600–900 K for every q0 carrier. At 300 K it is 1.02 for CH3
+  and 0.94 for CH2. Aromatic neutrals at 300 K come out at 1.06 with the clip alone and 1.30 median (mean 1.70) with
+  the scatter: about +3 km/mol on an 11 km/mol band, against 2.52 on v1. σ(q0) = 10.6 km/mol is the CH3 definition;
+  the aromatic neutrals' own residual s.d. is 1.8. A per-carrier σ is an open choice for the coordinator.
 - With the v1 table, the new code reproduces `emission_spherex_v1.h5` bit for bit.
 - In the v2 run, every q1 species and the `harm` set are bit-identical to v1 for all shared variants.
 - The population design is unchanged: weights, f_aliph, η_CH2, E and N_C are identical. Only the emission-derived
@@ -414,9 +419,16 @@ Pooled linear model (shape + 3.4/3.3), RMSE(η_CH2) / AUC per realised f_aliph c
 | NIRSpec | 80 | 0.31/0.90 | 0.26/0.97 | 0.21/1.00 | **0.15/1.00** | **0.17/0.99** | **0.18/1.00** |
 | NIRSpec | 200 | 0.31/0.90 | 0.26/0.97 | 0.21/1.00 | **0.15/1.00** | **0.17/0.99** | **0.18/1.00** |
 
-- **NIRSpec now meets the Gate S3 threshold, from f_aliph = 0.20 at S/N ≥ 80.**
-  - Every cell from f_aliph = 0.20 up has RMSE ≤ 0.20 and AUC ≥ 0.85. This also holds with the 84th-percentile
+- **A NIRSpec threshold contour now exists, from f_aliph = 0.20 at S/N ≥ 80.**
+  - Gate S3 (plan) maps the contour (f_aliph_min, S/N_min) where RMSE ≤ 0.20 and AUC ≥ 0.85; it is not a pass/fail
+    gate.
+  - On tdep, every cell from f_aliph = 0.20 up has RMSE ≤ 0.20 and AUC ≥ 0.85. This also holds with the 84th-percentile
     population bootstrap (0.16 / 0.19 / 0.19).
+  - **It is not robust to +25 % ΔA.** On `da_p25` the point RMSE still holds (0.17 / 0.18 / 0.20), but the bootstrap
+    84th percentiles are 0.18 / 0.20 / 0.22, so the robust contour is lost at f 0.25–0.29. On `da_m25` it holds
+    (0.15 / 0.19 / 0.19).
+  - f = 0.20–0.29 lies above the main population box (f_aliph 0–0.15). These cells exist only in the S3 grid, at
+    N_C 40–56.
   - At S/N 30 it holds from f = 0.29 (point estimate only).
   - On the v1 rules no NIRSpec threshold existed, because the f 0.25–0.30 cells were at 0.21–0.23.
   - Fixed-f RMSE at S/N ≥ 80 is 0.08–0.11 at f ≥ 0.20, against 0.10–0.12 on v1.
@@ -438,7 +450,8 @@ Pooled linear model (shape + 3.4/3.3), RMSE(η_CH2) / AUC per realised f_aliph c
 - **±25 % ΔA, the 1σ now that both charges' zero points are MLMD-pinned, shifts η̂ by ≤ 0.05 at f ≥ 0.15** (≤ 0.08 /
   0.11 at f 0.05) at NIRSpec and by ≤ 0.03 at R = 35. ΔA is no longer the dominant rule systematic at its realistic
   size. The η RMSE target is 0.20.
-- **`noda` is an extreme ablation, and on v2 it is larger at NIRSpec (−0.20 to −0.56, was −0.17 to +0.07).**
+- **`noda` is an extreme ablation, and on v2 it is larger at NIRSpec (−0.20 to −0.56, was −0.17 to +0.07).** A
+  likely mechanism (not tested separately; `da_m25` × 4 ≈ `noda`, so the response is roughly linear in ΔA):
   - v2 puts 60–75 % of the neutral ΔA in P3 (2940–2990 cm⁻¹, 3.34–3.40 µm), at the CH3 asymmetric stretch, where
     NIRSpec resolves it.
   - Removing it shifts the median λ̄34 at NIRSpec by +0.031 µm (v1: +0.013 µm), and 17 % of `noda` rows sit at a
@@ -453,8 +466,8 @@ Pooled linear model (shape + 3.4/3.3), RMSE(η_CH2) / AUC per realised f_aliph c
    0.03–0.05 without noise and at NIRSpec. Gate S2 fails.
 2. **CH2 vs CH3:**
    - classification at SPHEREx R = 35, AUC ≥ 0.85 from f ≈ 0.10 at S/N ≥ 80;
-   - **η_CH2 regression at NIRSpec now passes Gate S3 from f_aliph = 0.20 at S/N ≥ 80**, with RMSE 0.15–0.18, robust to
-     the population bootstrap.
+   - η_CH2 regression at NIRSpec now has a Gate S3 contour from f_aliph = 0.20 at S/N ≥ 80 (RMSE 0.15–0.18 on tdep,
+     bootstrap-robust). It holds at the point level under ±25 % ΔA but is not bootstrap-robust under +25 %.
 3. **ΔA:** at its MLMD-pinned ±25 %, ΔA moves η̂ by ≤ 0.05 at f ≥ 0.15. Removing it entirely biases NIRSpec by −0.2,
    so the rules must keep ΔA.
 

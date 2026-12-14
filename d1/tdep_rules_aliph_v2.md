@@ -73,7 +73,8 @@ Rules forward-evaluated on every species' sticks plus ΔA, divided by the MLMD. 
 The coordinator's figures were 1.03 / 0.91 / 0.98 (aromatic), 0.97 / 0.96 / 1.03 (CH3) and 0.92 / 0.98 / 0.98
 (CH2). The aromatic 300 K value differs (0.97 against 1.03) because this closure gives the aromatic neutrals the
 CH3/CH2-mean 3.3_arom rule that `emission.py` uses. The 300 K aromatic 3.4_b is only about 11 km/mol, so these ratios
-are of small numbers.
+are of small numbers. CH3 at 900 K (0.97 here, 1.03 there) and CH2 at 600 K (0.97 / 0.98) also differ; the cause is
+not known (iteration count or closure details of the coordinator's test). Nothing was tuned to match.
 
 Sub-windows that remain off:
 - CH3 P1: 0.70 / 0.75 at 600 / 900 K;
@@ -90,5 +91,9 @@ Sub-windows that remain off:
   On the aromatic neutrals the v2 residual s.d. is 1.8 / 6.5 / 10.9 km/mol.
 - **Clipping.** The q0 300 K P3 mean is negative for N_C > 31 and is clipped at 0, as every window is. This adds
   up to 5 km/mol at 300 K (N_C = 120), where the 3.4 band is at its weakest.
+- **As emitted** (clip and scatter included): q0 3.4_b closure 0.92–0.98 at 600–900 K for every carrier. At 300 K:
+  CH3 1.02, CH2 0.94, aromatic 1.06 with the clip and 1.30 median (mean 1.70) with the scatter, about +3 km/mol on an
+  11 km/mol band. σ(q0) uses the CH3 definition (10.6), while the aromatic neutrals' own residual s.d. is 1.8; a
+  per-carrier σ is an open choice.
 - **Unchanged.** q1 species and version 1 tables are emitted exactly as before (checked bit for bit on 12 species
   against `emission_spherex_v1.h5`).
