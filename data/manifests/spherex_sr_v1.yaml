@@ -1,0 +1,21 @@
+# Data manifest (CLAUDE.md, "Closing out a compute campaign and archiving")
+dataset: spherex_sr_v1
+description: >
+  SPHEREx Stage 1 Phases 4-5 outputs on z2mini (feat-spherex-aliph): PySR symbolic regression + Random Forest / OLS
+  benchmarks across Survey Modes 1-3 (SPHEREx-only M1/M1_lin, SPHEREx + WISE W3 PAH-only M2 and dust-continuum M2c,
+  SPHEREx + MIRI M3, MIRI-only; single, 4x dither, NIRSpec R=2700; S/N = 0, 20, 30, 50, 80, 200; main 5D populations
+  + Gate S3 eta_CH2 grid + 7 rule-variant systematic checks + Gate S2 pure-aromatic controls + kNN domain checks) and
+  Phase 5 JWST PDRs4All Orion Bar (HII, APDR, DF1, DF2, DF3) NIRSpec/SPHEREx/MIRI extraction (clean, raw, Case-B Br_alpha
+  subtracted, MC noise draws).
+sha256: 4588e79573d773b7ced074a7fee61febfe9a04cf898bfa7d71987ed1dfb72294   # spherex_sr_v1-2026-12-15.tgz
+size: 1.3 MB (10 MB unpacked)
+files: spherex_sr_v1-2026-12-15/SHA256SUMS inside the tarball (305 files, incl. 294 PySR Pareto-front CSVs); README.txt gives contents
+left_out: transient PySRHallOfFame working directories in /var/tmp/jjlee-pah/spherex_s1_p45/sr_v1/*/pysr_runs/ (exact fronts archived in fronts/front_*.csv)
+code: slice/orion_spherex.py, slice/regress_spherex.py, slice/run_spherex_p45.sh, reports/spherex_sr_v1/make_figures.py on feat-spherex-aliph
+produced: 2026-12-15 on z2mini (x86_64, PySR 2.7.2 + Julia 1.13.5 + scikit-learn 1.9.1) from spherex_s1_phase23_v2-2026-12-14.tgz and PDRs4All J/A+A/685/A74 + A75
+settings: PySR niterations=200, maxsize=18, 6 runs/target (det, det_repeat, seed1..3, shuffled), 49 target evolutions = 294 fronts; 5-fold GroupKFold on Gate S3
+locations:
+  - gh200:~/projects/pah-data/spherex_sr_v1-2026-12-15.tgz   # sidecar + SHA256SUMS, sha256 -c OK (64 entries), chmod 400
+  - z2mini:~/projects/pah-data-mirror/spherex_sr_v1-2026-12-15.tgz   # sidecar + SHA256SUMS, sha256 -c OK (44 entries), chmod 400
+  - z2mini:/var/tmp/jjlee-pah/spherex_s1_p45/pack/   # working copy (scratch)
+record: reports/spherex_sr_v1/README.md §8

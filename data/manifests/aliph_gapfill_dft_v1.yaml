@@ -10,15 +10,18 @@ sha256: 3b253db10a1b60ec79d76f815b914feb07f8992dd66a316857ed15712e122ff5   # ali
 size: 72.6 MB (91 MB unpacked)
 files: aliph_gapfill_dft_v1/SHA256SUMS inside the tarball (792 files); README.txt describes the layout
 left_out: superseded and duplicate run copies (VESSL out/ placeholders, gh200 local_out/), .cur.xyz restart files
-code: uncommitted on feat-spherex-aliph at archive time (based on 8c37939); the exact scripts are in code/ in the
+code: >
+  uncommitted on feat-spherex-aliph at archive time (based on 8c37939); the exact scripts are in code/ in the
   tarball (d1/aliph_dft.py, uks_ir.py, aliph_vessl_worker.sh, aliph_local_tail.sh, aliph_xtb_minfix.py, ...)
 produced: >
   2026-11-29..2026-12-01. VESSL Cloud (org caac): A100 SXM 80 GB (79 jobs) and H100 SXM 80 GB (15 jobs),
   nvidia/cuda:12.6.3-devel-ubuntu24.04 + pip pins of container D; gh200 GPU 0, container D (57 jobs). VESSL spend
   $387.61 (user cap $450). Volume pah-spherex-s1 (objvol-jf7ci2skmwpz) deleted by 2026-12-01 after the store copy.
-settings: GPU4PySCF 1.9.2 / PySCF 2.15.0 / CuPy 14.2.0; b3lypg (VWN3), 6-31G* cart (6D), grid (99,590);
+settings: >
+  GPU4PySCF 1.9.2 / PySCF 2.15.0 / CuPy 14.2.0; b3lypg (VWN3), 6-31G* cart (6D), grid (99,590);
   SCF 1e-9 (opt) / 1e-11 (final); BFGS fmax 0.02 eV/A; CPHF default secondary grid (50,194) SG-1
-checks: 151/151 complete (3N-6 frequencies, Hessian, charge/mult); 109 no imaginary mode, 25 only |f| < 50 cm^-1,
+checks: >
+  151/151 complete (3N-6 frequencies, Hessian, charge/mult); 109 no imaginary mode, 25 only |f| < 50 cm^-1,
   17 methyl torsions at -50i..-82i (near-free rotors, not followed by design); UKS <S^2> <= 0.85.
   VESSL gives no server-side hashes: copy-back validated by content only.
 locations:
